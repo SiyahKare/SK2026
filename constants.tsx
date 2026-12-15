@@ -63,6 +63,7 @@ export const PRODUCTS: Product[] = [
     category: 'telegram',
     status: 'building',
     repoUrl: `${GH}/onurmutlu/stars`,
+    demoUrl: 'https://stars.siyahkare.com',
     description: {
       en: 'A ready-made shop for selling digital products and subscriptions inside Telegram with Telegram Stars.',
       tr: "Telegram Stars ile Telegram içinde dijital ürün ve abonelik satan hazır mağaza.",
