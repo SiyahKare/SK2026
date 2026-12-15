@@ -1,20 +1,40 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# SiyahKare — siyahkare.com
 
-# Run and deploy your AI Studio app
+Source of [siyahkare.com](https://siyahkare.com), the SiyahKare showcase site. It lists what we build and links to each project's repository or demo.
 
-This contains everything you need to run your app locally.
+The same product list is shown on [github.com/SiyahKare](https://github.com/SiyahKare) and [github.com/onurmutlu](https://github.com/onurmutlu). When a project changes, update all three.
 
-View your app in AI Studio: https://ai.studio/apps/1c17b8b5-3054-42ce-9b52-082e3583f575
+## Products
 
-## Run Locally
+| Product | What it does | Status | Link |
+| --- | --- | --- | --- |
+| SoruPilot | AI assistant that answers customer questions for Trendyol sellers | Building | [repo](https://github.com/onurmutlu/sorupilot) |
+| Stars Mini App Kit | Telegram Mini App shop that takes payment in Telegram Stars | Building | [repo](https://github.com/onurmutlu/stars) |
+| Vekil | AI assistant for Telegram Business accounts | Building | [repo](https://github.com/onurmutlu/vekil) |
+| Окошко | AI front desk for small businesses in Russia | Live | [demo](https://okoshko.siyahkare.workers.dev) · [repo](https://github.com/SiyahKare/okoshko) |
+| YahyaKaptanUsta | Site for finding tradespeople and booking moving help | Building | [repo](https://github.com/SiyahKare/yahyakaptanusta) |
 
-**Prerequisites:**  Node.js
+## From the lab
 
+- **Markets:** LeviBot, LeviBet, SamiAbi, SOLRADAR (devnet)
+- **Web3 and games:** PokerVerse, SeferVerse 1789
+- **Business tools:** YayınEvi, NotebookPro, Industrial Automation MVP
+- **AI systems:** ECHO.OS
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Editing the list
+
+Products and lab projects live in `constants.tsx` (`PRODUCTS` and `LAB_GROUPS`), with text in Turkish, English and Russian. The Home, Products and product detail pages read from there.
+
+## Run locally
+
+Requires Node.js.
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build in dist/
+```
+
+## Deploy
+
+Pushes to `main` deploy through Vercel and Cloudflare Workers Builds. Every pull request gets a preview link.
