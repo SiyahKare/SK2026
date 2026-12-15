@@ -2,7 +2,7 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { PRODUCTS, LAB_GROUPS } from '../constants.tsx';
-import { ArrowRight, Bot, Activity, Zap, Globe, Cpu, Layers, FlaskConical, Languages } from 'lucide-react';
+import { ArrowRight, Bot, Activity, Zap, Globe, Cpu, Layers, FlaskConical, Languages, ExternalLink, Github } from 'lucide-react';
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
 
 const HeroBackground = () => {
@@ -176,6 +176,8 @@ const Home: React.FC = () => {
   const yHero = useTransform(scrollY, [0, 500], [0, -100]);
   const opacityHero = useTransform(scrollY, [0, 400], [1, 0]);
 
+  const hostOf = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
   const iconMap: any = {
     Bot: Bot,
     Activity: Activity,
@@ -296,7 +298,7 @@ const Home: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            {PRODUCTS.slice(0, 3).map((product, idx) => {
+            {PRODUCTS.map((product, idx) => {
               const Icon = iconMap[product.icon] || Cpu;
               return (
                 <motion.div
@@ -323,13 +325,77 @@ const Home: React.FC = () => {
                       </li>
                     ))}
                   </ul>
-                  <a href={`#/products/${product.slug}`} className="text-sm font-black text-[#050505] dark:text-white group-hover:text-cyan-500 dark:group-hover:text-cyan-400 flex items-center gap-3 relative z-10 transition-colors">
-                    {t({ en: 'Details', tr: 'Detaylar', ru: 'Подробнее' })}
-                    <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-all translate-x-[-10px] group-hover:translate-x-0" />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-x-8 gap-y-4 relative z-10">
+                    {product.demoUrl && (
+                      <a href={product.demoUrl} target="_blank" rel="noopener noreferrer" className="text-sm font-black text-cyan-500 dark:text-cyan-400 hover:underline flex items-center gap-2">
+                        {hostOf(product.demoUrl)}
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    )}
+                    <a href={`#/products/${product.slug}`} className="text-sm font-black text-[#050505] dark:text-white group-hover:text-cyan-500 dark:group-hover:text-cyan-400 flex items-center gap-3 transition-colors">
+                      {t({ en: 'Details', tr: 'Detaylar', ru: 'Подробнее' })}
+                      <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-all translate-x-[-10px] group-hover:translate-x-0" />
+                    </a>
+                  </div>
                 </motion.div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Lab projects */}
+      <section className="py-32 border-t border-black/5 dark:border-white/5 bg-white dark:bg-[#050505] relative transition-colors overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="max-w-2xl mb-16">
+            <div className="flex items-center gap-4 mb-8">
+              <div className="p-3 rounded-2xl bg-cyan-500/10 text-cyan-500"><FlaskConical className="w-6 h-6" /></div>
+              <h2 className="text-4xl md:text-6xl font-bold tracking-tight text-[#050505] dark:text-white leading-none">
+                {t({ en: 'From the lab', tr: 'Laboratuvardan', ru: 'Из лаборатории' })}
+              </h2>
+            </div>
+            <p className="text-zinc-600 dark:text-zinc-500 text-xl font-light">
+              {t({
+                en: 'Experiments and earlier builds. Each has its own page and open source code on GitHub.',
+                tr: 'Denemeler ve önceki çalışmalar. Her birinin kendi sayfası ve GitHub’da açık kodu var.',
+                ru: 'Эксперименты и прежние разработки. У каждого своя страница и открытый код на GitHub.'
+              })}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {LAB_GROUPS.map((group) => (
+              <div key={group.id} className="p-8 rounded-[32px] bg-zinc-50 dark:bg-[#0a0a0a] border border-black/5 dark:border-white/5">
+                <h3 className="text-xs font-black uppercase tracking-[0.3em] text-zinc-500 mb-6">{t(group.title)}</h3>
+                <div className="space-y-6">
+                  {group.projects.map((project) => (
+                    <div key={project.name} className="flex items-start justify-between gap-4">
+                      <div>
+                        <a href={project.demoUrl || project.repoUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-lg text-[#050505] dark:text-white hover:text-cyan-500 transition-colors">
+                          {project.name}
+                        </a>
+                        <p className="text-sm text-zinc-600 dark:text-zinc-400 font-light">{t(project.description)}</p>
+                        {project.demoUrl && (
+                          <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="text-xs font-mono text-cyan-500 dark:text-cyan-400 hover:underline">
+                            {hostOf(project.demoUrl)}
+                          </a>
+                        )}
+                      </div>
+                      <div className="flex gap-3 shrink-0 pt-1">
+                        {project.demoUrl && (
+                          <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" title="Site" className="text-zinc-400 hover:text-cyan-500">
+                            <ExternalLink className="w-4 h-4" />
+                          </a>
+                        )}
+                        <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" title="GitHub" className="text-zinc-400 hover:text-cyan-500">
+                          <Github className="w-4 h-4" />
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
