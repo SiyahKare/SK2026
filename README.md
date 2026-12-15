@@ -11,8 +11,8 @@ The same product list is shown on [github.com/SiyahKare](https://github.com/Siya
 | SoruPilot | AI assistant that answers customer questions for Trendyol sellers | Building | [repo](https://github.com/onurmutlu/sorupilot) |
 | Stars Mini App Kit | Telegram Mini App shop that takes payment in Telegram Stars | Building | [repo](https://github.com/onurmutlu/stars) |
 | Vekil | AI assistant for Telegram Business accounts | Building | [repo](https://github.com/onurmutlu/vekil) |
-| Окошко | AI front desk for small businesses in Russia | Live | [demo](https://okoshko.siyahkare.workers.dev) · [repo](https://github.com/SiyahKare/okoshko) |
-| YahyaKaptanUsta | Site for finding tradespeople and booking moving help | Building | [repo](https://github.com/SiyahKare/yahyakaptanusta) |
+| Окошко | AI front desk for small businesses in Russia | Live | [demo](https://okoshko.siyahkare.com) · [repo](https://github.com/SiyahKare/okoshko) |
+| YahyaKaptanUsta | Site for finding tradespeople and booking moving help | Building | [site](https://yahyakaptanusta.siyahkare.com) · [repo](https://github.com/SiyahKare/yahyakaptanusta) |
 
 ## From the lab
 

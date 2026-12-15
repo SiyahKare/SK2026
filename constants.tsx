@@ -125,7 +125,7 @@ export const PRODUCTS: Product[] = [
     category: 'ai',
     status: 'live',
     repoUrl: `${GH}/SiyahKare/okoshko`,
-    demoUrl: 'https://okoshko.siyahkare.workers.dev',
+    demoUrl: 'https://okoshko.siyahkare.com',
     description: {
       en: 'An AI front desk for small businesses, with a live multilingual demo (RU / EN / TR).',
       tr: 'Küçük işletmeler için AI ön masa; Rusça, İngilizce ve Türkçe canlı demosu var.',
@@ -157,6 +157,7 @@ export const PRODUCTS: Product[] = [
     category: 'web',
     status: 'building',
     repoUrl: `${GH}/SiyahKare/yahyakaptanusta`,
+    demoUrl: 'https://yahyakaptanusta.siyahkare.com',
     description: {
       en: 'A site for finding tradespeople and booking moving help, with its own request form and CRM panel.',
       tr: 'Usta bulma ve eşya taşıma sitesi; kendi talep formu ve CRM paneliyle.',
@@ -240,7 +241,7 @@ export const LAB_GROUPS: LabGroup[] = [
         name: 'YayınEvi',
         stack: 'Pay-per-sale',
         repoUrl: `${GH}/onurmutlu/yayinevi`,
-        demoUrl: 'https://onurmutlu.github.io/yayinevi/',
+        demoUrl: 'https://yayinevi.siyahkare.com',
         description: { en: 'Micro-streamers matched with brands on a pay-per-sale model.', tr: 'Mikro yayıncıları satış başına ödemeyle markalarla eşleştirir.', ru: 'Микростримеры и бренды с оплатой за продажу.' }
       },
       {
