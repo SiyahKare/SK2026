@@ -32,6 +32,7 @@ export const PRODUCTS: Product[] = [
     category: 'ai',
     status: 'building',
     repoUrl: `${GH}/onurmutlu/sorupilot`,
+    demoUrl: 'https://sorupilot.siyahkare.com',
     description: {
       en: 'Drafts AI answers to Trendyol customer questions; the seller approves them in Telegram with one tap.',
       tr: "Trendyol müşteri sorularına yapay zekâ ile cevap taslağı yazar, satıcı Telegram'dan tek dokunuşla onaylar.",
