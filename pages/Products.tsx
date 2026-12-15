@@ -1,161 +1,111 @@
-
-import { 
-  Bot, 
-  Activity, 
-  Zap, 
-  Layers, 
-  Globe, 
-  Cpu, 
-  Terminal, 
-  ShieldCheck, 
-  ChevronRight, 
-  Shield
+import {
+  Bot,
+  Activity,
+  Zap,
+  Layers,
+  Globe,
+  Cpu,
+  ShieldCheck,
+  ChevronRight,
+  Github,
+  ExternalLink,
+  FlaskConical,
+  MessageSquare,
+  LayoutGrid
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
-import { PRODUCTS } from '../constants.tsx';
+import { PRODUCTS, LAB_GROUPS } from '../constants.tsx';
+import { ProductCategory, ProductStatus } from '../types';
 import React, { useState } from 'react';
 
-const LiveTicker = () => {
-  const { t } = useLanguage();
-  const alerts = [
-    { en: 'MEV SHIELD: PROTECTED 0.42 ETH ON MAINNET', tr: 'MEV KALKANI: ANA AĞDA 0.42 ETH KORUNDU', ru: 'MEV SHIELD: ЗАЩИЩЕНО 0.42 ETH В СЕТИ' },
-    { en: 'NEXUS: WHALE MOVEMENT DETECTED ON SOLANA', tr: 'NEXUS: SOLANA ÜZERİNDE BALİNA HAREKETİ TESPİT EDİLDİ', ru: 'NEXUS: ОБНАРУЖЕНО ДВИЖЕНИЕ КИТОВ В SOLANA' },
-    { en: 'MICROBOT: AVG LATENCY DROPPED TO 12MS', tr: 'MICROBOT: ORT. GECİKME 12MS\'YE DÜŞTÜ', ru: 'MICROBOT: СРЕДНЯЯ ЗАДЕРЖКА УПАЛА ДО 12 МС' },
-    { en: 'DAO: PROPOSAL #842 REACHED QUORUM', tr: 'DAO: TEKLİF #842 YETER SAYIYA ULAŞTI', ru: 'DAO: ПРЕДЛОЖЕНИЕ №842 ДОСТИГЛО КВОРУМА' },
-    { en: 'INFRA: TON NETWORK FINALITY REACHED IN <1S', tr: 'ALTYAPI: TON AĞI KESİNLİĞİ <1S İÇİNDE SAĞLANDI', ru: 'ИНФРА: ФИНАЛЬНОСТЬ СЕТИ TON ДОСТИГНУТА <1С' }
-  ];
+export const STATUS_LABELS: Record<ProductStatus, { en: string; tr: string; ru: string }> = {
+  live: { en: 'Live', tr: 'Yayında', ru: 'Работает' },
+  building: { en: 'In development', tr: 'Geliştiriliyor', ru: 'В разработке' }
+};
 
+export const StatusBadge: React.FC<{ status: ProductStatus }> = ({ status }) => {
+  const { t } = useLanguage();
+  const color = status === 'live' ? 'bg-green-500' : 'bg-amber-500';
   return (
-    <div className="w-full bg-cyan-500/5 border-y border-cyan-500/10 py-3 overflow-hidden whitespace-nowrap mb-12 relative group">
-      <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-white dark:from-[#050505] to-transparent z-10" />
-      <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-white dark:from-[#050505] to-transparent z-10" />
-      <motion.div 
-        animate={{ x: [0, -1000] }}
-        transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-        className="inline-block"
-      >
-        {[...alerts, ...alerts, ...alerts].map((alert, i) => (
-          <span key={i} className="inline-flex items-center gap-3 px-8 text-[10px] font-mono font-black text-cyan-600 dark:text-cyan-400 tracking-widest">
-            <Activity className="w-3 h-3 animate-pulse" />
-            {t(alert)}
-          </span>
-        ))}
-      </motion.div>
+    <div className="flex items-center gap-2">
+      <div className="relative">
+        <div className={`w-2 h-2 rounded-full ${color}`} />
+        {status === 'live' && <div className={`absolute inset-0 w-2 h-2 rounded-full ${color} animate-ping`} />}
+      </div>
+      <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest font-black">{t(STATUS_LABELS[status])}</span>
     </div>
   );
 };
 
-const ProtocolStack: React.FC<{ activeFilter: string, onFilterChange: (id: string) => void }> = ({ activeFilter, onFilterChange }) => {
+const CategoryFilter: React.FC<{ activeFilter: string; onFilterChange: (id: string) => void }> = ({ activeFilter, onFilterChange }) => {
   const { t } = useLanguage();
-  
-  const tiers = [
+
+  const tiers: { id: ProductCategory; name: any; desc: any; icon: any; color: string; bg: string; border: string }[] = [
     {
-      id: 'automation',
-      name: { en: 'Execution Layer', tr: 'Yürütme Katmanı', ru: 'Уровень исполнения' },
-      icon: Zap,
+      id: 'ai',
+      name: { en: 'AI assistants', tr: 'AI asistanlar', ru: 'ИИ-ассистенты' },
+      icon: Bot,
       color: 'text-cyan-400',
       bg: 'bg-cyan-500/10',
       border: 'border-cyan-500/20',
-      desc: { en: 'High-speed atomic transactions', tr: 'Yüksek hızlı atomik işlemler', ru: 'Высокоскоростные транзакции' }
+      desc: { en: 'Answering customers for businesses and sellers', tr: 'İşletmeler ve satıcılar adına müşteriye cevap', ru: 'Ответы клиентам от имени бизнеса и продавцов' }
     },
     {
-      id: 'analytics',
-      name: { en: 'Intelligence Layer', tr: 'Zeka Katmanı', ru: 'Уровень аналитики' },
-      icon: Activity,
+      id: 'telegram',
+      name: { en: 'Telegram & payments', tr: 'Telegram ve ödeme', ru: 'Telegram и платежи' },
+      icon: MessageSquare,
       color: 'text-green-400',
       bg: 'bg-green-500/10',
       border: 'border-green-500/20',
-      desc: { en: 'Real-time on-chain insights', tr: 'Gerçek zamanlı zincir içi içgörüler', ru: 'Ончейн-аналитика в реальном времени' }
+      desc: { en: 'Mini Apps and Telegram Stars', tr: "Mini App'ler ve Telegram Stars", ru: 'Mini App и Telegram Stars' }
     },
     {
-      id: 'infrastructure',
-      name: { en: 'Foundation Layer', tr: 'Temel Katman', ru: 'Базовый уровень' },
-      icon: Shield,
+      id: 'web',
+      name: { en: 'Web & services', tr: 'Web ve hizmet', ru: 'Веб и услуги' },
+      icon: LayoutGrid,
       color: 'text-purple-400',
       bg: 'bg-purple-500/10',
       border: 'border-purple-500/20',
-      desc: { en: 'Decentralized access & RWA', tr: 'Merkeziyetsiz erişim ve RWA', ru: 'Доступ и RWA' }
+      desc: { en: 'Sites that bring in customer requests', tr: 'Müşteri talebi getiren siteler', ru: 'Сайты, которые приносят заявки' }
     }
   ];
 
   return (
-    <div className="mb-24 relative">
-      <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-zinc-200 dark:via-zinc-800 to-transparent hidden lg:block -translate-x-1/2" />
-      
-      <div className="flex flex-col items-center gap-6">
-        {tiers.map((tier, idx) => (
-          <motion.button
-            key={tier.id}
-            onClick={() => onFilterChange(activeFilter === tier.id ? 'all' : tier.id)}
-            whileHover={{ scale: 1.02, y: -5 }}
-            whileTap={{ scale: 0.98 }}
-            className={`relative w-full max-w-2xl p-6 rounded-[32px] border transition-all duration-500 flex items-center gap-6 text-left group
-              ${activeFilter === tier.id 
-                ? `${tier.bg} ${tier.border} shadow-[0_0_40px_rgba(0,0,0,0.1)] dark:shadow-none` 
-                : 'bg-white dark:bg-[#0a0a0a] border-black/5 dark:border-white/5 opacity-60 hover:opacity-100'
-              }`}
-          >
-            <div className={`p-4 rounded-2xl ${tier.bg} ${tier.color}`}>
-              <tier.icon className="w-8 h-8" />
-            </div>
-            <div className="flex-1">
-              <h3 className="text-xl font-black uppercase tracking-widest text-[#050505] dark:text-white mb-1">
-                {t(tier.name)}
-              </h3>
-              <p className="text-sm text-zinc-500">{t(tier.desc)}</p>
-            </div>
-            <div className="hidden sm:flex items-center gap-2">
-               <div className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">Select</div>
-               <ChevronRight className={`w-5 h-5 transition-transform duration-500 ${activeFilter === tier.id ? 'rotate-90 text-cyan-500' : 'text-zinc-400'}`} />
-            </div>
-            
-            {idx < tiers.length - 1 && (
-              <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 hidden lg:block">
-                <div className="w-px h-6 bg-gradient-to-b from-zinc-200 dark:from-zinc-800 to-transparent" />
-                <motion.div 
-                  animate={{ y: [0, 24], opacity: [0, 1, 0] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                  className="absolute top-0 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-cyan-500"
-                />
-              </div>
-            )}
-          </motion.button>
-        ))}
-      </div>
+    <div className="mb-20 flex flex-col md:flex-row gap-4 justify-center">
+      {tiers.map((tier) => (
+        <motion.button
+          key={tier.id}
+          onClick={() => onFilterChange(activeFilter === tier.id ? 'all' : tier.id)}
+          whileHover={{ y: -3 }}
+          whileTap={{ scale: 0.98 }}
+          className={`relative flex-1 max-w-sm p-5 rounded-[28px] border transition-all duration-300 flex items-center gap-4 text-left
+            ${activeFilter === tier.id
+              ? `${tier.bg} ${tier.border}`
+              : 'bg-white dark:bg-[#0a0a0a] border-black/5 dark:border-white/5 opacity-70 hover:opacity-100'
+            }`}
+        >
+          <div className={`p-3 rounded-2xl ${tier.bg} ${tier.color}`}>
+            <tier.icon className="w-6 h-6" />
+          </div>
+          <div className="flex-1">
+            <h3 className="text-sm font-black uppercase tracking-widest text-[#050505] dark:text-white mb-1">{t(tier.name)}</h3>
+            <p className="text-xs text-zinc-500">{t(tier.desc)}</p>
+          </div>
+          <ChevronRight className={`w-4 h-4 transition-transform ${activeFilter === tier.id ? 'rotate-90 text-cyan-500' : 'text-zinc-400'}`} />
+        </motion.button>
+      ))}
     </div>
   );
 };
+
+export const productIconMap: any = { Bot, Activity, Zap, Layers, Globe, Cpu };
 
 const Products: React.FC = () => {
   const { t } = useLanguage();
   const [filter, setFilter] = useState<string>('all');
 
-  const iconMap: any = {
-    Bot: Bot,
-    Activity: Activity,
-    Zap: Zap,
-    Layers: Layers,
-    Globe: Globe,
-    Cpu: Cpu
-  };
-
-  const getProductCategory = (slug: string) => {
-    if (['microbot', 'transfer'].includes(slug)) return 'automation';
-    if (['nexus'].includes(slug)) return 'analytics';
-    if (['onlyvips', 'arayis'].includes(slug)) return 'infrastructure';
-    return 'all';
-  };
-
-  const filteredProducts = PRODUCTS.filter(p => filter === 'all' || getProductCategory(p.slug) === filter);
-
-  const chainCompatibilityMap: any = {
-    microbot: ['ETH', 'BSC', 'BASE', 'TON'],
-    nexus: ['ETH', 'SOL', 'TON', 'ARB'],
-    onlyvips: ['ETH', 'MATIC', 'OP'],
-    arayis: ['ETH', 'POL', 'BASE'],
-    transfer: ['ALL CHAINS']
-  };
+  const filteredProducts = PRODUCTS.filter(p => filter === 'all' || p.category === filter);
 
   return (
     <div className="pt-32 pb-20 bg-white dark:bg-[#050505] transition-colors duration-300">
@@ -166,30 +116,33 @@ const Products: React.FC = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-[10px] font-black uppercase tracking-widest text-cyan-500 mb-6"
           >
             <Cpu className="w-3 h-3" />
-            {t({ en: 'Modular Web3 Stack', tr: 'Modüler Web3 Yığını', ru: 'Модульный стек Web3' })}
+            {t({ en: 'Products & lab', tr: 'Ürünler ve laboratuvar', ru: 'Продукты и лаборатория' })}
           </motion.div>
           <h1 className="text-6xl md:text-8xl font-bold mb-8 tracking-tighter text-[#050505] dark:text-white">
-            {t({ en: 'Explore', tr: 'Keşfet', ru: 'Изучить' })} <br/>
-            <span className="gradient-text">{t({ en: 'The Stack', tr: 'Yığını', ru: 'Стек' })}</span>
+            {t({ en: 'What we', tr: 'Neler', ru: 'Что мы' })} <br />
+            <span className="gradient-text">{t({ en: 'are building', tr: 'inşa ediyoruz', ru: 'создаём' })}</span>
           </h1>
+          <p className="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl mx-auto font-light">
+            {t({
+              en: 'AI assistants, Telegram products and web services we build and run ourselves. Code for each one is on GitHub.',
+              tr: 'Kendimiz geliştirip işlettiğimiz AI asistanlar, Telegram ürünleri ve web hizmetleri. Her birinin kodu GitHub’da.',
+              ru: 'ИИ-ассистенты, продукты для Telegram и веб-сервисы, которые мы делаем и запускаем сами. Код каждого есть на GitHub.'
+            })}
+          </p>
         </div>
 
-        <LiveTicker />
-
-        <ProtocolStack activeFilter={filter} onFilterChange={setFilter} />
+        <CategoryFilter activeFilter={filter} onFilterChange={setFilter} />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-32">
           <AnimatePresence mode="popLayout">
             {filteredProducts.map((product, idx) => {
-              const Icon = iconMap[product.icon] || Cpu;
-              const chains = chainCompatibilityMap[product.slug] || ['ETH'];
-              
+              const Icon = productIconMap[product.icon] || Cpu;
               return (
                 <motion.div
                   key={product.id}
@@ -201,30 +154,26 @@ const Products: React.FC = () => {
                   transition={{ delay: idx * 0.05 }}
                   className="group relative p-8 rounded-[40px] bg-zinc-50 dark:bg-[#0a0a0a] border border-black/5 dark:border-white/5 hover:border-cyan-500/30 hover:bg-zinc-100 dark:hover:bg-[#111111] transition-all flex flex-col"
                 >
-                  <div className="absolute top-8 right-8 flex items-center gap-2">
-                    <div className="relative">
-                      <div className="w-2 h-2 rounded-full bg-green-500" />
-                      <div className="absolute inset-0 w-2 h-2 rounded-full bg-green-500 animate-ping" />
-                    </div>
-                    <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest font-black">Operational</span>
+                  <div className="absolute top-8 right-8">
+                    <StatusBadge status={product.status} />
                   </div>
-                  
+
                   <div className="mb-10 p-5 rounded-2xl bg-white dark:bg-white/5 border border-black/5 dark:border-white/10 w-fit group-hover:scale-110 transition-transform shadow-sm">
                     <Icon className="w-10 h-10 text-cyan-500" />
                   </div>
 
-                  <h3 className="text-3xl font-bold mb-4 text-[#050505] dark:text-white group-hover:text-cyan-500 transition-colors flex items-center gap-3">
+                  <h3 className="text-3xl font-bold mb-4 text-[#050505] dark:text-white group-hover:text-cyan-500 transition-colors">
                     {product.name}
                   </h3>
-                  
-                  <p className="text-zinc-600 dark:text-zinc-500 mb-8 leading-relaxed font-light text-sm line-clamp-2">
+
+                  <p className="text-zinc-600 dark:text-zinc-500 mb-8 leading-relaxed font-light text-sm">
                     {t(product.description)}
                   </p>
 
                   <div className="flex flex-wrap gap-2 mb-8">
-                    {chains.map((chain: string) => (
-                      <span key={chain} className="px-2 py-1 rounded-lg bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 text-[9px] font-mono font-black text-zinc-500 uppercase tracking-tighter">
-                        {chain}
+                    {product.stack.map((tech) => (
+                      <span key={tech} className="px-2 py-1 rounded-lg bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 text-[9px] font-mono font-black text-zinc-500 uppercase tracking-tighter">
+                        {tech}
                       </span>
                     ))}
                   </div>
@@ -238,13 +187,20 @@ const Products: React.FC = () => {
                     ))}
                   </div>
 
-                  <div className="mt-auto pt-6 border-t border-black/5 dark:border-white/5 flex gap-4">
+                  <div className="mt-auto pt-6 border-t border-black/5 dark:border-white/5 flex gap-3">
                     <a href={`#/products/${product.slug}`} className="flex-1 py-4 bg-[#050505] dark:bg-white text-white dark:text-black font-black rounded-2xl text-center text-xs hover:scale-[1.02] transition-transform">
-                      {t({ en: 'Configure System', tr: 'Sistemi Yapılandır', ru: 'Настроить систему' })}
+                      {t({ en: 'Details', tr: 'Detaylar', ru: 'Подробнее' })}
                     </a>
-                    <a href="#/docs" className="p-4 rounded-2xl border border-black/10 dark:border-white/10 text-zinc-400 hover:text-cyan-500 transition-colors bg-white dark:bg-transparent">
-                      <Terminal className="w-4 h-4" />
-                    </a>
+                    {product.demoUrl && (
+                      <a href={product.demoUrl} target="_blank" rel="noopener noreferrer" title="Demo" className="p-4 rounded-2xl border border-black/10 dark:border-white/10 text-zinc-400 hover:text-cyan-500 transition-colors bg-white dark:bg-transparent">
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    )}
+                    {product.repoUrl && (
+                      <a href={product.repoUrl} target="_blank" rel="noopener noreferrer" title="GitHub" className="p-4 rounded-2xl border border-black/10 dark:border-white/10 text-zinc-400 hover:text-cyan-500 transition-colors bg-white dark:bg-transparent">
+                        <Github className="w-4 h-4" />
+                      </a>
+                    )}
                   </div>
                 </motion.div>
               );
@@ -252,34 +208,80 @@ const Products: React.FC = () => {
           </AnimatePresence>
         </div>
 
-        <motion.div 
+        {/* Lab */}
+        <div className="mb-32">
+          <div className="flex items-center gap-4 mb-4">
+            <div className="p-3 rounded-2xl bg-cyan-500/10 text-cyan-500"><FlaskConical className="w-6 h-6" /></div>
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-[#050505] dark:text-white">
+              {t({ en: 'From the lab', tr: 'Laboratuvardan', ru: 'Из лаборатории' })}
+            </h2>
+          </div>
+          <p className="text-zinc-600 dark:text-zinc-500 text-lg font-light mb-12 max-w-2xl">
+            {t({
+              en: 'Experiments and earlier builds. Each one is open source on GitHub.',
+              tr: 'Denemeler ve önceki çalışmalar. Hepsinin kodu GitHub’da açık.',
+              ru: 'Эксперименты и прежние разработки. Код каждого открыт на GitHub.'
+            })}
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {LAB_GROUPS.map((group) => (
+              <div key={group.id} className="p-8 rounded-[32px] bg-zinc-50 dark:bg-[#0a0a0a] border border-black/5 dark:border-white/5">
+                <h3 className="text-xs font-black uppercase tracking-[0.3em] text-zinc-500 mb-6">{t(group.title)}</h3>
+                <div className="space-y-5">
+                  {group.projects.map((project) => (
+                    <div key={project.name} className="flex items-start justify-between gap-4">
+                      <div>
+                        <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-[#050505] dark:text-white hover:text-cyan-500 transition-colors">
+                          {project.name}
+                        </a>
+                        <p className="text-sm text-zinc-600 dark:text-zinc-400 font-light">{t(project.description)}</p>
+                        <p className="text-[10px] font-mono text-zinc-400 uppercase tracking-wider mt-1">{project.stack}</p>
+                      </div>
+                      <div className="flex gap-2 shrink-0">
+                        {project.demoUrl && (
+                          <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" title="Demo" className="text-zinc-400 hover:text-cyan-500">
+                            <ExternalLink className="w-4 h-4" />
+                          </a>
+                        )}
+                        <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" title="GitHub" className="text-zinc-400 hover:text-cyan-500">
+                          <Github className="w-4 h-4" />
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           className="p-12 md:p-24 rounded-[60px] bg-[#050505] text-white text-center relative overflow-hidden"
         >
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,#00f3ff15,transparent_70%)]" />
           <div className="relative z-10 max-w-3xl mx-auto">
-            <div className="flex justify-center gap-6 mb-12">
-               <div className="p-4 rounded-full bg-white/5 border border-white/10"><Globe className="w-8 h-8 text-cyan-400" /></div>
-               <div className="p-4 rounded-full bg-white/5 border border-white/10"><Zap className="w-8 h-8 text-green-400" /></div>
-               <div className="p-4 rounded-full bg-white/5 border border-white/10"><Layers className="w-8 h-8 text-purple-400" /></div>
-            </div>
             <h2 className="text-4xl md:text-6xl font-bold mb-8 tracking-tighter">
-              {t({ en: 'Scale with SiyahKare', tr: 'SiyahKare ile Ölçeklenin', ru: 'Масштабируйтесь с SiyahKare' })}
+              {t({ en: 'Have a project in mind?', tr: 'Aklınızda bir proje mi var?', ru: 'Есть идея проекта?' })}
             </h2>
             <p className="text-zinc-400 text-xl mb-12 font-light leading-relaxed">
               {t({
-                en: 'Join institutional partners leveraging our protocol for high-performance decentralized operations.',
-                tr: 'Yüksek performanslı merkeziyetsiz operasyonlar için protokolümüzü kullanan kurumsal ortaklara katılın.',
-                ru: 'Присоединяйтесь к институциональным партнерам, использующим наш протокол для децентрализованных операций.'
+                en: 'We build AI assistants for businesses, Telegram bots and Mini Apps with Stars payments, and Web3 systems.',
+                tr: 'İşletmeler için AI asistanlar, Stars ödemeli Telegram botları ve Mini App’ler, Web3 sistemleri geliştiriyoruz.',
+                ru: 'Мы делаем ИИ-ассистентов для бизнеса, Telegram-ботов и Mini App с оплатой в Stars, а также Web3-системы.'
               })}
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <a href="#/contact" className="px-12 py-5 bg-white text-black font-black rounded-2xl hover:bg-cyan-400 transition-all text-lg shadow-2xl">
-                {t({ en: 'Request API Suite', tr: 'API Seti İste', ru: 'Запросить пакет API' })}
+                {t({ en: 'Get in touch', tr: 'İletişime geç', ru: 'Связаться' })}
               </a>
-              <a href="#/docs" className="px-12 py-5 border border-white/20 rounded-2xl font-bold hover:bg-white/5 transition-all text-lg backdrop-blur-md">
-                {t({ en: 'Read Whitepaper', tr: 'Teknik Belgeyi Oku', ru: 'Читать Whitepaper' })}
+              <a href="https://github.com/SiyahKare" target="_blank" rel="noopener noreferrer" className="px-12 py-5 border border-white/20 rounded-2xl font-bold hover:bg-white/5 transition-all text-lg backdrop-blur-md inline-flex items-center justify-center gap-2">
+                <Github className="w-5 h-5" /> SiyahKare
+              </a>
+              <a href="https://github.com/onurmutlu" target="_blank" rel="noopener noreferrer" className="px-12 py-5 border border-white/20 rounded-2xl font-bold hover:bg-white/5 transition-all text-lg backdrop-blur-md inline-flex items-center justify-center gap-2">
+                <Github className="w-5 h-5" /> onurmutlu
               </a>
             </div>
           </div>

@@ -1,8 +1,8 @@
 
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { PRODUCTS } from '../constants.tsx';
-import { ArrowRight, Bot, Activity, Zap, Shield, Globe, Cpu } from 'lucide-react';
+import { PRODUCTS, LAB_GROUPS } from '../constants.tsx';
+import { ArrowRight, Bot, Activity, Zap, Globe, Cpu, Layers, FlaskConical, Languages } from 'lucide-react';
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
 
 const HeroBackground = () => {
@@ -180,7 +180,7 @@ const Home: React.FC = () => {
     Bot: Bot,
     Activity: Activity,
     Zap: Zap,
-    Layers: Cpu,
+    Layers: Layers,
     Globe: Globe
   };
 
@@ -208,7 +208,7 @@ const Home: React.FC = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
               </span>
-              {t({ en: 'Nexus V3 Protocol is Live', tr: 'Nexus V3 Protokolü Yayında', ru: 'Протокол Nexus V3 запущен' })}
+              {t({ en: 'New: SoruPilot for Trendyol sellers', tr: 'Yeni: Trendyol satıcıları için SoruPilot', ru: 'Новое: SoruPilot для продавцов Trendyol' })}
             </motion.div>
             
             <h1 className="text-6xl md:text-9xl font-bold tracking-tighter mb-10 bg-gradient-to-b from-[#050505] dark:from-white via-[#050505] dark:via-white to-black/40 dark:to-white/40 bg-clip-text text-transparent leading-[0.9] lg:leading-[0.85]">
@@ -283,14 +283,14 @@ const Home: React.FC = () => {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-24 gap-10">
             <div className="max-w-2xl">
               <h2 className="text-4xl md:text-6xl font-bold mb-8 tracking-tight text-[#050505] dark:text-white leading-none">
-                {t({ en: 'The Core Ecosystem', tr: 'Çekirdek Ekosistem', ru: 'Основная экосистема' })}
+                {t({ en: 'What we are building', tr: 'Neler inşa ediyoruz', ru: 'Что мы создаём' })}
               </h2>
               <p className="text-zinc-600 dark:text-zinc-500 text-xl font-light">
-                {t({ en: 'Modular tools engineered for high-frequency decentralised operations.', tr: 'Yüksek frekanslı merkezi olmayan operasyonlar için tasarlanmış modüler araçlar.', ru: 'Модульные инструменты для высокочастотных децентрализованных операций.' })}
+                {t({ en: 'AI assistants and Telegram products that help businesses answer customers and sell.', tr: 'İşletmelerin müşteriye cevap vermesine ve satış yapmasına yardım eden AI asistanlar ve Telegram ürünleri.', ru: 'ИИ-ассистенты и продукты для Telegram, которые помогают бизнесу отвечать клиентам и продавать.' })}
               </p>
             </div>
             <a href="#/products" className="flex items-center gap-3 text-cyan-500 dark:text-cyan-400 font-black group px-8 py-4 rounded-2xl bg-cyan-500/5 hover:bg-cyan-500/10 transition-all border border-cyan-500/20">
-              {t({ en: 'Explore Stack', tr: 'Yığını Keşfet', ru: 'Исследовать стек' })} 
+              {t({ en: 'All products', tr: 'Tüm ürünler', ru: 'Все продукты' })} 
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </a>
           </div>
@@ -324,7 +324,7 @@ const Home: React.FC = () => {
                     ))}
                   </ul>
                   <a href={`#/products/${product.slug}`} className="text-sm font-black text-[#050505] dark:text-white group-hover:text-cyan-500 dark:group-hover:text-cyan-400 flex items-center gap-3 relative z-10 transition-colors">
-                    {t({ en: 'Technical Specs', tr: 'Teknik Detaylar', ru: 'Технические хар-ки' })}
+                    {t({ en: 'Details', tr: 'Detaylar', ru: 'Подробнее' })}
                     <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-all translate-x-[-10px] group-hover:translate-x-0" />
                   </a>
                 </motion.div>
@@ -340,10 +340,10 @@ const Home: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-20 text-center">
             {[
-              { label: 'Total Volume', value: '$1.4B+', icon: Activity },
-              { label: 'Nodes Worldwide', value: '42k+', icon: Globe },
-              { label: 'Uptime', value: '99.99%', icon: Shield },
-              { label: 'Response Time', value: '<20ms', icon: Cpu }
+              { label: { en: 'Products', tr: 'Ürün', ru: 'Продуктов' }, value: String(PRODUCTS.length), icon: Activity },
+              { label: { en: 'Lab projects', tr: 'Laboratuvar projesi', ru: 'Проектов в лаборатории' }, value: String(LAB_GROUPS.reduce((n, g) => n + g.projects.length, 0)), icon: FlaskConical },
+              { label: { en: 'Markets', tr: 'Pazar', ru: 'Рынки' }, value: 'TR · RU', icon: Globe },
+              { label: { en: 'Site languages', tr: 'Site dili', ru: 'Языка сайта' }, value: '3', icon: Languages }
             ].map((stat, i) => (
               <motion.div 
                 key={i} 
@@ -356,7 +356,7 @@ const Home: React.FC = () => {
                   <stat.icon className="w-full h-full" />
                 </div>
                 <div className="text-6xl md:text-7xl font-black tracking-tighter text-[#050505] dark:text-white leading-none">{stat.value}</div>
-                <div className="text-[11px] uppercase tracking-[0.4em] text-zinc-500 dark:text-zinc-500 font-black">{stat.label}</div>
+                <div className="text-[11px] uppercase tracking-[0.4em] text-zinc-500 dark:text-zinc-500 font-black">{t(stat.label)}</div>
               </motion.div>
             ))}
           </div>
@@ -385,9 +385,9 @@ const Home: React.FC = () => {
                </h2>
                <p className="text-zinc-400 text-xl md:text-2xl mb-20 font-light max-w-2xl mx-auto leading-relaxed">
                   {t({
-                    en: 'Join thousands of developers and institutions using our protocol to automate the digital economy.',
-                    tr: 'Dijital ekonomiyi otomatikleştirmek için protokolümüzü kullanan binlerce geliştiriciye ve kuruma katılın.',
-                    ru: 'Присоединяйтесь к тысячам разработчиков и организаций, использующих наш протокол для автоматизации цифровой экономики.'
+                    en: 'Tell us what your business needs. We build AI assistants, Telegram bots and Mini Apps, and Web3 systems.',
+                    tr: 'İşletmenizin neye ihtiyacı olduğunu anlatın. AI asistanlar, Telegram botları ve Mini App’ler, Web3 sistemleri geliştiriyoruz.',
+                    ru: 'Расскажите, что нужно вашему бизнесу. Мы делаем ИИ-ассистентов, Telegram-ботов и Mini App, а также Web3-системы.'
                   })}
                </p>
                <div className="flex flex-col sm:flex-row gap-10 justify-center">

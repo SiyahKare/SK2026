@@ -1,5 +1,5 @@
 
-import { Language, NavItem, Product } from './types';
+import { Language, LabGroup, NavItem, Product } from './types';
 
 export const LANGUAGES: { code: Language; label: string; flag: string }[] = [
   { code: 'en', label: 'English', flag: '🇺🇸' },
@@ -17,140 +17,256 @@ export const NAV_ITEMS: NavItem[] = [
   { label: { en: 'Contact', tr: 'İletişim', ru: 'Контакты' }, path: '/contact' },
 ];
 
+const GH = 'https://github.com';
+
+const spec = (en: string, tr: string, ru: string, value: string) => ({ label: { en, tr, ru }, value });
+
+// Showcase: SiyahKare'nin şu an geliştirdiği ürünler.
+// Bu liste github.com/onurmutlu ve github.com/SiyahKare ana sayfalarıyla aynı tutulur.
 export const PRODUCTS: Product[] = [
   {
-    id: '1',
-    name: 'MicroBot',
-    slug: 'microbot',
+    id: 'sorupilot',
+    name: 'SoruPilot',
+    slug: 'sorupilot',
     icon: 'Bot',
+    category: 'ai',
+    status: 'building',
+    repoUrl: `${GH}/onurmutlu/sorupilot`,
     description: {
-      en: 'High-frequency micro-transaction automation for advanced DeFi strategies.',
-      tr: 'Gelişmiş DeFi stratejileri için yüksek frekanslı mikro işlem otomasyonu.',
-      ru: 'Высокочастотная автоматизация микротранзакций для продвинутых DeFi-стратегий.'
+      en: 'Drafts AI answers to Trendyol customer questions; the seller approves them in Telegram with one tap.',
+      tr: "Trendyol müşteri sorularına yapay zekâ ile cevap taslağı yazar, satıcı Telegram'dan tek dokunuşla onaylar.",
+      ru: 'Готовит ИИ-ответы на вопросы покупателей Trendyol; продавец одобряет их в Telegram одним нажатием.'
     },
     longDescription: {
-      en: 'MicroBot is the pinnacle of automated blockchain interaction. Designed for high-frequency trading and complex multi-step DeFi maneuvers, it leverages our proprietary low-latency node network to ensure execution speeds that outpace the competition. Whether it is frontrunning prevention, cross-DEX arbitrage, or automated yield harvesting, MicroBot provides the atomic precision required by modern digital finance.',
-      tr: 'MicroBot, otomatik blok zinciri etkileşiminin zirvesidir. Yüksek frekanslı ticaret ve karmaşık çok adımlı DeFi manevraları için tasarlanan bu araç, rakiplerini geride bırakan yürütme hızlarını garanti etmek için tescilli düşük gecikmeli düğüm ağımızdan yararlanır. Önden çalıştırma (frontrunning) önleme, çapraz DEX arbitrajı veya otomatik verim toplama olsun, MicroBot modern dijital finansın gerektirdiği atomik hassasiyeti sağlar.',
-      ru: 'MicroBot — это вершина автоматизированного взаимодействия с блокчейном. Разработанный для высокочастотной торговли и сложных многоэтапных маневров DeFi, он использует нашу собственную сеть узлов с низкой задержкой для обеспечения скорости исполнения, опережающей конкурентов. Будь то предотвращение опережения (frontrunning), межбиржевой арбитраж или автоматический сбор прибыли, MicroBot обеспечивает атомарную точность, необходимую современным цифровым финансам.'
+      en: 'SoruPilot checks a store for new Trendyol questions every two minutes. Claude writes a draft from the product details and the store\'s own rules, and the seller gets it in Telegram with Send, Edit and Skip buttons. In auto mode it sends simple answers it is sure about by itself, while complaints, returns and health questions always wait for the seller.',
+      tr: "SoruPilot, mağazaya gelen yeni Trendyol sorularını iki dakikada bir tarar. Claude, ürün bilgisi ve mağazanın kendi kurallarıyla bir cevap taslağı yazar; satıcı taslağı Telegram'da Gönder, Düzenle ve Atla butonlarıyla alır. Otomatik modda emin olduğu basit soruları kendisi cevaplar; şikâyet, iade ve sağlık gibi konular her zaman satıcının onayına düşer.",
+      ru: 'SoruPilot каждые две минуты проверяет новые вопросы в магазине Trendyol. Claude пишет черновик на основе данных товара и правил магазина, а продавец получает его в Telegram с кнопками «Отправить», «Изменить» и «Пропустить». В автоматическом режиме простые ответы уходят сами, а жалобы, возвраты и вопросы о здоровье всегда ждут продавца.'
     },
     features: {
-      en: ['Arb-optimization', 'Gas-efficient routing', 'Multi-DEX integration', 'MEV Shielding', 'Sub-second Finality'],
-      tr: ['Arbitraj optimizasyonu', 'Gaz verimli yönlendirme', 'Çoklu DEX entegrasyonu', 'MEV Koruması', 'Saniye Altı Kesinlik'],
-      ru: ['Арбитражная оптимизация', 'Маршрутизация с экономией газа', 'Интеграция с несколькими DEX', 'Защита от MEV', 'Финальность за доли секунды']
+      en: ['Approve answers from Telegram', 'Auto mode for simple questions', 'Store rules and product details', 'Encrypted seller API keys', 'Seller panel as a Mini App'],
+      tr: ["Telegram'dan onaylı cevap", 'Basit sorular için otomatik mod', 'Mağaza kuralları ve ürün bilgisi', 'Şifreli satıcı API anahtarları', 'Mini App olarak satıcı paneli'],
+      ru: ['Одобрение ответов в Telegram', 'Авторежим для простых вопросов', 'Правила магазина и данные товара', 'Зашифрованные ключи API', 'Панель продавца как Mini App']
     },
+    stack: ['FastAPI', 'Claude', 'Trendyol API', 'Telegram'],
     specs: [
-      { label: { en: 'Avg Latency', tr: 'Ort. Gecikme', ru: 'Сред. задержка' }, value: '24ms' },
-      { label: { en: 'Max Throughput', tr: 'Maks. İşlem', ru: 'Макс. пропускная способность' }, value: '5k TPS' },
-      { label: { en: 'Audit Status', tr: 'Denetim Durumu', ru: 'Статус аудита' }, value: 'Certified' },
-      { label: { en: 'Language', tr: 'Dil', ru: 'Язык' }, value: 'Rust / C++' }
+      spec('Marketplace', 'Pazaryeri', 'Маркетплейс', 'Trendyol'),
+      spec('AI model', 'AI modeli', 'Модель ИИ', 'Claude'),
+      spec('Approval', 'Onay', 'Одобрение', 'Telegram'),
+      spec('Backend', 'Altyapı', 'Бэкенд', 'Python · FastAPI')
     ]
   },
   {
-    id: '2',
-    name: 'Nexus Insights',
-    slug: 'nexus',
-    icon: 'Activity',
-    description: {
-      en: 'Real-time on-chain behavioral analysis and whale tracking engine.',
-      tr: 'Gerçek zamanlı zincir içi davranış analizi ve balina takip motoru.',
-      ru: 'Анализ поведения в сети в реальном времени и механизм отслеживания китов.'
-    },
-    longDescription: {
-      en: 'Nexus Insights transforms raw blockchain data into actionable intelligence. By monitoring hundreds of thousands of wallets and protocol events in real-time, Nexus identifies emerging trends, massive capital movements, and potential market shifts before they hit the headlines. Our machine learning layer filters noise to provide clear signals for institutional traders and risk managers.',
-      tr: 'Nexus Insights, ham blok zinciri verilerini eyleme geçirilebilir zekaya dönüştürür. Gerçek zamanlı olarak yüz binlerce cüzdanı ve protokol olayını izleyen Nexus, ortaya çıkan trendleri, devasa sermaye hareketlerini ve potansiyel pazar değişimlerini manşetlere düşmeden önce tanımlar. Makine öğrenimi katmanımız, kurumsal tüccarlar ve risk yöneticileri için net sinyaller sağlamak üzere gürültüyü filtreler.',
-      ru: 'Nexus Insights превращает необработанные данные блокчейна в полезную информацию. Отслеживая сотни тысяч кошельков и событий протоколов в режиме реального времени, Nexus выявляет возникающие тенденции, массовые движения капитала и потенциальные рыночные сдвиги еще до того, как они попадут в заголовки газет. Наш уровень машинного обучения фильтрует шум, обеспечивая четкие сигналы для институциональных трейдеров и риск-менеджеров.'
-    },
-    features: {
-      en: ['Smart money tracking', 'Predictive alerts', 'Sentiment scoring', 'Custom Webhooks', 'Historical Backtesting'],
-      tr: ['Akıllı para takibi', 'Tahmine dayalı uyarılar', 'Duygu puanlaması', 'Özel Webhook\'lar', 'Geçmiş Backtest'],
-      ru: ['Отслеживание умных денег', 'Прогнозные оповещения', 'Оценка настроений', 'Кастомные вебхуки', 'Историческое тестирование']
-    },
-    specs: [
-      { label: { en: 'Data Refresh', tr: 'Veri Yenileme', ru: 'Обновление данных' }, value: 'Real-time' },
-      { label: { en: 'Monitored Assets', tr: 'İzlenen Varlıklar', ru: 'Активы под мониторингом' }, value: '10k+' },
-      { label: { en: 'AI Model', tr: 'AI Modeli', ru: 'Модель ИИ' }, value: 'BERT-Nexus' },
-      { label: { en: 'Accuracy', tr: 'Doğruluk', ru: 'Точность' }, value: '94.2%' }
-    ]
-  },
-  {
-    id: '3',
-    name: 'OnlyVips',
-    slug: 'onlyvips',
+    id: 'stars',
+    name: 'Stars Mini App Kit',
+    slug: 'stars',
     icon: 'Zap',
+    category: 'telegram',
+    status: 'building',
+    repoUrl: `${GH}/onurmutlu/stars`,
     description: {
-      en: 'Tiered Web3 access control and exclusive community gating system.',
-      tr: 'Kademeli Web3 erişim kontrolü ve özel topluluk geçiş sistemi.',
-      ru: 'Многоуровневый контроль доступа Web3 и эксклюзивная система шлюзов сообщества.'
+      en: 'A ready-made shop for selling digital products and subscriptions inside Telegram with Telegram Stars.',
+      tr: "Telegram Stars ile Telegram içinde dijital ürün ve abonelik satan hazır mağaza.",
+      ru: 'Готовый магазин для продажи цифровых товаров и подписок внутри Telegram за Telegram Stars.'
     },
     longDescription: {
-      en: 'OnlyVips is the definitive infrastructure for digital exclusivity. It allows projects and creators to build tiered ecosystems where access is dynamically governed by NFT ownership, token balances, or DAO reputation. Seamlessly integrated with major social platforms and dApps, OnlyVips ensures that your most valuable community members get the premium experience they deserve.',
-      tr: 'OnlyVips, dijital ayrıcalık için kesin altyapıdır. Projelerin ve içerik oluşturucuların, erişimin NFT sahipliği, token bakiyeleri veya DAO itibarı tarafından dinamik olarak yönetildiği kademeli ekosistemler oluşturmasına olanak tanır. Başlıca sosyal platformlar ve dApp\'lerle sorunsuz bir şekilde entegre olan OnlyVips, en değerli topluluk üyelerinizin hak ettikleri premium deneyimi almalarını sağlar.',
-      ru: 'OnlyVips — это окончательная инфраструктура для цифровой эксклюзивности. Она позволяет проектам и создателям создавать многоуровневые экосистемы, где доступ динамически регулируется владением NFT, балансом токенов или репутацией в DAO. Плавно интегрируясь с основными социальными платформами и dApps, OnlyVips гарантирует, что ваши самые ценные члены сообщества получат премиальный опыт, которого они заслуживают.'
+      en: 'Telegram requires digital goods, subscriptions and AI access sold in bots and Mini Apps to be paid in Stars. Stars Mini App Kit brings a bot in line with that rule in a few hours: a Mini App storefront, one-tap Stars payments, a purchase library, and monthly subscriptions that renew through Telegram\'s own 30-day Star subscriptions.',
+      tr: "Telegram, botlarda ve Mini App'lerde satılan dijital ürün, abonelik ve AI erişiminin Stars ile ödenmesini istiyor. Stars Mini App Kit bir botu birkaç saatte bu kurala uygun hale getirir: Mini App vitrin, Stars ile tek dokunuşla ödeme, \"Satın aldıklarım\" kütüphanesi ve Telegram'ın 30 günlük Star aboneliğiyle kendiliğinden yenilenen aylık abonelikler.",
+      ru: 'Telegram требует, чтобы цифровые товары, подписки и доступ к ИИ в ботах и Mini App оплачивались в Stars. Stars Mini App Kit за несколько часов приводит бота к этому правилу: витрина в Mini App, оплата Stars в одно касание, библиотека покупок и ежемесячные подписки, которые продлеваются через 30-дневные подписки Telegram.'
     },
     features: {
-      en: ['NFT utility gating', 'Revenue sharing', 'DAO governance sync', 'Multi-chain verification', 'Custom branding'],
-      tr: ['NFT yardımcı programı geçişi', 'Gelir paylaşımı', 'DAO yönetişim senkronizasyonu', 'Çok zincirli doğrulama', 'Özel markalama'],
-      ru: ['NFT гейтинг', 'Распределение доходов', 'Синхронизация управления DAO', 'Мультичейн верификация', 'Кастомный брендинг']
+      en: ['Mini App storefront', 'One-tap Stars payments', 'Monthly Star subscriptions', 'Subscription status alerts', 'Turkish and English'],
+      tr: ['Mini App vitrin', 'Stars ile tek dokunuşla ödeme', 'Aylık Star abonelikleri', 'Abonelik durumu bildirimleri', 'Türkçe ve İngilizce'],
+      ru: ['Витрина в Mini App', 'Оплата Stars в одно касание', 'Ежемесячные подписки в Stars', 'Уведомления о статусе подписки', 'Турецкий и английский']
     },
+    stack: ['Telegram Mini Apps', 'Telegram Stars', 'FastAPI'],
     specs: [
-      { label: { en: 'Integrations', tr: 'Entegrasyonlar', ru: 'Интеграции' }, value: 'Discord/TG' },
-      { label: { en: 'Verification', tr: 'Doğrulama', ru: 'Верификация' }, value: 'Zero-Knowledge' },
-      { label: { en: 'Chains', tr: 'Zincirler', ru: 'Сети' }, value: '15+' },
-      { label: { en: 'Setup Time', tr: 'Kurulum Süresi', ru: 'Время настройки' }, value: '< 5 mins' }
+      spec('Payments', 'Ödeme', 'Оплата', 'Telegram Stars (XTR)'),
+      spec('Products', 'Ürünler', 'Товары', 'One-time · Monthly'),
+      spec('Interface', 'Arayüz', 'Интерфейс', 'Telegram Mini App'),
+      spec('Backend', 'Altyapı', 'Бэкенд', 'Python · FastAPI')
     ]
   },
   {
-    id: '4',
-    name: 'Arayış Evreni',
-    slug: 'arayis',
+    id: 'vekil',
+    name: 'Vekil',
+    slug: 'vekil',
+    icon: 'Activity',
+    category: 'ai',
+    status: 'building',
+    repoUrl: `${GH}/onurmutlu/vekil`,
+    description: {
+      en: "An AI assistant that answers customers from a business's own Telegram account and hands off to the owner when needed.",
+      tr: 'İşletmenin kendi Telegram hesabından müşterilere cevap veren, gerektiğinde işi sahibine devreden AI asistan.',
+      ru: 'ИИ-ассистент, который отвечает клиентам с собственного Telegram-аккаунта бизнеса и передаёт диалог владельцу, когда нужно.'
+    },
+    longDescription: {
+      en: 'Vekil connects to a business account through Telegram Business and answers customers only with what the owner put in its knowledge base: prices, hours and rules. When it does not know, it says it will check and hands over. Complaints, requests for a person, bargaining, returns and payment problems go straight to the owner, and the assistant stays quiet in that chat until the owner turns it back on.',
+      tr: "Vekil, Telegram Business üzerinden işletme hesabına bağlanır ve müşterilere yalnızca sahibinin bilgi bankasına girdiği bilgilerle cevap verir: fiyatlar, saatler, kurallar. Bilmediği bir şeyde uydurmaz, kontrol edip döneceğini söyler ve devreder. Şikâyet, insan isteği, pazarlık, iade ve ödeme sorunları doğrudan sahibine gider; asistan o sohbette, sahibi yeniden açana kadar susar.",
+      ru: 'Vekil подключается к бизнес-аккаунту через Telegram Business и отвечает клиентам только тем, что владелец внёс в базу знаний: цены, часы работы, правила. Если ответа нет, он не выдумывает, а обещает уточнить и передаёт диалог. Жалобы, просьбы позвать человека, торг, возвраты и проблемы с оплатой сразу уходят владельцу, а ассистент молчит в этом чате, пока владелец снова его не включит.'
+    },
+    features: {
+      en: ["Answers from the owner's account", 'Knowledge base only, no guessing', 'Hand-off rules to the owner', 'Web panel and Mini App', 'Subscription with Telegram Stars'],
+      tr: ['Sahibinin hesabından cevap', 'Yalnızca bilgi bankası, uydurma yok', 'Sahibine devretme kuralları', 'Web paneli ve Mini App', 'Telegram Stars ile abonelik'],
+      ru: ['Ответы с аккаунта владельца', 'Только база знаний, без выдумок', 'Правила передачи владельцу', 'Веб-панель и Mini App', 'Подписка за Telegram Stars']
+    },
+    stack: ['Telegram Business', 'Claude', 'Telegram Stars'],
+    specs: [
+      spec('Channel', 'Kanal', 'Канал', 'Telegram Business'),
+      spec('AI model', 'AI modeli', 'Модель ИИ', 'Claude'),
+      spec('Billing', 'Ödeme', 'Оплата', 'Telegram Stars'),
+      spec('Panel', 'Panel', 'Панель', 'Web · Mini App')
+    ]
+  },
+  {
+    id: 'okoshko',
+    name: 'Окошко',
+    slug: 'okoshko',
     icon: 'Globe',
+    category: 'ai',
+    status: 'live',
+    repoUrl: `${GH}/SiyahKare/okoshko`,
+    demoUrl: 'https://okoshko.siyahkare.workers.dev',
     description: {
-      en: 'Immersive meta-discovery platform for tokenized real-world assets.',
-      tr: 'Tokenlaştırılmış gerçek dünya varlıkları için sürükleyici meta-keşif platformu.',
-      ru: 'Иммерсивная платформа мета-поиска для токенизированных активов реального мира.'
+      en: 'An AI front desk for small businesses, with a live multilingual demo (RU / EN / TR).',
+      tr: 'Küçük işletmeler için AI ön masa; Rusça, İngilizce ve Türkçe canlı demosu var.',
+      ru: 'ИИ-администратор для малого бизнеса с живым демо на трёх языках (RU / EN / TR).'
     },
     longDescription: {
-      en: 'Arayış Evreni bridges the gap between the physical and digital realms. This spatial discovery platform allows users to explore and interact with tokenized real-world assets (RWA) in a rich 3D environment. From real estate to fine art, Arayış provides the visual transparency and cryptographic proof needed to trade physical value on-chain with confidence.',
-      tr: 'Arayış Evreni, fiziksel ve dijital alemler arasındaki boşluğu doldurur. Bu mekansal keşif platformu, kullanıcıların zengin bir 3B ortamda tokenlaştırılmış gerçek dünya varlıklarını (RWA) keşfetmelerine ve onlarla etkileşim kurmalarına olanak tanır. Gayrimenkulden güzel sanatlara kadar Arayış, fiziksel değeri zincir üzerinde güvenle alıp satmak için gereken görsel şeffaflığı ve kriptografik kanıtı sağlar.',
-      ru: 'Arayış Evreni сокращает разрыв между физическим и цифровым мирами. Эта платформа пространственного поиска позволяет пользователям исследовать токенизированные активы реального мира (RWA) и взаимодействовать с ними в насыщенной 3D-среде. От недвижимости до изобразительного искусства, Arayış обеспечивает визуальную прозрачность и криптографические доказательства, необходимые для уверенной торговли физическими ценностями в сети.'
+      en: 'Okoshko answers a small business\'s customers like a front desk would, in the customer\'s own language. The product site has a live demo of an AI administrator for an accounting firm. It calls models in the OpenAI-compatible format, so the same code runs on OpenAI for the demo and on Yandex AI Studio in production.',
+      tr: "Окошко, küçük bir işletmenin müşterilerine bir ön masa gibi, müşterinin kendi dilinde cevap verir. Ürün sitesinde bir muhasebe firması için çalışan AI yöneticinin canlı demosu var. Modelleri OpenAI uyumlu biçimde çağırdığı için aynı kod demoda OpenAI, gerçek kullanımda Yandex AI Studio ile çalışır.",
+      ru: 'Окошко отвечает клиентам малого бизнеса как администратор на ресепшене, на языке клиента. На сайте продукта есть живое демо ИИ-администратора бухгалтерской фирмы. Модели вызываются в формате, совместимом с OpenAI, поэтому один и тот же код работает с OpenAI в демо и с Yandex AI Studio в рабочей версии.'
     },
     features: {
-      en: ['RWA tokenization', 'Spatial data viz', 'Asset marketplace', 'Legal compliance layer', 'Fractional ownership'],
-      tr: ['RWA tokenizasyonu', 'Mekansal veri viz', 'Varlık pazarı', 'Yasal uyum katmanı', 'Kısmi mülkiyet'],
-      ru: ['Токенизация RWA', 'Визуализация данных', 'Маркетплейс активов', 'Слой юридического соответствия', 'Дробное владение']
+      en: ['Live demo on the site', 'Russian, English and Turkish', 'Yandex AI Studio ready', 'Runs on Cloudflare Workers', 'Rate limits for public use'],
+      tr: ['Sitede canlı demo', 'Rusça, İngilizce ve Türkçe', 'Yandex AI Studio ile çalışmaya hazır', 'Cloudflare Workers üzerinde', 'Herkese açık kullanım için hız sınırı'],
+      ru: ['Живое демо на сайте', 'Русский, английский и турецкий', 'Готов к Yandex AI Studio', 'Работает на Cloudflare Workers', 'Ограничения для публичного демо']
     },
+    stack: ['Cloudflare Workers', 'OpenAI-compatible API', 'Yandex AI Studio'],
     specs: [
-      { label: { en: 'Visualization', tr: 'Görselleştirme', ru: 'Визуализация' }, value: 'Unreal Engine 5' },
-      { label: { en: 'RWA Standard', tr: 'RWA Standardı', ru: 'Стандарт RWA' }, value: 'ERC-3643' },
-      { label: { en: 'Compliance', tr: 'Uyum', ru: 'Комплаенс' }, value: 'KYC/AML' },
-      { label: { en: 'Asset Classes', tr: 'Varlık Sınıfları', ru: 'Классы активов' }, value: '5 Classes' }
+      spec('Languages', 'Diller', 'Языки', 'RU · EN · TR'),
+      spec('Hosting', 'Barındırma', 'Хостинг', 'Cloudflare Workers'),
+      spec('Models', 'Modeller', 'Модели', 'OpenAI · YandexGPT'),
+      spec('Demo', 'Demo', 'Демо', 'Live')
     ]
   },
   {
-    id: '5',
-    name: 'Transfer Bot',
-    slug: 'transfer',
+    id: 'yahyakaptanusta',
+    name: 'YahyaKaptanUsta',
+    slug: 'yahyakaptanusta',
     icon: 'Layers',
+    category: 'web',
+    status: 'building',
+    repoUrl: `${GH}/SiyahKare/yahyakaptanusta`,
     description: {
-      en: 'Institutional-grade cross-chain asset bridging and liquidity movement.',
-      tr: 'Kurumsal düzeyde çapraz zincir varlık köprüleme ve likidite hareketi.',
-      ru: 'Межсетевой мост активов институционального уровня и движение ликвидности.'
+      en: 'A site for finding tradespeople and booking moving help, with its own request form and CRM panel.',
+      tr: 'Usta bulma ve eşya taşıma sitesi; kendi talep formu ve CRM paneliyle.',
+      ru: 'Сайт для поиска мастеров и заказа переезда, со своей формой заявки и CRM-панелью.'
     },
     longDescription: {
-      en: 'Transfer Bot is the ultimate orchestrator for global liquidity. Designed for institutions managing capital across diverse ecosystems, it automates the complex process of bridging assets while optimizing for speed, cost, and security. Its atomic swap architecture ensures that assets are never left in limbo during the transfer process.',
-      tr: 'Transfer Bot, küresel likidite için nihai düzenleyicidir. Çeşitli ekosistemlerde sermaye yöneten kurumlar için tasarlanan bu araç, varlıkları köprülemenin karmaşık sürecini otomatikleştirirken hız, maliyet ve güvenlik açısından optimizasyon sağlar. Atomik takas mimarisi, transfer süreci sırasında varlıkların asla belirsizlikte kalmamasını sağlar.',
-      ru: 'Transfer Bot — это совершенный оркестратор глобальной ликвидности. Разработанный для институтов, управляющих капиталом в различных экосистемах, он автоматизирует сложный процесс моста активов, оптимизируя скорость, стоимость и безопасность. Его архитектура атомарных свопов гарантирует, что активы никогда не окажутся в «подвешенном» состоянии в процессе перевода.'
+      en: 'YahyaKaptanUsta collects service requests for painting, plumbing, electrical work, locksmiths and moving. Each request lands in a CRM panel where it can be followed up, and every service has its own page.',
+      tr: 'YahyaKaptanUsta boya, tesisat, elektrik, çilingir ve eşya taşıma için iş talebi toplar. Her talep takip edilebileceği bir CRM paneline düşer; her hizmetin kendi sayfası vardır.',
+      ru: 'YahyaKaptanUsta собирает заявки на покраску, сантехнику, электрику, вскрытие замков и переезд. Каждая заявка попадает в CRM-панель для дальнейшей работы, а у каждой услуги есть своя страница.'
     },
     features: {
-      en: ['Atomic swaps', 'Low-latency bridging', 'Security audits', 'Risk management dash', 'Liquidity routing'],
-      tr: ['Atomik takaslar', 'Düşük gecikmeli köprüleme', 'Güvenlik denetimleri', 'Risk yönetimi paneli', 'Likidite yönlendirme'],
-      ru: ['Атомарные свопы', 'Мосты с низкой задержкой', 'Аудит безопасности', 'Панель управления рисками', 'Маршрутизация ликвидности']
+      en: ['Service request form', 'CRM panel for requests', 'Separate page per service', 'Telegram notifications', 'Vercel or VPS deploy'],
+      tr: ['Hizmet talep formu', 'Talepler için CRM paneli', 'Her hizmete ayrı sayfa', 'Telegram bildirimleri', 'Vercel ya da VPS kurulumu'],
+      ru: ['Форма заявки на услугу', 'CRM-панель для заявок', 'Отдельная страница каждой услуги', 'Уведомления в Telegram', 'Деплой на Vercel или VPS']
     },
+    stack: ['Next.js', 'PostgreSQL', 'Vercel'],
     specs: [
-      { label: { en: 'Cross-Chain', tr: 'Çapraz Zincir', ru: 'Кросс-чейн' }, value: 'Omnichain' },
-      { label: { en: 'Avg Speed', tr: 'Ort. Hız', ru: 'Сред. скорость' }, value: '< 2 mins' },
-      { label: { en: 'Security', tr: 'Güvenlik', ru: 'Безопасность' }, value: 'Threshold Sig' },
-      { label: { en: 'TVL Capacity', tr: 'TVL Kapasitesi', ru: 'Емкость TVL' }, value: 'Unlimited' }
+      spec('Services', 'Hizmetler', 'Услуги', '5'),
+      spec('Framework', 'Çatı', 'Фреймворк', 'Next.js'),
+      spec('Database', 'Veritabanı', 'База данных', 'PostgreSQL'),
+      spec('Panel', 'Panel', 'Панель', 'CRM')
+    ]
+  }
+];
+
+// "Laboratuvar": denenen, açık kaynak tutulan projeler.
+export const LAB_GROUPS: LabGroup[] = [
+  {
+    id: 'markets',
+    title: { en: 'Markets & data', tr: 'Piyasalar ve veri', ru: 'Рынки и данные' },
+    projects: [
+      {
+        name: 'LeviBot',
+        stack: 'LightGBM · Redis Streams · ClickHouse',
+        repoUrl: `${GH}/SiyahKare/levibot`,
+        description: { en: 'AI trading signals platform with a Telegram Mini App.', tr: 'Telegram Mini App ile çalışan AI alım-satım sinyali platformu.', ru: 'Платформа ИИ-торговых сигналов с Telegram Mini App.' }
+      },
+      {
+        name: 'LeviBet',
+        stack: 'PyMC · PostgreSQL',
+        repoUrl: `${GH}/SiyahKare/levibet`,
+        description: { en: 'Sports analytics MVP with Bayesian team-strength models.', tr: 'Bayes takım gücü modelleriyle spor analitiği MVP.', ru: 'MVP спортивной аналитики с байесовскими моделями силы команд.' }
+      },
+      {
+        name: 'SamiAbi',
+        stack: 'Next.js · LLMs',
+        repoUrl: `${GH}/SiyahKare/samiabi`,
+        description: { en: 'Horse racing analysis with tactical pace maps.', tr: 'Taktik tempo haritalarıyla at yarışı analizi.', ru: 'Анализ скачек с тактическими картами темпа.' }
+      },
+      {
+        name: 'SOLRADAR',
+        stack: 'Solana · devnet',
+        repoUrl: `${GH}/onurmutlu/solradar`,
+        description: { en: 'Solana token launch and on-chain analysis experiment (devnet only).', tr: 'Solana token çıkarma ve zincir üstü analiz denemesi (yalnızca test ağı).', ru: 'Эксперимент с запуском токена и ончейн-анализом в Solana (только devnet).' }
+      }
+    ]
+  },
+  {
+    id: 'web3',
+    title: { en: 'Web3 & games', tr: 'Web3 ve oyun', ru: 'Web3 и игры' },
+    projects: [
+      {
+        name: 'PokerVerse',
+        stack: 'Solidity · ERC-4626 · Socket.IO',
+        repoUrl: `${GH}/SiyahKare/pokerverse`,
+        description: { en: "Texas Hold'em with on-chain settlement.", tr: 'Zincir üstü hesaplaşmalı Texas Hold\'em.', ru: 'Техасский холдем с расчётами в блокчейне.' }
+      },
+      {
+        name: 'SeferVerse 1789',
+        stack: 'Base',
+        repoUrl: `${GH}/SiyahKare/seferverse-1789`,
+        description: { en: 'Token, NFT and culture experiment on Base.', tr: "Base üzerinde token, NFT ve kültür denemesi.", ru: 'Эксперимент с токеном, NFT и культурой в сети Base.' }
+      }
+    ]
+  },
+  {
+    id: 'business',
+    title: { en: 'Creator economy & business software', tr: 'İçerik ekonomisi ve işletme yazılımı', ru: 'Экономика авторов и бизнес-софт' },
+    projects: [
+      {
+        name: 'YayınEvi',
+        stack: 'Pay-per-sale',
+        repoUrl: `${GH}/onurmutlu/yayinevi`,
+        demoUrl: 'https://onurmutlu.github.io/yayinevi/',
+        description: { en: 'Micro-streamers matched with brands on a pay-per-sale model.', tr: 'Mikro yayıncıları satış başına ödemeyle markalarla eşleştirir.', ru: 'Микростримеры и бренды с оплатой за продажу.' }
+      },
+      {
+        name: 'NotebookPro',
+        stack: 'Commerce · Service',
+        repoUrl: `${GH}/SiyahKare/notebookpro-logic-simulator`,
+        description: { en: 'Spare parts commerce and repair service management.', tr: 'Yedek parça satışı ve tamir servisi yönetimi.', ru: 'Продажа запчастей и управление ремонтным сервисом.' }
+      },
+      {
+        name: 'Industrial Automation MVP',
+        stack: 'OPC UA · Modbus · TimescaleDB',
+        repoUrl: `${GH}/SiyahKare/industrial-automation-mvp`,
+        description: { en: 'Machine data collection with a formula engine.', tr: 'Formül motorlu makine verisi toplama.', ru: 'Сбор данных с оборудования с движком формул.' }
+      }
+    ]
+  },
+  {
+    id: 'ai-systems',
+    title: { en: 'AI systems', tr: 'AI sistemleri', ru: 'ИИ-системы' },
+    projects: [
+      {
+        name: 'ECHO.OS',
+        stack: 'Python · local-first',
+        repoUrl: `${GH}/onurmutlu/echo-os`,
+        description: { en: 'Local-first AI workflow from intent to plan, tasks, visuals and audio.', tr: 'Niyetten plana, görevlere, görsele ve sese giden yerel öncelikli AI iş akışı.', ru: 'Локальный ИИ-процесс: от замысла к плану, задачам, изображениям и звуку.' }
+      }
     ]
   }
 ];
