@@ -8,18 +8,18 @@ The same product list is shown on [github.com/SiyahKare](https://github.com/Siya
 
 | Product | What it does | Status | Link |
 | --- | --- | --- | --- |
-| SoruPilot | AI assistant that answers customer questions for Trendyol sellers | Building | [repo](https://github.com/onurmutlu/sorupilot) |
-| Stars Mini App Kit | Telegram Mini App shop that takes payment in Telegram Stars | Building | [repo](https://github.com/onurmutlu/stars) |
-| Vekil | AI assistant for Telegram Business accounts | Building | [repo](https://github.com/onurmutlu/vekil) |
-| Окошко | AI front desk for small businesses in Russia | Live | [demo](https://okoshko.siyahkare.workers.dev) · [repo](https://github.com/SiyahKare/okoshko) |
-| YahyaKaptanUsta | Site for finding tradespeople and booking moving help | Building | [repo](https://github.com/SiyahKare/yahyakaptanusta) |
+| SoruPilot | AI assistant that answers customer questions for Trendyol sellers | Building | [site](https://sorupilot.siyahkare.com) · [repo](https://github.com/onurmutlu/sorupilot) |
+| Stars Mini App Kit | Telegram Mini App shop that takes payment in Telegram Stars | Building | [site](https://stars.siyahkare.com) · [repo](https://github.com/onurmutlu/stars) |
+| Vekil | AI assistant for Telegram Business accounts | Building | [site](https://vekil.siyahkare.com) · [repo](https://github.com/onurmutlu/vekil) |
+| Окошко | AI front desk for small businesses in Russia | Live | [demo](https://okoshko.siyahkare.com) · [repo](https://github.com/SiyahKare/okoshko) |
+| YahyaKaptanUsta | Site for finding tradespeople and booking moving help | Building | [site](https://yahyakaptanusta.siyahkare.com) · [repo](https://github.com/SiyahKare/yahyakaptanusta) |
 
 ## From the lab
 
-- **Markets:** LeviBot, LeviBet, SamiAbi, SOLRADAR (devnet)
-- **Web3 and games:** PokerVerse, SeferVerse 1789
-- **Business tools:** YayınEvi, NotebookPro, Industrial Automation MVP
-- **AI systems:** ECHO.OS
+- **Markets:** [LeviBot](https://levibot.siyahkare.com), [LeviBet](https://levibet.siyahkare.com), [SamiAbi](https://samiabi.siyahkare.com), SOLRADAR (devnet)
+- **Web3 and games:** [PokerVerse](https://pokerverse.siyahkare.com), [SeferVerse 1789](https://seferverse1789.siyahkare.com)
+- **Business tools:** [YayınEvi](https://yayinevi.siyahkare.com), [NotebookPro](https://notebookpro.siyahkare.com), [Industrial Automation MVP](https://otomasyon.siyahkare.com)
+- **AI systems:** [ECHO.OS](https://echo.siyahkare.com)
 
 ## Editing the list
 

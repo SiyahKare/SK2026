@@ -32,6 +32,7 @@ export const PRODUCTS: Product[] = [
     category: 'ai',
     status: 'building',
     repoUrl: `${GH}/onurmutlu/sorupilot`,
+    demoUrl: 'https://sorupilot.siyahkare.com',
     description: {
       en: 'Drafts AI answers to Trendyol customer questions; the seller approves them in Telegram with one tap.',
       tr: "Trendyol müşteri sorularına yapay zekâ ile cevap taslağı yazar, satıcı Telegram'dan tek dokunuşla onaylar.",
@@ -63,6 +64,7 @@ export const PRODUCTS: Product[] = [
     category: 'telegram',
     status: 'building',
     repoUrl: `${GH}/onurmutlu/stars`,
+    demoUrl: 'https://stars.siyahkare.com',
     description: {
       en: 'A ready-made shop for selling digital products and subscriptions inside Telegram with Telegram Stars.',
       tr: "Telegram Stars ile Telegram içinde dijital ürün ve abonelik satan hazır mağaza.",
@@ -94,6 +96,7 @@ export const PRODUCTS: Product[] = [
     category: 'ai',
     status: 'building',
     repoUrl: `${GH}/onurmutlu/vekil`,
+    demoUrl: 'https://vekil.siyahkare.com',
     description: {
       en: "An AI assistant that answers customers from a business's own Telegram account and hands off to the owner when needed.",
       tr: 'İşletmenin kendi Telegram hesabından müşterilere cevap veren, gerektiğinde işi sahibine devreden AI asistan.',
@@ -125,7 +128,7 @@ export const PRODUCTS: Product[] = [
     category: 'ai',
     status: 'live',
     repoUrl: `${GH}/SiyahKare/okoshko`,
-    demoUrl: 'https://okoshko.siyahkare.workers.dev',
+    demoUrl: 'https://okoshko.siyahkare.com',
     description: {
       en: 'An AI front desk for small businesses, with a live multilingual demo (RU / EN / TR).',
       tr: 'Küçük işletmeler için AI ön masa; Rusça, İngilizce ve Türkçe canlı demosu var.',
@@ -157,6 +160,7 @@ export const PRODUCTS: Product[] = [
     category: 'web',
     status: 'building',
     repoUrl: `${GH}/SiyahKare/yahyakaptanusta`,
+    demoUrl: 'https://yahyakaptanusta.siyahkare.com',
     description: {
       en: 'A site for finding tradespeople and booking moving help, with its own request form and CRM panel.',
       tr: 'Usta bulma ve eşya taşıma sitesi; kendi talep formu ve CRM paneliyle.',
@@ -192,18 +196,21 @@ export const LAB_GROUPS: LabGroup[] = [
         name: 'LeviBot',
         stack: 'LightGBM · Redis Streams · ClickHouse',
         repoUrl: `${GH}/SiyahKare/levibot`,
+        demoUrl: 'https://levibot.siyahkare.com',
         description: { en: 'AI trading signals platform with a Telegram Mini App.', tr: 'Telegram Mini App ile çalışan AI alım-satım sinyali platformu.', ru: 'Платформа ИИ-торговых сигналов с Telegram Mini App.' }
       },
       {
         name: 'LeviBet',
         stack: 'PyMC · PostgreSQL',
         repoUrl: `${GH}/SiyahKare/levibet`,
+        demoUrl: 'https://levibet.siyahkare.com',
         description: { en: 'Sports analytics MVP with Bayesian team-strength models.', tr: 'Bayes takım gücü modelleriyle spor analitiği MVP.', ru: 'MVP спортивной аналитики с байесовскими моделями силы команд.' }
       },
       {
         name: 'SamiAbi',
         stack: 'Next.js · LLMs',
         repoUrl: `${GH}/SiyahKare/samiabi`,
+        demoUrl: 'https://samiabi.siyahkare.com',
         description: { en: 'Horse racing analysis with tactical pace maps.', tr: 'Taktik tempo haritalarıyla at yarışı analizi.', ru: 'Анализ скачек с тактическими картами темпа.' }
       },
       {
@@ -222,12 +229,14 @@ export const LAB_GROUPS: LabGroup[] = [
         name: 'PokerVerse',
         stack: 'Solidity · ERC-4626 · Socket.IO',
         repoUrl: `${GH}/SiyahKare/pokerverse`,
+        demoUrl: 'https://pokerverse.siyahkare.com',
         description: { en: "Texas Hold'em with on-chain settlement.", tr: 'Zincir üstü hesaplaşmalı Texas Hold\'em.', ru: 'Техасский холдем с расчётами в блокчейне.' }
       },
       {
         name: 'SeferVerse 1789',
         stack: 'Base',
         repoUrl: `${GH}/SiyahKare/seferverse-1789`,
+        demoUrl: 'https://seferverse1789.siyahkare.com',
         description: { en: 'Token, NFT and culture experiment on Base.', tr: "Base üzerinde token, NFT ve kültür denemesi.", ru: 'Эксперимент с токеном, NFT и культурой в сети Base.' }
       }
     ]
@@ -240,19 +249,21 @@ export const LAB_GROUPS: LabGroup[] = [
         name: 'YayınEvi',
         stack: 'Pay-per-sale',
         repoUrl: `${GH}/onurmutlu/yayinevi`,
-        demoUrl: 'https://onurmutlu.github.io/yayinevi/',
+        demoUrl: 'https://yayinevi.siyahkare.com',
         description: { en: 'Micro-streamers matched with brands on a pay-per-sale model.', tr: 'Mikro yayıncıları satış başına ödemeyle markalarla eşleştirir.', ru: 'Микростримеры и бренды с оплатой за продажу.' }
       },
       {
         name: 'NotebookPro',
         stack: 'Commerce · Service',
         repoUrl: `${GH}/SiyahKare/notebookpro-logic-simulator`,
+        demoUrl: 'https://notebookpro.siyahkare.com',
         description: { en: 'Spare parts commerce and repair service management.', tr: 'Yedek parça satışı ve tamir servisi yönetimi.', ru: 'Продажа запчастей и управление ремонтным сервисом.' }
       },
       {
         name: 'Industrial Automation MVP',
         stack: 'OPC UA · Modbus · TimescaleDB',
         repoUrl: `${GH}/SiyahKare/industrial-automation-mvp`,
+        demoUrl: 'https://otomasyon.siyahkare.com',
         description: { en: 'Machine data collection with a formula engine.', tr: 'Formül motorlu makine verisi toplama.', ru: 'Сбор данных с оборудования с движком формул.' }
       }
     ]
@@ -265,6 +276,7 @@ export const LAB_GROUPS: LabGroup[] = [
         name: 'ECHO.OS',
         stack: 'Python · local-first',
         repoUrl: `${GH}/onurmutlu/echo-os`,
+        demoUrl: 'https://echo.siyahkare.com',
         description: { en: 'Local-first AI workflow from intent to plan, tasks, visuals and audio.', tr: 'Niyetten plana, görevlere, görsele ve sese giden yerel öncelikli AI iş akışı.', ru: 'Локальный ИИ-процесс: от замысла к плану, задачам, изображениям и звуку.' }
       }
     ]
