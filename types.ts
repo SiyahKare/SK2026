@@ -6,15 +6,37 @@ export interface ProductSpec {
   value: string;
 }
 
+export type ProductStatus = 'live' | 'building';
+export type ProductCategory = 'ai' | 'telegram' | 'web';
+
 export interface Product {
   id: string;
   name: string;
+  slug: string;
+  icon: string;
+  category: ProductCategory;
+  status: ProductStatus;
   description: Record<Language, string>;
   longDescription: Record<Language, string>;
-  icon: string;
-  slug: string;
   features: Record<Language, string[]>;
+  stack: string[];
   specs: ProductSpec[];
+  repoUrl?: string;
+  demoUrl?: string;
+}
+
+export interface LabProject {
+  name: string;
+  description: Record<Language, string>;
+  stack: string;
+  repoUrl: string;
+  demoUrl?: string;
+}
+
+export interface LabGroup {
+  id: string;
+  title: Record<Language, string>;
+  projects: LabProject[];
 }
 
 export interface NavItem {
