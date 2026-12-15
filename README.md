@@ -16,10 +16,10 @@ The same product list is shown on [github.com/SiyahKare](https://github.com/Siya
 
 ## From the lab
 
-- **Markets:** LeviBot, LeviBet, SamiAbi, SOLRADAR (devnet)
-- **Web3 and games:** PokerVerse, SeferVerse 1789
-- **Business tools:** YayınEvi, NotebookPro, Industrial Automation MVP
-- **AI systems:** ECHO.OS
+- **Markets:** [LeviBot](https://levibot.siyahkare.com), [LeviBet](https://levibet.siyahkare.com), [SamiAbi](https://samiabi.siyahkare.com), SOLRADAR (devnet)
+- **Web3 and games:** [PokerVerse](https://pokerverse.siyahkare.com), [SeferVerse 1789](https://seferverse1789.siyahkare.com)
+- **Business tools:** [YayınEvi](https://yayinevi.siyahkare.com), [NotebookPro](https://notebookpro.siyahkare.com), [Industrial Automation MVP](https://otomasyon.siyahkare.com)
+- **AI systems:** [ECHO.OS](https://echo.siyahkare.com)
 
 ## Editing the list
 
