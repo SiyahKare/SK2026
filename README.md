@@ -8,6 +8,12 @@ The same product list is shown on [github.com/SiyahKare](https://github.com/Siya
 
 | Product | What it does | Status | Link |
 | --- | --- | --- | --- |
+| ModelForge | Custom model adaptation and training pilots | Building / enquiries | [details](https://siyahkare.com/#/products/modelforge) |
+| Dataset Studio | JSONL format validator and data tooling roadmap | Building / browser demo | [details](https://siyahkare.com/#/products/dataset-studio) |
+| EvalLab | Model evaluation and regression testing | Building | [details](https://siyahkare.com/#/products/evallab) |
+| Private AI | Private AI installation pilots | Building / enquiries | [details](https://siyahkare.com/#/products/private-ai) |
+| AI Gateway | Managed model API roadmap | Building | [details](https://siyahkare.com/#/products/ai-gateway) |
+| NovaDEV AI Engineering | AI model adaptation education roadmap | Building | [details](https://siyahkare.com/#/products/ai-academy) |
 | SoruPilot | AI assistant that answers customer questions for Trendyol sellers | Building | [site](https://sorupilot.siyahkare.com) · [repo](https://github.com/onurmutlu/sorupilot) |
 | Stars Mini App Kit | Telegram Mini App shop that takes payment in Telegram Stars | Building | [site](https://stars.siyahkare.com) · [repo](https://github.com/onurmutlu/stars) |
 | Mabeyn | AI assistant for Telegram Business accounts | Building | [site](https://vekil.siyahkare.com) · [repo](https://github.com/onurmutlu/vekil) |

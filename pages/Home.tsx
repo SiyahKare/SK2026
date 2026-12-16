@@ -150,22 +150,22 @@ const Home: React.FC = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
               </span>
-              {t({ en: '2027 portfolio: SoruPilot for Trendyol sellers', tr: '2027 portföyü: Trendyol satıcıları için SoruPilot', ru: 'Портфель 2027: SoruPilot для продавцов Trendyol' })}
+              {t({ en: '2027 portfolio: AI model engineering & SaaS', tr: '2027 portföyü: AI model mühendisliği ve SaaS', ru: 'Портфель 2027: ИИ-модели и SaaS' })}
             </motion.div>
             
             <h1 className="text-4xl md:text-7xl font-bold tracking-tighter mb-10 bg-gradient-to-b from-[#050505] dark:from-white via-[#050505] dark:via-white to-black/40 dark:to-white/40 bg-clip-text text-transparent leading-[1.05] pb-2">
               {t({ 
-                en: 'AI for business. Software for real work.', 
-                tr: 'İşletmeler için yapay zekâ. Gerçek işler için yazılım.', 
-                ru: 'ИИ для бизнеса. Софт для настоящих задач.' 
+                en: 'Custom AI. Software for real work.', 
+                tr: 'İşletmenize özel AI. Gerçek işler için yazılım.', 
+                ru: 'ИИ под ваш бизнес. Софт для настоящих задач.' 
               })}
             </h1>
             
             <p className="text-lg md:text-2xl text-zinc-600 dark:text-zinc-400 mb-14 max-w-3xl mx-auto leading-relaxed font-light">
               {t({ 
-                en: 'We focus on real business workflows with AI assistants, Telegram commerce infrastructure, business software, developer education and Web3 research.',
-                tr: 'Yapay zekâ asistanları, Telegram ticaret altyapısı, işletme yazılımları, geliştirici eğitimleri ve Web3 araştırmalarıyle gerçek iş süreçlerine odaklanıyoruz.',
-                ru: 'Мы создаём ИИ-ассистентов, инфраструктуру торговли в Telegram, бизнес-софт, обучение разработчиков и исследования Web3.' 
+                en: 'Custom model fine-tuning, dataset preparation, AI evaluation, assistants, Telegram commerce and Web3 research. Explore our AI engineering pilots and development roadmap.',
+                tr: 'Özel model eğitimi, veri seti hazırlama, AI değerlendirme, yapay zekâ asistanları, Telegram ticareti ve Web3 araştırmaları. AI mühendisliği pilotlarımızı ve geliştirme yol haritamızı keşfedin.',
+                ru: 'Дообучение моделей, подготовка данных, оценка ИИ, ассистенты, торговля в Telegram и исследования Web3. Изучите пилоты и планы разработки.' 
               })}
             </p>
 
@@ -202,7 +202,7 @@ const Home: React.FC = () => {
                 {t({ en: 'What we are building', tr: 'Neler inşa ediyoruz', ru: 'Что мы создаём' })}
               </h2>
               <p className="text-zinc-600 dark:text-zinc-500 text-xl font-light">
-                {t({ en: 'AI assistants, Telegram commerce, business software and blockchain research.', tr: 'AI asistanlar, Telegram ticareti, işletme yazılımları ve blockchain araştırmaları.', ru: 'ИИ-ассистенты, торговля в Telegram, бизнес-софт и исследования блокчейна.' })}
+                {t({ en: 'Model training, AI assistants, Telegram commerce, business software and blockchain research.', tr: 'Model eğitimi, AI asistanlar, Telegram ticareti, işletme yazılımları ve blockchain araştırmaları.', ru: 'Дообучение моделей, ИИ-ассистенты, торговля в Telegram, бизнес-софт и блокчейн.' })}
               </p>
             </div>
             <a href="#/products" className="flex items-center gap-3 text-cyan-500 dark:text-cyan-400 font-black group px-8 py-4 rounded-2xl bg-cyan-500/5 hover:bg-cyan-500/10 transition-all border border-cyan-500/20">
@@ -229,6 +229,7 @@ const Home: React.FC = () => {
                   <div className="mb-10 p-6 rounded-2xl bg-cyan-500/10 w-fit group-hover:bg-cyan-500/20 transition-colors relative z-10">
                     <Icon className="w-12 h-12 text-cyan-500 dark:text-cyan-400" />
                   </div>
+                  <div className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-3">{product.status === "live" ? t({en:"Live",tr:"Yayında",ru:"Работает"}) : t({en:"In development",tr:"Geliştiriliyor",ru:"В разработке"})}</div>
                   <h3 className="text-3xl font-bold mb-6 relative z-10 text-[#050505] dark:text-white tracking-tight">{product.name}</h3>
                   <p className="text-zinc-600 dark:text-zinc-500 mb-10 line-clamp-2 relative z-10 text-lg font-light leading-relaxed">{t(product.description)}</p>
                   <ul className="space-y-4 mb-12 relative z-10">

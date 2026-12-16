@@ -44,12 +44,12 @@ const CategoryFilter: React.FC<{ activeFilter: string; onFilterChange: (id: stri
   const tiers: { id: ProductCategory; name: any; desc: any; icon: any; color: string; bg: string; border: string }[] = [
     {
       id: 'ai',
-      name: { en: 'AI assistants', tr: 'AI asistanlar', ru: 'ИИ-ассистенты' },
+      name: { en: 'AI & models', tr: 'AI ve model eğitimi', ru: 'ИИ и модели' },
       icon: Bot,
       color: 'text-cyan-400',
       bg: 'bg-cyan-500/10',
       border: 'border-cyan-500/20',
-      desc: { en: 'Answering customers for businesses and sellers', tr: 'İşletmeler ve satıcılar adına müşteriye cevap', ru: 'Ответы клиентам от имени бизнеса и продавцов' }
+      desc: { en: 'Model training, evaluation and assistants', tr: 'Model eğitimi, değerlendirme ve asistanlar', ru: 'Дообучение, оценка и ассистенты' }
     },
     {
       id: 'telegram',
