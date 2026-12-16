@@ -22,6 +22,360 @@ const spec = (en: string, tr: string, ru: string, value: string) => ({ label: { 
 // Showcase: SiyahKare'nin şu an geliştirdiği ürünler.
 // Bu liste github.com/onurmutlu ve github.com/SiyahKare ana sayfalarıyla aynı tutulur.
 export const PRODUCTS: Product[] = [
+{
+  "id": "modelforge",
+  "name": "ModelForge",
+  "slug": "modelforge",
+  "icon": "Cpu",
+  "category": "ai",
+  "status": "building",
+  "description": {
+    "tr": "Özel dil modeli eğitimi ve LoRA/QLoRA adaptörleri için proje bazlı hizmet.",
+    "en": "Custom language-model fine-tuning and LoRA/QLoRA adapters for scoped projects.",
+    "ru": "Дообучение языковых моделей и адаптеры LoRA/QLoRA под задачи клиента."
+  },
+  "longDescription": {
+    "tr": "Pilot başvuruları açık; veri uygunluğu, model lisansı ve kabul kriterleri incelendikten sonra kapsam ve GPU maliyeti teklif edilir. RTX 5090 kiralama planı iş başına doğrulanır. Eğitim altyapısı geliştirme aşamasındadır; ölçülmemiş performans garantisi verilmez.",
+    "en": "Pilot enquiries are open. Scope and GPU cost are quoted after dataset, model license and acceptance criteria review. On-demand RTX 5090 rental is planned and verified per job. The training platform is in development; performance is not guaranteed before evaluation.",
+    "ru": "Принимаем заявки на пилоты. Объём и стоимость GPU определяются после проверки данных, лицензии и критериев приёмки. Аренда RTX 5090 планируется и проверяется для каждого проекта. Платформа в разработке; качество подтверждается тестами."
+  },
+  "features": {
+    "tr": [
+      "Qwen, Llama ve Gemma için uygunluk analizi",
+      "LoRA/QLoRA adaptör teslimatı",
+      "Temel modelle öncesi/sonrası değerlendirme"
+    ],
+    "en": [
+      "Qwen, Llama and Gemma compatibility review",
+      "LoRA/QLoRA adapter delivery",
+      "Before/after evaluation against the base model"
+    ],
+    "ru": [
+      "Проверка совместимости Qwen, Llama и Gemma",
+      "Передача адаптеров LoRA/QLoRA",
+      "Сравнение с базовой моделью"
+    ]
+  },
+  "stack": [
+    "PyTorch",
+    "PEFT",
+    "Transformers",
+    "CUDA"
+  ],
+  "specs": [
+    {
+      "label": {
+        "tr": "Başlangıç fiyat hedefi",
+        "en": "Indicative pricing",
+        "ru": "Ориентир цены"
+      },
+      "value": "$249+"
+    },
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Pilot / roadmap"
+    }
+  ]
+},
+{
+  "id": "dataset-studio",
+  "name": "Dataset Studio",
+  "slug": "dataset-studio",
+  "icon": "Layers",
+  "category": "ai",
+  "status": "building",
+  "description": {
+    "tr": "Eğitim verisi hazırlama, JSONL doğrulama ve veri kalitesi araçları.",
+    "en": "Training data preparation, JSONL validation and data quality tools.",
+    "ru": "Подготовка обучающих данных, проверка JSONL и качества данных."
+  },
+  "longDescription": {
+    "tr": "Tarayıcıdaki ücretsiz JSONL doğrulama demosu ile sohbet veri setlerinin biçimini kontrol edin. Anonimleştirme, tekrar tespiti ve veri seti sürümleme SaaS modülleri yol haritasındadır. Yalnızca kullanım hakkınız olan verileri işleyin.",
+    "en": "Use the free browser JSONL validation demo to check chat datasets. Anonymization, deduplication and dataset versioning are planned SaaS modules. Only process data you are authorized to use.",
+    "ru": "Бесплатная проверка JSONL в браузере проверяет формат диалогов. Анонимизация, дедупликация и версионирование — планируемые модули SaaS. Используйте только разрешённые данные."
+  },
+  "features": {
+    "tr": [
+      "Tarayıcıda JSONL biçim kontrolü",
+      "Planlanan veri temizleme ve tekrar tespiti",
+      "Eğitim/validasyon ayrımı yol haritası"
+    ],
+    "en": [
+      "Browser-based JSONL format validation",
+      "Planned cleaning and deduplication",
+      "Train/validation split roadmap"
+    ],
+    "ru": [
+      "Проверка формата JSONL в браузере",
+      "Очистка и удаление дублей в планах",
+      "Разделение train/validation в планах"
+    ]
+  },
+  "stack": [
+    "React",
+    "JSONL",
+    "Python",
+    "FastAPI"
+  ],
+  "specs": [
+    {
+      "label": {
+        "tr": "Başlangıç fiyat hedefi",
+        "en": "Indicative pricing",
+        "ru": "Ориентир цены"
+      },
+      "value": "$19–79/mo (planned)"
+    },
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Pilot / roadmap"
+    }
+  ]
+},
+{
+  "id": "evallab",
+  "name": "EvalLab",
+  "slug": "evallab",
+  "icon": "Activity",
+  "category": "ai",
+  "status": "building",
+  "description": {
+    "tr": "Model kalitesi, gecikme ve maliyet karşılaştırması için AI değerlendirme platformu.",
+    "en": "AI evaluation platform for model quality, latency and cost comparisons.",
+    "ru": "Платформа оценки качества, задержки и стоимости моделей."
+  },
+  "longDescription": {
+    "tr": "Temel model ve özelleştirilmiş modelin ayrılmış test verileriyle kıyaslanması, regresyon testleri ve değerlendirme raporları planlanıyor. Pilot proje kapsamıyla metrikler belirlenir; doğruluk garantisi verilmez.",
+    "en": "Planned evaluation reports compare base and adapted models on held-out data with regression checks. Metrics are scoped per pilot; accuracy is not guaranteed.",
+    "ru": "Планируются отчёты со сравнением базовой и адаптированной моделей на отложенных данных и регрессионными тестами. Метрики согласуются для пилота."
+  },
+  "features": {
+    "tr": [
+      "Ayrılmış test seti",
+      "Regresyon değerlendirmesi",
+      "Kalite, gecikme ve maliyet ölçümü"
+    ],
+    "en": [
+      "Held-out test set",
+      "Regression evaluation",
+      "Quality, latency and cost metrics"
+    ],
+    "ru": [
+      "Отложенный тестовый набор",
+      "Регрессионная оценка",
+      "Метрики качества, задержки и стоимости"
+    ]
+  },
+  "stack": [
+    "Python",
+    "Pytest",
+    "JSON",
+    "FastAPI"
+  ],
+  "specs": [
+    {
+      "label": {
+        "tr": "Başlangıç fiyat hedefi",
+        "en": "Indicative pricing",
+        "ru": "Ориентир цены"
+      },
+      "value": "$29–99/mo (planned)"
+    },
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Pilot / roadmap"
+    }
+  ]
+},
+{
+  "id": "private-ai",
+  "name": "Private AI",
+  "slug": "private-ai",
+  "icon": "Bot",
+  "category": "ai",
+  "status": "building",
+  "description": {
+    "tr": "İşletmeye özel yerel veya kontrollü AI asistanı kurulum pilotları.",
+    "en": "Private or controlled-environment AI assistant deployment pilots.",
+    "ru": "Пилотное развёртывание частных ИИ-ассистентов для бизнеса."
+  },
+  "longDescription": {
+    "tr": "İşletme verisiyle RAG, erişim kontrolü, kaynak gösterimi ve gerektiğinde insan onayı içeren kurulumlar hedeflenir. Yerel veya müşteri onaylı barındırma seçimi kapsamda belirlenir; dış GPU kullanımı önceden açıklanır.",
+    "en": "Scoped deployments target RAG, access control, citations and human handoff. Local or customer-approved hosting is agreed during discovery; external GPU use is disclosed in advance.",
+    "ru": "Планируются внедрения с RAG, контролем доступа, ссылками на источники и передачей человеку. Размещение согласуется с клиентом; внешние GPU оговариваются заранее."
+  },
+  "features": {
+    "tr": [
+      "Yerel veya onaylı barındırma",
+      "RAG ve bilgi bankası",
+      "Kurulum ve bakım teklifleri"
+    ],
+    "en": [
+      "Local or approved hosting",
+      "RAG and knowledge base",
+      "Deployment and maintenance quotes"
+    ],
+    "ru": [
+      "Локальное или согласованное размещение",
+      "RAG и база знаний",
+      "Внедрение и поддержка"
+    ]
+  },
+  "stack": [
+    "RAG",
+    "pgvector",
+    "FastAPI",
+    "Docker"
+  ],
+  "specs": [
+    {
+      "label": {
+        "tr": "Başlangıç fiyat hedefi",
+        "en": "Indicative pricing",
+        "ru": "Ориентир цены"
+      },
+      "value": "$499+"
+    },
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Pilot / roadmap"
+    }
+  ]
+},
+{
+  "id": "ai-gateway",
+  "name": "AI Gateway",
+  "slug": "ai-gateway",
+  "icon": "Zap",
+  "category": "ai",
+  "status": "building",
+  "description": {
+    "tr": "Özel AI modelleri için model yönlendirme ve OpenAI uyumlu API yol haritası.",
+    "en": "Model routing and OpenAI-compatible API roadmap for custom models.",
+    "ru": "Маршрутизация и совместимый с OpenAI API для собственных моделей."
+  },
+  "longDescription": {
+    "tr": "Model yönlendirme, kota, erişim anahtarları ve kullanım ölçümü sağlayan çok kiracılı API platformu geliştirme hedefidir. Pilot dağıtımda kapasite ayrı doğrulanır; henüz genel kullanıma açık bir API değildir.",
+    "en": "A planned multi-tenant API service for routing, quotas, access keys and usage metering. Pilot capacity is verified separately; no public production API is available yet.",
+    "ru": "Планируется мультитенантный API с маршрутизацией, квотами, ключами и учётом использования. Мощность пилота проверяется отдельно; публичного API пока нет."
+  },
+  "features": {
+    "tr": [
+      "OpenAI uyumlu API hedefi",
+      "Kota ve kullanım ölçümü",
+      "Model yönlendirme ve fallback"
+    ],
+    "en": [
+      "OpenAI-compatible API goal",
+      "Quotas and metering",
+      "Model routing and fallback"
+    ],
+    "ru": [
+      "Совместимый с OpenAI API",
+      "Квоты и учёт",
+      "Маршрутизация и резервные модели"
+    ]
+  },
+  "stack": [
+    "FastAPI",
+    "Redis",
+    "PostgreSQL",
+    "Docker"
+  ],
+  "specs": [
+    {
+      "label": {
+        "tr": "Başlangıç fiyat hedefi",
+        "en": "Indicative pricing",
+        "ru": "Ориентир цены"
+      },
+      "value": "$49–299/mo (planned)"
+    },
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Pilot / roadmap"
+    }
+  ]
+},
+{
+  "id": "ai-academy",
+  "name": "NovaDEV AI Engineering",
+  "slug": "ai-academy",
+  "icon": "Globe",
+  "category": "ai",
+  "status": "building",
+  "description": {
+    "tr": "Model özelleştirme, veri hazırlama ve AI deployment için uygulamalı eğitim programı.",
+    "en": "Practical education in model adaptation, data preparation and AI deployment.",
+    "ru": "Практическое обучение адаптации моделей, подготовке данных и развёртыванию ИИ."
+  },
+  "longDescription": {
+    "tr": "MLX, CUDA, LoRA/QLoRA, RAG ve değerlendirme laboratuvarları içeren eğitim serisi planlanır. Kayıtlar henüz açık değildir.",
+    "en": "A planned course series with MLX, CUDA, LoRA/QLoRA, RAG and evaluation labs. Enrollment is not open yet.",
+    "ru": "Планируется серия практических курсов по MLX, CUDA, LoRA/QLoRA, RAG и оценке моделей. Запись пока закрыта."
+  },
+  "features": {
+    "tr": [
+      "Uygulamalı LoRA laboratuvarları",
+      "Model değerlendirme ve RAG",
+      "GPU ve yerel çalışma akışları"
+    ],
+    "en": [
+      "Hands-on LoRA labs",
+      "Model evaluation and RAG",
+      "GPU and local workflows"
+    ],
+    "ru": [
+      "Практика LoRA",
+      "Оценка моделей и RAG",
+      "GPU и локальные процессы"
+    ]
+  },
+  "stack": [
+    "Python",
+    "MLX",
+    "PyTorch",
+    "PEFT"
+  ],
+  "specs": [
+    {
+      "label": {
+        "tr": "Başlangıç fiyat hedefi",
+        "en": "Indicative pricing",
+        "ru": "Ориентир цены"
+      },
+      "value": "$49–199 (planned)"
+    },
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Pilot / roadmap"
+    }
+  ]
+},
   {
     id: 'sorupilot',
     name: 'SoruPilot',

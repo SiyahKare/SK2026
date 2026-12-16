@@ -27,13 +27,15 @@ const About: React.FC = () => {
   ];
 
   const services = [
+    { en: 'Custom model fine-tuning, dataset preparation and evaluation pilots', tr: 'Özel model eğitimi, veri seti hazırlama ve değerlendirme pilotları', ru: 'Пилоты дообучения моделей, подготовки данных и оценки' },
+    { en: 'Private AI and managed model deployment pilots', tr: 'Özel AI ve yönetilen model dağıtım pilotları', ru: 'Пилоты частного ИИ и развёртывания моделей' },
     { en: 'AI assistants for businesses', tr: 'İşletmeler için yapay zekâ asistanları', ru: 'ИИ-ассистенты для бизнеса' },
     { en: 'Telegram bots, Mini Apps and Stars payments', tr: 'Telegram botları, Mini App ve Stars ödemeleri', ru: 'Telegram-боты, Mini App и оплата Stars' },
     { en: 'Web3 development', tr: 'Web3 geliştirme', ru: 'Web3-разработка' },
   ];
 
   const toolbox = [
-    ['AI', 'Claude · OpenAI · Gemini · agents · MCP · RAG'],
+    ['AI', 'Claude · OpenAI · Gemini · agents · MCP · RAG · Qwen · PyTorch · PEFT'],
     ['Backend', 'Python · FastAPI · Node.js · PostgreSQL · SQLite · Redis'],
     ['Frontend', 'TypeScript · React · Next.js · Tailwind CSS · Telegram Mini Apps'],
     ['Web3', 'Solidity · Hardhat · OpenZeppelin'],
@@ -46,9 +48,9 @@ const About: React.FC = () => {
         <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8">{t({ en: 'About', tr: 'Hakkımızda', ru: 'О нас' })}</h1>
         <p className={`text-xl md:text-2xl font-light leading-relaxed mb-20 ${muted}`}>
           {t({
-            en: 'SiyahKare is an independent technology studio founded by Onur Mutlu. We build AI assistants, Telegram commerce, business software and blockchain research.',
-            tr: 'SiyahKare, Onur Mutlu\'nun kurduğu bağımsız bir teknoloji stüdyosu. AI asistanlar, Telegram ticaret altyapısı, işletme yazılımları ve deneysel Web3 sistemleri geliştiriyoruz.',
-            ru: 'SiyahKare — независимая технологическая студия, основанная Онуром Мутлу. Мы создаём ИИ-ассистенты, инфраструктуру торговли в Telegram, бизнес-софт и экспериментальные Web3-системы.'
+            en: 'SiyahKare is an independent technology studio founded by Onur Mutlu. We build AI assistants, custom model engineering pilots, Telegram commerce, business software and blockchain research.',
+            tr: 'SiyahKare, Onur Mutlu\'nun kurduğu bağımsız bir teknoloji stüdyosu. AI asistanlar, özel model mühendisliği pilotları, Telegram ticaret altyapısı, işletme yazılımları ve deneysel Web3 sistemleri geliştiriyoruz.',
+            ru: 'SiyahKare — независимая технологическая студия, основанная Онуром Мутлу. Мы создаём ИИ-ассистенты, пилоты дообучения моделей, инфраструктуру торговли в Telegram, бизнес-софт и экспериментальные Web3-системы.'
           })}
         </p>
 

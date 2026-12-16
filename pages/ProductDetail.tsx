@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import DatasetValidator from '../components/DatasetValidator';
 import { PRODUCTS } from '../constants.tsx';
 import { productIconMap, StatusBadge } from './Products';
 import {
@@ -111,6 +112,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
               </div>
             </div>
 
+            {product.slug === "dataset-studio" && <DatasetValidator />}
             <div className="space-y-6">
               <h2 className="text-sm font-black uppercase tracking-[0.2em] text-zinc-500">{t({ en: 'What it does', tr: 'Neler yapar', ru: 'Что умеет' })}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
