@@ -181,7 +181,158 @@ export const PRODUCTS: Product[] = [
       spec('Database', 'Veritabanı', 'База данных', 'PostgreSQL'),
       spec('Panel', 'Panel', 'Панель', 'CRM')
     ]
-  }
+  },
+{
+  "id": "nasip-business",
+  "name": "NASİP Business",
+  "icon": "Layers",
+  "category": "web",
+  "description": {
+    "tr": "Küçük işletmeler için QR menü, gel-al sipariş ve müşteri yönetimi platformu.",
+    "en": "QR menus, pickup orders and customer management for small businesses.",
+    "ru": "QR-меню, заказы навынос и управление клиентами малого бизнеса."
+  },
+  "longDescription": {
+    "tr": "2027 geliştirme programı: işletme paneli, sipariş takibi, QR kampanyaları ve sadakat araçlarını tek SaaS altyapısında birleştirmek. Ödeme entegrasyonları ve pilot kullanım doğrulama aşamasındadır.",
+    "en": "The 2027 development program aims to combine an operator dashboard, order tracking, QR campaigns and loyalty tools in one SaaS platform. Payment integrations and pilot use remain subject to validation.",
+    "ru": "Программа разработки на 2027 год объединяет панель бизнеса, отслеживание заказов, QR-кампании и лояльность. Платежи и пилотное использование требуют проверки."
+  },
+  "features": {
+    "tr": [
+      "QR menü ve gel-al sipariş hedefi",
+      "CRM ve sadakat modülleri",
+      "Çok kiracılı işletme paneli"
+    ],
+    "en": [
+      "QR menu and pickup order roadmap",
+      "CRM and loyalty modules",
+      "Multi-tenant business dashboard"
+    ],
+    "ru": [
+      "QR-меню и заказы навынос",
+      "CRM и лояльность",
+      "Мультитенантная панель"
+    ]
+  },
+  "stack": [
+    "Next.js",
+    "FastAPI",
+    "Flutter"
+  ],
+  "slug": "nasip-business",
+  "status": "building",
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "2027 · Development"
+    }
+  ]
+},
+{
+  "id": "stars-commerce-cloud",
+  "name": "Stars Commerce Cloud",
+  "icon": "Zap",
+  "category": "telegram",
+  "repoUrl": "https://github.com/onurmutlu/stars",
+  "description": {
+    "tr": "Telegram Stars mağazaları için çok kiracılı ödeme ve sipariş altyapısı.",
+    "en": "Multi-tenant payment and order infrastructure for Telegram Stars stores.",
+    "ru": "Мультитенантная инфраструктура платежей и заказов Telegram Stars."
+  },
+  "longDescription": {
+    "tr": "Mini App Kit mağaza arayüzüne odaklanırken Commerce Cloud ödeme olayları, sipariş kayıtları ve güvenilir işlem yürütme altyapısına odaklanır. Üretim doğrulaması tamamlanmadan satışa hazır olarak sunulmaz.",
+    "en": "While Mini App Kit focuses on the storefront, Commerce Cloud focuses on payment events, order records and reliable processing. Production readiness remains to be validated.",
+    "ru": "Mini App Kit ориентирован на витрину, а Commerce Cloud — на события платежей, учёт заказов и надёжную обработку. Готовность к эксплуатации требует проверки."
+  },
+  "features": {
+    "tr": [
+      "Ödeme olayları ve sipariş kayıtları",
+      "Outbox ve yeniden deneme tasarımı",
+      "Çok kiracılı altyapı"
+    ],
+    "en": [
+      "Payment events and order records",
+      "Outbox and retry design",
+      "Multi-tenant infrastructure"
+    ],
+    "ru": [
+      "События платежей и учёт заказов",
+      "Outbox и повторные попытки",
+      "Мультитенантная инфраструктура"
+    ]
+  },
+  "stack": [
+    "FastAPI",
+    "Telegram Stars",
+    "Outbox"
+  ],
+  "slug": "stars-commerce-cloud",
+  "status": "building",
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "2027 · Development"
+    }
+  ]
+},
+{
+  "id": "novadev",
+  "name": "NovaDEV Academy",
+  "icon": "Globe",
+  "category": "web",
+  "description": {
+    "tr": "Üretim odaklı Python, FastAPI ve backend mühendisliği eğitim programı.",
+    "en": "Production-oriented Python, FastAPI and backend engineering curriculum.",
+    "ru": "Учебная программа по Python, FastAPI и промышленной backend-разработке."
+  },
+  "longDescription": {
+    "tr": "2027 eğitim programının ilk kursu gerçekçi laboratuvarlar, test, hata yönetimi ve NovaCommerce bitirme projesi üzerine planlanıyor. Kurs henüz satışa açılmış değildir.",
+    "en": "The first planned 2027 course focuses on realistic labs, testing, failure handling and the NovaCommerce capstone. Enrollment is not yet open.",
+    "ru": "Первый курс 2027 года посвящён практическим лабораториям, тестированию, обработке сбоев и проекту NovaCommerce. Запись пока не открыта."
+  },
+  "features": {
+    "tr": [
+      "Uygulamalı backend laboratuvarları",
+      "Test ve güvenilirlik",
+      "NovaCommerce bitirme projesi"
+    ],
+    "en": [
+      "Hands-on backend labs",
+      "Testing and reliability",
+      "NovaCommerce capstone"
+    ],
+    "ru": [
+      "Практические лаборатории",
+      "Тестирование и надёжность",
+      "Итоговый проект NovaCommerce"
+    ]
+  },
+  "stack": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL"
+  ],
+  "slug": "novadev",
+  "status": "building",
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "2027 · Development"
+    }
+  ]
+}
 ];
 
 // "Laboratuvar": denenen, açık kaynak tutulan projeler.
