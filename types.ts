@@ -7,7 +7,7 @@ export interface ProductSpec {
 }
 
 export type ProductStatus = 'live' | 'building';
-export type ProductCategory = 'ai' | 'telegram' | 'web';
+export type ProductCategory = 'ai' | 'telegram' | 'web' | 'crypto';
 
 export interface Product {
   id: string;
