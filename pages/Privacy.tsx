@@ -5,6 +5,10 @@ import { CONTACT } from '../content/contact';
 const Privacy: React.FC = () => {
   const { t } = useLanguage();
   const items = [
+    { h: { en: 'Visitor statistics', tr: 'Ziyaretçi ölçümü', ru: 'Статистика посещений' },
+      p: { en: 'We use Vercel Web Analytics to count page views and see which sites visitors come from. It does not use cookies.',
+           tr: 'Sayfa görüntülemelerini saymak ve ziyaretçilerin hangi siteden geldiğini görmek için Vercel Web Analytics kullanırız. Çerez kullanmaz.',
+           ru: 'Мы используем Vercel Web Analytics, чтобы считать просмотры и видеть, с каких сайтов приходят посетители. Файлы cookie не используются.' } },
     { h: { en: 'What this site collects', tr: 'Bu site ne toplar', ru: 'Что собирает сайт' },
       p: { en: 'This site has no accounts, forms or advertising trackers. Your language and theme choice are stored only in your browser.',
            tr: 'Sitede üyelik, form ya da reklam takibi yok. Dil ve tema seçiminiz yalnızca kendi tarayıcınızda saklanır.',

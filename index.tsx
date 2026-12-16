@@ -3,6 +3,10 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import './index.css';
+import { inject } from '@vercel/analytics';
+
+// Hash routes are reported as paths (/#/products -> /products).
+inject({ beforeSend: (event) => ({ ...event, url: event.url.replace('/#/', '/') }) });
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
