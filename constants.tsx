@@ -89,9 +89,9 @@ export const PRODUCTS: Product[] = [
     ]
   },
   {
-    id: 'vekil',
-    name: 'Vekil',
-    slug: 'vekil',
+    id: 'mabeyn',
+    name: 'Mabeyn',
+    slug: 'mabeyn',
     icon: 'Activity',
     category: 'ai',
     status: 'building',
@@ -103,9 +103,9 @@ export const PRODUCTS: Product[] = [
       ru: 'ИИ-ассистент, который отвечает клиентам с собственного Telegram-аккаунта бизнеса и передаёт диалог владельцу, когда нужно.'
     },
     longDescription: {
-      en: 'Vekil connects to a business account through Telegram Business and answers customers only with what the owner put in its knowledge base: prices, hours and rules. When it does not know, it says it will check and hands over. Complaints, requests for a person, bargaining, returns and payment problems go straight to the owner, and the assistant stays quiet in that chat until the owner turns it back on.',
-      tr: "Vekil, Telegram Business üzerinden işletme hesabına bağlanır ve müşterilere yalnızca sahibinin bilgi bankasına girdiği bilgilerle cevap verir: fiyatlar, saatler, kurallar. Bilmediği bir şeyde uydurmaz, kontrol edip döneceğini söyler ve devreder. Şikâyet, insan isteği, pazarlık, iade ve ödeme sorunları doğrudan sahibine gider; asistan o sohbette, sahibi yeniden açana kadar susar.",
-      ru: 'Vekil подключается к бизнес-аккаунту через Telegram Business и отвечает клиентам только тем, что владелец внёс в базу знаний: цены, часы работы, правила. Если ответа нет, он не выдумывает, а обещает уточнить и передаёт диалог. Жалобы, просьбы позвать человека, торг, возвраты и проблемы с оплатой сразу уходят владельцу, а ассистент молчит в этом чате, пока владелец снова его не включит.'
+      en: 'Mabeyn connects to a business account through Telegram Business and answers customers only with what the owner put in its knowledge base: prices, hours and rules. When it does not know, it says it will check and hands over. Complaints, requests for a person, bargaining, returns and payment problems go straight to the owner, and the assistant stays quiet in that chat until the owner turns it back on. WhatsApp and Instagram channels are in development.',
+      tr: "Mabeyn, Telegram Business üzerinden işletme hesabına bağlanır ve müşterilere yalnızca sahibinin bilgi bankasına girdiği bilgilerle cevap verir: fiyatlar, saatler, kurallar. Bilmediği bir şeyde uydurmaz, kontrol edip döneceğini söyler ve devreder. Şikâyet, insan isteği, pazarlık, iade ve ödeme sorunları doğrudan sahibine gider; asistan o sohbette, sahibi yeniden açana kadar susar. WhatsApp ve Instagram kanalları geliştirme aşamasında.",
+      ru: 'Mabeyn подключается к бизнес-аккаунту через Telegram Business и отвечает клиентам только тем, что владелец внёс в базу знаний: цены, часы работы, правила. Если ответа нет, он не выдумывает, а обещает уточнить и передаёт диалог. Жалобы, просьбы позвать человека, торг, возвраты и проблемы с оплатой сразу уходят владельцу, а ассистент молчит в этом чате, пока владелец снова его не включит. Каналы WhatsApp и Instagram в разработке.'
     },
     features: {
       en: ["Answers from the owner's account", 'Knowledge base only, no guessing', 'Hand-off rules to the owner', 'Web panel and Mini App', 'Subscription with Telegram Stars'],
