@@ -3,6 +3,7 @@ import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { PRODUCTS, LAB_GROUPS } from '../constants.tsx';
 import { ArrowRight, Bot, Activity, Zap, Globe, Cpu, Layers, FlaskConical, Languages, ExternalLink, Github } from 'lucide-react';
+import SoruPilotFlow from '../components/SoruPilotFlow';
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
 
 const HeroBackground = () => {
@@ -99,67 +100,6 @@ const HeroBackground = () => {
         ))}
       </motion.div>
 
-      {/* Layer 4: Interactive Code Clusters (Parallax Nodes) */}
-      <motion.div style={{ x: layer3X, y: layer3Y }} className="absolute inset-0 z-20">
-        {[...Array(6)].map((_, i) => (
-          <motion.div
-            key={`node-${i}`}
-            className="absolute flex items-center justify-center"
-            style={{
-              left: `${15 + i * 15}%`,
-              top: `${20 + (i % 3) * 20}%`,
-            }}
-          >
-            <div className="relative group">
-              <div className="w-2 h-2 bg-cyan-500 rounded-sm shadow-[0_0_20px_rgba(6,182,212,1)]" />
-              <div className="absolute -inset-4 border border-cyan-500/10 rounded-full animate-pulse" />
-              <motion.div 
-                className="absolute left-6 top-1/2 -translate-y-1/2 whitespace-nowrap opacity-10 dark:opacity-20"
-                animate={{ x: [0, 5, 0] }}
-                transition={{ duration: 4, repeat: Infinity }}
-              >
-                <span className="text-[9px] font-mono text-cyan-400 uppercase tracking-widest font-black">
-                  {['0x_AUTH', 'PULSE_SK', 'TX_NODE', 'SYNC_DAO', 'MEV_SHIELD', 'NEX_INTEL'][i]}
-                </span>
-              </motion.div>
-              
-              {/* Connecting Lines (Vector Style) */}
-              <svg className="absolute w-[400px] h-[400px] -top-[200px] -left-[200px] opacity-[0.05] pointer-events-none">
-                <line x1="200" y1="200" x2="350" y2="280" stroke="currentColor" strokeWidth="1" className="text-cyan-500" />
-                <line x1="200" y1="200" x2="50" y2="120" stroke="currentColor" strokeWidth="1" className="text-cyan-500" />
-              </svg>
-            </div>
-          </motion.div>
-        ))}
-      </motion.div>
-
-      {/* Layer 5: Floating Data Packets (Binary Fragments) */}
-      <div className="absolute inset-0 z-30 pointer-events-none">
-        {[...Array(10)].map((_, i) => (
-          <motion.div
-            key={`pkt-${i}`}
-            className="absolute font-mono text-[8px] text-cyan-500/30"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              y: [0, -100],
-              opacity: [0, 0.4, 0],
-              x: i % 2 === 0 ? [0, 50] : [0, -50]
-            }}
-            transition={{
-              duration: 12 + Math.random() * 10,
-              repeat: Infinity,
-              ease: "linear",
-              delay: Math.random() * 20
-            }}
-          >
-            {Math.random() > 0.5 ? '101101' : '0xDEADBEEF'}
-          </motion.div>
-        ))}
-      </div>
-
       {/* Cyber-Horizon Laser Scanning (Atmospheric) */}
       <motion.div 
         className="absolute w-full h-[2px] bg-gradient-to-r from-transparent via-cyan-400/10 to-transparent z-40"
@@ -213,19 +153,19 @@ const Home: React.FC = () => {
               {t({ en: 'New: SoruPilot for Trendyol sellers', tr: 'Yeni: Trendyol satıcıları için SoruPilot', ru: 'Новое: SoruPilot для продавцов Trendyol' })}
             </motion.div>
             
-            <h1 className="text-6xl md:text-9xl font-bold tracking-tighter mb-10 bg-gradient-to-b from-[#050505] dark:from-white via-[#050505] dark:via-white to-black/40 dark:to-white/40 bg-clip-text text-transparent leading-[0.9] lg:leading-[0.85]">
+            <h1 className="text-5xl md:text-8xl font-bold tracking-tighter mb-10 bg-gradient-to-b from-[#050505] dark:from-white via-[#050505] dark:via-white to-black/40 dark:to-white/40 bg-clip-text text-transparent leading-[1.05] pb-2">
               {t({ 
-                en: 'Engineering the Future of Crypto & AI', 
-                tr: 'Kripto ve Yapay Zekanın Geleceğini İnşa Ediyoruz', 
-                ru: 'Проектируем будущее криптографии и ИИ' 
+                en: 'AI that answers your customers', 
+                tr: 'Müşterinize cevap veren yapay zekâ', 
+                ru: 'ИИ, который отвечает вашим клиентам' 
               })}
             </h1>
             
             <p className="text-lg md:text-2xl text-zinc-600 dark:text-zinc-400 mb-14 max-w-3xl mx-auto leading-relaxed font-light">
               {t({ 
-                en: 'SiyahKare is a global software powerhouse blending Web3, automation, and AI into cutting-edge digital systems.', 
-                tr: 'SiyahKare, Web3, otomasyon ve yapay zekayı son teknoloji dijital sistemlerle birleştiren küresel bir yazılım güç merkezidir.', 
-                ru: 'SiyahKare — это глобальный программный центр, объединяющий Web3, автоматизацию и ИИ в передовые цифровые системы.' 
+                en: 'SiyahKare builds AI assistants and Telegram products that help businesses answer customers and sell.',
+                tr: 'SiyahKare, işletmelerin müşteriye cevap vermesine ve satış yapmasına yardım eden yapay zekâ asistanları ve Telegram ürünleri geliştirir.',
+                ru: 'SiyahKare делает ИИ-ассистентов и продукты для Telegram, которые помогают бизнесу отвечать клиентам и продавать.' 
               })}
             </p>
 
@@ -242,41 +182,15 @@ const Home: React.FC = () => {
               <motion.a 
                 whileHover={{ scale: 1.05, backgroundColor: "rgba(0,0,0,0.05)" }}
                 whileTap={{ scale: 0.95 }}
-                href="#/investors" 
+                href="#/products" 
                 className="w-full sm:w-auto px-12 py-5 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[#050505] dark:text-white font-bold rounded-2xl transition-all flex items-center justify-center gap-2 backdrop-blur-sm"
               >
-                {t({ en: 'Investor Deck', tr: 'Yatırımcı Sunumu', ru: 'Для инвесторов' })}
+                {t({ en: 'See products', tr: 'Ürünleri gör', ru: 'Смотреть продукты' })}
               </motion.a>
             </div>
           </motion.div>
         </div>
 
-        {/* Floating Status Dashboard Decoration */}
-        <motion.div 
-          style={{ y: useTransform(scrollY, [0, 1000], [0, -180]) }}
-          className="absolute left-[5%] bottom-[12%] hidden xl:block opacity-30 pointer-events-none z-30"
-        >
-           <div className="p-8 rounded-3xl border border-cyan-500/20 bg-white/20 dark:bg-black/50 backdrop-blur-2xl shadow-2xl">
-              <div className="flex items-center gap-4 mb-6">
-                 <div className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.6)]" />
-                 <span className="text-[11px] font-black text-zinc-500 dark:text-zinc-400 uppercase tracking-[0.2em]">status.network.live</span>
-              </div>
-              <div className="flex gap-2 h-14 items-end">
-                 {[...Array(14)].map((_, i) => (
-                    <motion.div 
-                       key={i} 
-                       className="w-1.5 bg-cyan-500/50 rounded-t-sm" 
-                       animate={{ height: [15, 45, 25, 55, 15] }}
-                       transition={{ duration: 2 + Math.random(), repeat: Infinity, delay: i * 0.1 }}
-                    />
-                 ))}
-              </div>
-              <div className="mt-6 pt-6 border-t border-black/5 dark:border-white/10 flex justify-between items-center text-[10px] font-mono text-zinc-400">
-                <span className="uppercase tracking-widest">Latency</span>
-                <span className="text-cyan-400 font-bold">14.2ms</span>
-              </div>
-           </div>
-        </motion.div>
       </section>
 
       {/* Featured Products */}
@@ -343,6 +257,8 @@ const Home: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <SoruPilotFlow />
 
       {/* Lab projects */}
       <section className="py-32 border-t border-black/5 dark:border-white/5 bg-white dark:bg-[#050505] relative transition-colors overflow-hidden">
@@ -444,9 +360,9 @@ const Home: React.FC = () => {
                </motion.div>
                <h2 className="text-6xl md:text-8xl font-bold mb-12 tracking-tighter leading-tight">
                   {t({ 
-                    en: 'Ready to build on the edge of innovation?', 
-                    tr: 'İnovasyonun eşiğinde inşa etmeye hazır mısınız?', 
-                    ru: 'Готовы строить на грани инноваций?' 
+                    en: 'Which questions keep you busy?', 
+                    tr: 'Hangi sorular vaktinizi alıyor?', 
+                    ru: 'Какие вопросы отнимают ваше время?' 
                   })}
                </h2>
                <p className="text-zinc-400 text-xl md:text-2xl mb-20 font-light max-w-2xl mx-auto leading-relaxed">
@@ -460,10 +376,10 @@ const Home: React.FC = () => {
                   <motion.a 
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    href="#/docs" 
+                    href="#/products" 
                     className="px-14 py-6 bg-white text-black font-black rounded-3xl hover:bg-cyan-400 transition-all text-xl shadow-2xl"
                   >
-                    {t({ en: 'View Documentation', tr: 'Dokümantasyonu Gör', ru: 'Документация' })}
+                    {t({ en: 'See products', tr: 'Ürünleri incele', ru: 'Смотреть продукты' })}
                   </motion.a>
                   <motion.a 
                     whileHover={{ scale: 1.05 }}
@@ -471,7 +387,7 @@ const Home: React.FC = () => {
                     href="#/contact" 
                     className="px-14 py-6 border border-white/20 hover:border-white/50 rounded-3xl font-bold transition-all text-xl backdrop-blur-md"
                   >
-                    {t({ en: 'Talk to Engineering', tr: 'Mühendislikle Konuş', ru: 'Связаться с инженерами' })}
+                    {t({ en: 'Write to us', tr: 'Bize yazın', ru: 'Написать нам' })}
                   </motion.a>
                </div>
             </div>

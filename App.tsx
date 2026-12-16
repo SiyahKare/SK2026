@@ -7,10 +7,8 @@ import About from './pages/About';
 import Products from './pages/Products';
 import ProductDetail from './pages/ProductDetail';
 import Dao from './pages/Dao';
-import Investors from './pages/Investors';
 import Contact from './pages/Contact';
-import Docs from './pages/Docs';
-import Legal from './pages/Legal';
+import Privacy from './pages/Privacy';
 import { LanguageProvider } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
 
@@ -39,10 +37,8 @@ const App: React.FC = () => {
       case '/products': return <Products />;
       case '/dao': return <Dao />;
       case '/about': return <About />;
-      case '/investors': return <Investors />;
       case '/contact': return <Contact />;
-      case '/docs': return <Docs />;
-      case '/legal': return <Legal />;
+      case '/privacy': return <Privacy />;
       default: return <Home />;
     }
   };

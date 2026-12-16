@@ -115,6 +115,14 @@ const Dao: React.FC = () => {
             {m.hero.phase}
           </motion.div>
 
+          <p role="note" className="max-w-2xl mx-auto mb-8 px-5 py-4 rounded-xl border border-amber-500/50 bg-amber-500/10 text-sm font-medium">
+            {language === 'tr'
+              ? 'Deneme projesi, test ağında çalışır. NCR satışta değildir, parasal değeri yoktur; gelir ya da yatırım vaadi değildir.'
+              : language === 'ru'
+                ? 'Экспериментальный проект в тестовой сети. NCR не продаётся и не имеет денежной стоимости; это не обещание дохода и не инвестиция.'
+                : 'An experimental project on a test network. NCR is not for sale and has no monetary value; this is not an income or investment offer.'}
+          </p>
+
           <motion.h1 {...fadeUp} className="text-4xl md:text-6xl lg:text-7xl font-bold leading-[1.05] tracking-tight mb-6">
             {m.hero.titlePrefix}
             <br className="hidden md:block" />{' '}
@@ -233,9 +241,7 @@ const Dao: React.FC = () => {
                 <p className={`text-sm ${muted}`}>{m.tasks.rewards.desc}</p>
               </div>
             </div>
-            <p className={`text-sm ${muted}`}>
-              {m.tasks.daily} <span className="font-mono font-bold text-green-500">{m.tasks.dailyVal}</span>
-            </p>
+
           </motion.div>
 
           <motion.div {...fadeUp} className={`lg:col-span-5 ${card} p-8 neon-border`}>
@@ -253,10 +259,6 @@ const Dao: React.FC = () => {
                 </li>
               ))}
             </ol>
-            <div className="mt-8 pt-6 border-t border-black/5 dark:border-white/10">
-              <div className="text-xs font-mono tracking-widest text-zinc-500 mb-1">{m.tasks.loop.potential}</div>
-              <div className="text-2xl font-bold gradient-text">{m.tasks.dailyVal}</div>
-            </div>
           </motion.div>
         </section>
 
@@ -433,17 +435,7 @@ const Dao: React.FC = () => {
                 {m.nav.constitution}
               </button>
             </div>
-            <a
-              href="#/legal"
-              className="mt-8 text-zinc-500 hover:text-cyan-400 text-sm font-medium transition-colors inline-flex items-center gap-2"
-            >
-              <ShieldCheck className="w-4 h-4" />
-              {language === 'tr'
-                ? 'DAO Hukuki Çerçevesi ve BVI Kılavuzu'
-                : language === 'ru'
-                  ? 'Юридическая база DAO и руководство по БВО'
-                  : 'DAO Legal Framework & BVI Guide'}
-            </a>
+
           </motion.div>
         </section>
       </div>

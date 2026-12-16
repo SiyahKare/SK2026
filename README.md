@@ -38,3 +38,7 @@ npm run build   # production build in dist/
 ## Deploy
 
 Pushes to `main` deploy through Vercel and Cloudflare Workers Builds. Every pull request gets a preview link.
+
+## Contact links
+
+Social and contact links live in `content/contact.ts`; the footer, About, Contact and Privacy pages read from there.
