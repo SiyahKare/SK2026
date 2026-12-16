@@ -14,6 +14,14 @@ The same product list is shown on [github.com/SiyahKare](https://github.com/Siya
 | Окошко | AI front desk for small businesses in Russia | Live | [demo](https://okoshko.siyahkare.com) · [repo](https://github.com/SiyahKare/okoshko) |
 | YahyaKaptanUsta | Site for finding tradespeople and booking moving help | Building | [site](https://yahyakaptanusta.siyahkare.com) · [repo](https://github.com/SiyahKare/yahyakaptanusta) |
 
+| NASİP Business | QR menus, pickup orders and CRM roadmap | Building | Internal product detail |
+| Stars Commerce Cloud | Multi-tenant Stars payment infrastructure | Building | [repo](https://github.com/onurmutlu/stars) |
+| NovaDEV Academy | Production backend engineering curriculum | Building | Internal product detail |
+
+| SOLRADAR AI | Solana devnet research | Building | [repo](https://github.com/onurmutlu/solradar) |
+| LeviBot | ML market data and signal research | Building | [repo](https://github.com/SiyahKare/levibot) |
+| SeferVerse 1789 | NFT and smart contract research | Building | [repo](https://github.com/SiyahKare/seferverse-1789) |
+
 ## From the lab
 
 - **Markets:** [LeviBot](https://levibot.siyahkare.com), [LeviBet](https://levibet.siyahkare.com), [SamiAbi](https://samiabi.siyahkare.com), SOLRADAR (devnet)

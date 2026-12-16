@@ -22,9 +22,9 @@ const Contact: React.FC = () => {
         <h1 className="text-5xl font-bold mb-6">{t({ en: 'Contact', tr: 'İletişim', ru: 'Контакты' })}</h1>
         <p className="text-xl text-zinc-600 dark:text-zinc-400 mb-12">
           {t({
-            en: 'Tell us what you sell and where customer questions reach you. Pick whichever channel suits you.',
-            tr: 'Ne sattığınızı ve müşteri sorularının size nereden geldiğini yazın. Size uyan kanalı seçin.',
-            ru: 'Напишите, что вы продаёте и откуда приходят вопросы клиентов. Выберите удобный канал.'
+            en: 'Tell us your project goal, target users, required integrations and current stage. Pick whichever channel suits you.',
+            tr: 'Projenizin hedefini, kullanıcılarını, gerekli entegrasyonları ve mevcut aşamasını yazın. Size uyan kanalı seçin.',
+            ru: 'Опишите цель проекта, пользователей, интеграции и текущий этап. Выберите удобный канал.'
           })}
         </p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

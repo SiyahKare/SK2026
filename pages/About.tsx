@@ -46,9 +46,9 @@ const About: React.FC = () => {
         <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8">{t({ en: 'About', tr: 'Hakkımızda', ru: 'О нас' })}</h1>
         <p className={`text-xl md:text-2xl font-light leading-relaxed mb-20 ${muted}`}>
           {t({
-            en: 'SiyahKare is an independent technology studio founded by Onur Mutlu. We build AI assistants and Telegram products that help businesses answer customers and sell.',
-            tr: 'SiyahKare, Onur Mutlu\'nun kurduğu bağımsız bir teknoloji stüdyosu. İşletmelerin müşteriye cevap vermesine ve satış yapmasına yardım eden yapay zekâ asistanları ve Telegram ürünleri geliştiriyoruz.',
-            ru: 'SiyahKare — независимая технологическая студия, основанная Онуром Мутлу. Мы делаем ИИ-ассистентов и продукты для Telegram, которые помогают бизнесу отвечать клиентам и продавать.'
+            en: 'SiyahKare is an independent technology studio founded by Onur Mutlu. We build AI assistants, Telegram commerce, business software and blockchain research.',
+            tr: 'SiyahKare, Onur Mutlu\'nun kurduğu bağımsız bir teknoloji stüdyosu. AI asistanlar, Telegram ticaret altyapısı, işletme yazılımları ve deneysel Web3 sistemleri geliştiriyoruz.',
+            ru: 'SiyahKare — независимая технологическая студия, основанная Онуром Мутлу. Мы создаём ИИ-ассистенты, инфраструктуру торговли в Telegram, бизнес-софт и экспериментальные Web3-системы.'
           })}
         </p>
 

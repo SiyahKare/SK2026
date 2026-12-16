@@ -181,7 +181,416 @@ export const PRODUCTS: Product[] = [
       spec('Database', 'Veritabanı', 'База данных', 'PostgreSQL'),
       spec('Panel', 'Panel', 'Панель', 'CRM')
     ]
-  }
+  },
+{
+  "id": "nasip-business",
+  "name": "NASİP Business",
+  "icon": "Layers",
+  "category": "web",
+  "description": {
+    "tr": "Küçük işletmeler için QR menü, gel-al sipariş ve müşteri yönetimi platformu.",
+    "en": "QR menus, pickup orders and customer management for small businesses.",
+    "ru": "QR-меню, заказы навынос и управление клиентами малого бизнеса."
+  },
+  "longDescription": {
+    "tr": "2027 geliştirme programı: işletme paneli, sipariş takibi, QR kampanyaları ve sadakat araçlarını tek SaaS altyapısında birleştirmek. Ödeme entegrasyonları ve pilot kullanım doğrulama aşamasındadır.",
+    "en": "The 2027 development program aims to combine an operator dashboard, order tracking, QR campaigns and loyalty tools in one SaaS platform. Payment integrations and pilot use remain subject to validation.",
+    "ru": "Программа разработки на 2027 год объединяет панель бизнеса, отслеживание заказов, QR-кампании и лояльность. Платежи и пилотное использование требуют проверки."
+  },
+  "features": {
+    "tr": [
+      "QR menü ve gel-al sipariş hedefi",
+      "CRM ve sadakat modülleri",
+      "Çok kiracılı işletme paneli"
+    ],
+    "en": [
+      "QR menu and pickup order roadmap",
+      "CRM and loyalty modules",
+      "Multi-tenant business dashboard"
+    ],
+    "ru": [
+      "QR-меню и заказы навынос",
+      "CRM и лояльность",
+      "Мультитенантная панель"
+    ]
+  },
+  "stack": [
+    "Next.js",
+    "FastAPI",
+    "Flutter"
+  ],
+  "slug": "nasip-business",
+  "status": "building",
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "2027 · Development"
+    }
+  ]
+},
+{
+  "id": "stars-commerce-cloud",
+  "name": "Stars Commerce Cloud",
+  "icon": "Zap",
+  "category": "telegram",
+  "repoUrl": "https://github.com/onurmutlu/stars",
+  "description": {
+    "tr": "Telegram Stars mağazaları için çok kiracılı ödeme ve sipariş altyapısı.",
+    "en": "Multi-tenant payment and order infrastructure for Telegram Stars stores.",
+    "ru": "Мультитенантная инфраструктура платежей и заказов Telegram Stars."
+  },
+  "longDescription": {
+    "tr": "Mini App Kit mağaza arayüzüne odaklanırken Commerce Cloud ödeme olayları, sipariş kayıtları ve güvenilir işlem yürütme altyapısına odaklanır. Üretim doğrulaması tamamlanmadan satışa hazır olarak sunulmaz.",
+    "en": "While Mini App Kit focuses on the storefront, Commerce Cloud focuses on payment events, order records and reliable processing. Production readiness remains to be validated.",
+    "ru": "Mini App Kit ориентирован на витрину, а Commerce Cloud — на события платежей, учёт заказов и надёжную обработку. Готовность к эксплуатации требует проверки."
+  },
+  "features": {
+    "tr": [
+      "Ödeme olayları ve sipariş kayıtları",
+      "Outbox ve yeniden deneme tasarımı",
+      "Çok kiracılı altyapı"
+    ],
+    "en": [
+      "Payment events and order records",
+      "Outbox and retry design",
+      "Multi-tenant infrastructure"
+    ],
+    "ru": [
+      "События платежей и учёт заказов",
+      "Outbox и повторные попытки",
+      "Мультитенантная инфраструктура"
+    ]
+  },
+  "stack": [
+    "FastAPI",
+    "Telegram Stars",
+    "Outbox"
+  ],
+  "slug": "stars-commerce-cloud",
+  "status": "building",
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "2027 · Development"
+    }
+  ]
+},
+{
+  "id": "novadev",
+  "name": "NovaDEV Academy",
+  "icon": "Globe",
+  "category": "web",
+  "description": {
+    "tr": "Üretim odaklı Python, FastAPI ve backend mühendisliği eğitim programı.",
+    "en": "Production-oriented Python, FastAPI and backend engineering curriculum.",
+    "ru": "Учебная программа по Python, FastAPI и промышленной backend-разработке."
+  },
+  "longDescription": {
+    "tr": "2027 eğitim programının ilk kursu gerçekçi laboratuvarlar, test, hata yönetimi ve NovaCommerce bitirme projesi üzerine planlanıyor. Kurs henüz satışa açılmış değildir.",
+    "en": "The first planned 2027 course focuses on realistic labs, testing, failure handling and the NovaCommerce capstone. Enrollment is not yet open.",
+    "ru": "Первый курс 2027 года посвящён практическим лабораториям, тестированию, обработке сбоев и проекту NovaCommerce. Запись пока не открыта."
+  },
+  "features": {
+    "tr": [
+      "Uygulamalı backend laboratuvarları",
+      "Test ve güvenilirlik",
+      "NovaCommerce bitirme projesi"
+    ],
+    "en": [
+      "Hands-on backend labs",
+      "Testing and reliability",
+      "NovaCommerce capstone"
+    ],
+    "ru": [
+      "Практические лаборатории",
+      "Тестирование и надёжность",
+      "Итоговый проект NovaCommerce"
+    ]
+  },
+  "stack": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL"
+  ],
+  "slug": "novadev",
+  "status": "building",
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "2027 · Development"
+    }
+  ]
+},
+{
+  "id": "solradar",
+  "name": "SOLRADAR AI",
+  "icon": "Activity",
+  "repoUrl": "https://github.com/onurmutlu/solradar",
+  "stack": [
+    "Solana",
+    "Devnet"
+  ],
+  "description": {
+    "tr": "Solana zincir üstü analiz ve token geliştirme deneyleri.",
+    "en": "Solana on-chain analysis and token development experiments.",
+    "ru": "Эксперименты с ончейн-анализом и токенами Solana."
+  },
+  "longDescription": {
+    "tr": "Yalnızca devnet üzerinde deneysel MVP. Mainnet işlemleri, gerçek ödeme veya token satışı sunulmaz.",
+    "en": "Experimental devnet-only MVP. No mainnet operations, live payments or token sales.",
+    "ru": "Экспериментальный MVP только в devnet. Без операций mainnet, реальных платежей и продажи токенов."
+  },
+  "features": {
+    "tr": [
+      "Devnet geliştirme ortamı",
+      "Zincir üstü analiz araştırması",
+      "Token geliştirme deneyleri"
+    ],
+    "en": [
+      "Devnet development environment",
+      "On-chain analysis research",
+      "Token development experiments"
+    ],
+    "ru": [
+      "Среда разработки devnet",
+      "Исследование ончейн-анализа",
+      "Эксперименты с токенами"
+    ]
+  },
+  "slug": "solradar",
+  "category": "crypto",
+  "status": "building",
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Research / Development"
+    }
+  ]
+},
+{
+  "id": "levibot",
+  "name": "LeviBot",
+  "icon": "Activity",
+  "repoUrl": "https://github.com/SiyahKare/levibot",
+  "stack": [
+    "Python",
+    "LightGBM",
+    "Redis Streams",
+    "ClickHouse"
+  ],
+  "description": {
+    "tr": "AI destekli kripto piyasa verisi ve sinyal araştırma platformu.",
+    "en": "AI-powered crypto market data and signal research platform.",
+    "ru": "Платформа исследования крипторынка и сигналов с ИИ."
+  },
+  "longDescription": {
+    "tr": "Depoda ML sinyal motoru, olay tabanlı veri işleme, Telegram paneli ve risk kontrolleri belgelenmiştir. Canlı performans veya getiri doğrulanmamıştır.",
+    "en": "The repository documents an ML signal engine, event-driven processing, Telegram dashboard and risk controls. Live performance and returns are not verified.",
+    "ru": "В репозитории описаны ML-сигналы, событийная обработка, панель Telegram и контроль рисков. Доходность не подтверждена."
+  },
+  "features": {
+    "tr": [
+      "ML sinyal motoru",
+      "Zaman serisi veri altyapısı",
+      "Risk kontrolü ve gözlemlenebilirlik"
+    ],
+    "en": [
+      "ML signal engine",
+      "Time-series data infrastructure",
+      "Risk controls and observability"
+    ],
+    "ru": [
+      "ML-сигналы",
+      "Инфраструктура временных рядов",
+      "Контроль рисков и мониторинг"
+    ]
+  },
+  "slug": "levibot",
+  "category": "crypto",
+  "status": "building",
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Research / Development"
+    }
+  ]
+},
+{
+  "id": "seferverse-1789",
+  "name": "SeferVerse 1789",
+  "icon": "Layers",
+  "repoUrl": "https://github.com/SiyahKare/seferverse-1789",
+  "stack": [
+    "Base",
+    "Solidity",
+    "Hardhat",
+    "FastAPI"
+  ],
+  "description": {
+    "tr": "Base üzerinde NFT, dijital kültür ve akıllı kontrat araştırmaları.",
+    "en": "NFT, digital culture and smart contract research on Base.",
+    "ru": "Исследования NFT, цифровой культуры и смарт-контрактов на Base."
+  },
+  "longDescription": {
+    "tr": "Açık depo token ve NFT kontratları, dApp ve Mini App mimarisini belgeler. Yayın, güvenlik denetimi ve ekonomik değer doğrulanmış değildir; satış teklifi değildir.",
+    "en": "The public repository documents token and NFT contracts, dApp and Mini App architecture. Deployment, audit and economic value are unverified; not a sales offer.",
+    "ru": "Публичный репозиторий описывает контракты токенов и NFT, dApp и Mini App. Развёртывание, аудит и стоимость не подтверждены; не предложение продажи."
+  },
+  "features": {
+    "tr": [
+      "ERC-20 ve NFT kontrat araştırması",
+      "dApp ve Mini App mimarisi",
+      "Hardhat geliştirme araçları"
+    ],
+    "en": [
+      "ERC-20 and NFT contract research",
+      "dApp and Mini App architecture",
+      "Hardhat development tooling"
+    ],
+    "ru": [
+      "Исследование ERC-20 и NFT",
+      "Архитектура dApp и Mini App",
+      "Инструменты Hardhat"
+    ]
+  },
+  "slug": "seferverse-1789",
+  "category": "crypto",
+  "status": "building",
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Research / Development"
+    }
+  ]
+},
+{
+  "id": "echo-os",
+  "name": "ECHO.OS",
+  "category": "ai",
+  "icon": "Cpu",
+  "repoUrl": "https://github.com/onurmutlu/echo-os",
+  "stack": [
+    "Python",
+    "FastAPI",
+    "OpenAI",
+    "ComfyUI"
+  ],
+  "description": {
+    "tr": "Görsel, ses ve hikâye üretimi için AI iş akışı altyapısı.",
+    "en": "AI workflow infrastructure for visual, audio and story production.",
+    "ru": "ИИ-инфраструктура для создания изображений, аудио и историй."
+  },
+  "longDescription": {
+    "tr": "Depoda planlama, görev yönetimi, görsel üretim adaptörleri ve ses işleme komutları belgelenmiştir. Üretim ortamı doğrulaması bekleniyor.",
+    "en": "The repository documents planning, task management, image generation adapters and audio commands. Production validation is pending.",
+    "ru": "В репозитории описаны планирование, задачи, адаптеры генерации изображений и аудио. Проверка в production ожидается."
+  },
+  "features": {
+    "tr": [
+      "Proje planlama",
+      "Görsel üretim adaptörleri",
+      "Ses üretimi ve transkripsiyon"
+    ],
+    "en": [
+      "Project planning",
+      "Image generation adapters",
+      "Audio generation and transcription"
+    ],
+    "ru": [
+      "Планирование проектов",
+      "Адаптеры генерации изображений",
+      "Генерация и распознавание аудио"
+    ]
+  },
+  "slug": "echo-os",
+  "status": "building",
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "MVP / Development"
+    }
+  ]
+},
+{
+  "id": "industrial-automation",
+  "name": "SiyahKare Industrial",
+  "category": "web",
+  "icon": "Activity",
+  "repoUrl": "https://github.com/SiyahKare/industrial-automation-mvp",
+  "stack": [
+    "FastAPI",
+    "Next.js",
+    "TimescaleDB",
+    "MQTT"
+  ],
+  "description": {
+    "tr": "Endüstriyel veri, enerji analitiği ve görsel formül motoru MVP'si.",
+    "en": "Industrial data, energy analytics and visual formula engine MVP.",
+    "ru": "MVP промышленных данных, энергоаналитики и визуальных формул."
+  },
+  "longDescription": {
+    "tr": "Simüle edilmiş sensör verileri, zaman serisi depolama ve görsel formül editörü üzerine geliştirilen MVP. Gerçek cihaz entegrasyonu ve performans ölçümü henüz doğrulanmadı.",
+    "en": "MVP built around simulated sensor data, time-series storage and a visual formula editor. Hardware integration and performance remain unverified.",
+    "ru": "MVP с симуляцией датчиков, хранением временных рядов и визуальным редактором формул. Интеграция оборудования и производительность не подтверждены."
+  },
+  "features": {
+    "tr": [
+      "Sensör veri simülasyonu",
+      "Enerji ve maliyet formülleri",
+      "Görsel editör"
+    ],
+    "en": [
+      "Sensor data simulation",
+      "Energy and cost formulas",
+      "Visual editor"
+    ],
+    "ru": [
+      "Симуляция датчиков",
+      "Формулы энергии и затрат",
+      "Визуальный редактор"
+    ]
+  },
+  "slug": "industrial-automation",
+  "status": "building",
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "MVP / Development"
+    }
+  ]
+}
 ];
 
 // "Laboratuvar": denenen, açık kaynak tutulan projeler.
