@@ -69,6 +69,7 @@ const CategoryFilter: React.FC<{ activeFilter: string; onFilterChange: (id: stri
       border: 'border-purple-500/20',
       desc: { en: 'Sites that bring in customer requests', tr: 'Müşteri talebi getiren siteler', ru: 'Сайты, которые приносят заявки' }
     }
+    ,{ id: 'crypto', name: { en: 'Crypto & Web3', tr: 'Kripto ve Web3', ru: 'Крипто и Web3' }, icon: Activity, color: 'text-cyan-400', bg: 'bg-cyan-500/10', border: 'border-cyan-500/20', desc: { en: 'On-chain research and smart contracts', tr: 'Zincir üstü araştırma ve akıllı kontratlar', ru: 'Ончейн-исследования и смарт-контракты' } }
   ];
 
   return (
@@ -130,9 +131,9 @@ const Products: React.FC = () => {
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl mx-auto font-light">
             {t({
-              en: 'AI assistants, Telegram products, business software and developer education. Live and in-development products are labeled separately.',
-              tr: 'AI asistanlar, Telegram ürünleri, işletme yazılımları ve geliştirici eğitimleri. Yayındaki ürünler ve geliştirme aşamasındaki çalışmalar ayrı işaretlenir.',
-              ru: 'ИИ-ассистенты, продукты Telegram, бизнес-софт и обучение разработчиков. Статусы продуктов указаны отдельно.'
+              en: 'AI assistants, Telegram products, business software, developer education and Web3 research. Live and in-development products are labeled separately.',
+              tr: 'AI asistanlar, Telegram ürünleri, işletme yazılımları, geliştirici eğitimleri ve Web3 araştırmaları. Yayındaki ürünler ve geliştirme aşamasındaki çalışmalar ayrı işaretlenir.',
+              ru: 'ИИ-ассистенты, продукты Telegram, бизнес-софт, обучение разработчиков и исследования Web3. Статусы продуктов указаны отдельно.'
             })}
           </p>
         </div>
