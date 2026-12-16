@@ -52,8 +52,8 @@ const Navbar: React.FC = () => {
         <div className="flex items-center justify-between h-20">
           <div className="flex items-center">
             <a href="#/" className="flex items-center gap-2 group">
-              <div className="p-2 bg-gradient-to-br from-cyan-500 to-green-500 rounded-lg group-hover:scale-110 transition-transform">
-                <Cpu className="text-black w-6 h-6" />
+              <div className="p-2 bg-gradient-to-br from-orange-400 to-orange-600 rounded-lg group-hover:scale-110 transition-transform">
+                <span aria-hidden="true" className="block w-6 h-6 border-[3px] border-black" />
               </div>
               <span className="text-2xl font-bold tracking-tighter text-[#050505] dark:text-white">
                 Siyah<span className="text-cyan-400">Kare</span>
