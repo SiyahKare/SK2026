@@ -130,9 +130,9 @@ const Products: React.FC = () => {
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl mx-auto font-light">
             {t({
-              en: 'AI assistants, Telegram products and web services we build and run ourselves. Code for each one is on GitHub.',
-              tr: 'Kendimiz geliştirip işlettiğimiz AI asistanlar, Telegram ürünleri ve web hizmetleri. Her birinin kodu GitHub’da.',
-              ru: 'ИИ-ассистенты, продукты для Telegram и веб-сервисы, которые мы делаем и запускаем сами. Код каждого есть на GitHub.'
+              en: 'AI assistants, Telegram products, business software and developer education. Live and in-development products are labeled separately.',
+              tr: 'AI asistanlar, Telegram ürünleri, işletme yazılımları ve geliştirici eğitimleri. Yayındaki ürünler ve geliştirme aşamasındaki çalışmalar ayrı işaretlenir.',
+              ru: 'ИИ-ассистенты, продукты Telegram, бизнес-софт и обучение разработчиков. Статусы продуктов указаны отдельно.'
             })}
           </p>
         </div>
