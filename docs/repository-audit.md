@@ -63,7 +63,7 @@ Private repository names are intentionally omitted from this public document. On
 | [onurmutlu/DEVRAN](https://github.com/onurmutlu/DEVRAN) | main | 9 | Pending |
 | [onurmutlu/levibet](https://github.com/onurmutlu/levibet) | main | 9 | Pending |
 | [onurmutlu/SK2026](https://github.com/onurmutlu/SK2026) | main | 0 | Pending |
-| [onurmutlu/vekil](https://github.com/onurmutlu/vekil) | main | 175 | Pending |
+| [onurmutlu/mabeyn](https://github.com/onurmutlu/mabeyn) | main | 175 | Pending |
 | [onurmutlu/stars](https://github.com/onurmutlu/stars) | main | 1221 | Pending |
 | [onurmutlu/yayinevi](https://github.com/onurmutlu/yayinevi) | main | 22 | Pending |
 | [onurmutlu/masa](https://github.com/onurmutlu/masa) | main | 9 | Pending |

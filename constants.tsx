@@ -447,7 +447,7 @@ export const PRODUCTS: Product[] = [
     icon: 'Activity',
     category: 'ai',
     status: 'building',
-    repoUrl: `${GH}/onurmutlu/vekil`,
+    repoUrl: `${GH}/onurmutlu/mabeyn`,
     demoUrl: 'https://vekil.siyahkare.com',
     description: {
       en: "An AI assistant that answers customers from a business's own Telegram account and hands off to the owner when needed.",
