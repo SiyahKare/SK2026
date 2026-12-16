@@ -150,7 +150,7 @@ const Home: React.FC = () => {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
               </span>
-              {t({ en: 'New: SoruPilot for Trendyol sellers', tr: 'Yeni: Trendyol satıcıları için SoruPilot', ru: 'Новое: SoruPilot для продавцов Trendyol' })}
+              {t({ en: '2027 portfolio: SoruPilot for Trendyol sellers', tr: '2027 portföyü: Trendyol satıcıları için SoruPilot', ru: 'Портфель 2027: SoruPilot для продавцов Trendyol' })}
             </motion.div>
             
             <h1 className="text-4xl md:text-7xl font-bold tracking-tighter mb-10 bg-gradient-to-b from-[#050505] dark:from-white via-[#050505] dark:via-white to-black/40 dark:to-white/40 bg-clip-text text-transparent leading-[1.05] pb-2">
@@ -163,9 +163,9 @@ const Home: React.FC = () => {
             
             <p className="text-lg md:text-2xl text-zinc-600 dark:text-zinc-400 mb-14 max-w-3xl mx-auto leading-relaxed font-light">
               {t({ 
-                en: 'We build AI assistants and Telegram products that make customer messages, sales and digital workflows easier.',
-                tr: 'Müşteri iletişimini, satış süreçlerini ve dijital iş akışlarını kolaylaştıran yapay zekâ asistanları ve Telegram ürünleri geliştiriyoruz.',
-                ru: 'Мы делаем ИИ-ассистентов и продукты для Telegram, которые упрощают общение с клиентами, продажи и рабочие процессы.' 
+                en: 'We focus on real business workflows with AI assistants, Telegram commerce infrastructure, business software and developer education.',
+                tr: 'Yapay zekâ asistanları, Telegram ticaret altyapısı, işletme yazılımları ve geliştirici eğitimleriyle gerçek iş süreçlerine odaklanıyoruz.',
+                ru: 'Мы создаём ИИ-ассистентов, инфраструктуру торговли в Telegram, бизнес-софт и обучение разработчиков.' 
               })}
             </p>
 
