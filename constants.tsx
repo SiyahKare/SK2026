@@ -473,6 +473,38 @@ export const PRODUCTS: Product[] = [
     ]
   },
   {
+    id: 'botfabrika',
+    name: 'BotFabrika',
+    slug: 'botfabrika',
+    icon: 'Bot',
+    category: 'telegram',
+    status: 'building',
+    repoUrl: `${GH}/SiyahKare/botfabrika`,
+    demoUrl: 'https://botfabrika.siyahkare.com',
+    description: {
+      en: 'Build your own AI bot on Telegram in three steps, with no code and no server.',
+      tr: "Telegram'da kodsuz ve sunucusuz, üç adımda kendi AI botunu kur.",
+      ru: 'Свой ИИ-бот в Telegram за три шага, без кода и без сервера.'
+    },
+    longDescription: {
+      en: 'BotFabrika lets channel owners, people who sell on Telegram and community admins set up their own AI bot inside a Telegram chat. They pick what it should do, send their menu, price list or FAQ, and name it. The bot answers from that material, hands questions it cannot answer to the owner, and sells paid content with Telegram Stars. Its profile says it is an AI assistant. Early access is open.',
+      tr: "BotFabrika, kanal sahiplerinin, Telegram'da satış yapanların ve topluluk yöneticilerinin kendi AI botlarını bir Telegram sohbetinin içinden kurmasını sağlar. Botun ne yapacağını seçer, menüsünü, fiyat listesini ya da SSS'ini gönderir ve botuna bir ad verirler. Bot bu bilgilerle cevap verir, bilmediği soruları sahibine devreder ve Telegram Stars ile ücretli içerik satar. Profilinde AI asistan olduğu yazar. Erken erişim açık.",
+      ru: 'BotFabrika позволяет владельцам каналов, продавцам в Telegram и администраторам сообществ создать своего ИИ-бота прямо в чате Telegram. Нужно выбрать задачу, отправить меню, прайс или FAQ и назвать бота. Бот отвечает по этим материалам, передаёт владельцу вопросы, на которые не знает ответа, и продаёт платный контент за Telegram Stars. В его профиле указано, что это ИИ-помощник. Открыт ранний доступ.'
+    },
+    features: {
+      en: ['Set up inside a Telegram chat', 'Answers from your own material', 'Hands hard questions to you', 'Sells with Telegram Stars', 'Turkish, Russian and English'],
+      tr: ["Kurulum Telegram sohbetinin içinde", 'Senin bilgilerinle cevap', 'Zor soruları sana devreder', 'Telegram Stars ile satış', 'Türkçe, Rusça ve İngilizce'],
+      ru: ['Настройка прямо в чате Telegram', 'Ответы по вашим материалам', 'Сложные вопросы передаёт вам', 'Продажи за Telegram Stars', 'Турецкий, русский и английский']
+    },
+    stack: ['Telegram Bot API', 'Managed bots', 'Telegram Stars', 'Cloudflare'],
+    specs: [
+      spec('Channel', 'Kanal', 'Канал', 'Telegram'),
+      spec('Setup', 'Kurulum', 'Настройка', 'Managed bots'),
+      spec('Billing', 'Ödeme', 'Оплата', 'Telegram Stars'),
+      spec('Status', 'Durum', 'Статус', 'Early access')
+    ]
+  },
+  {
     id: 'okoshko',
     name: 'Окошко',
     slug: 'okoshko',
