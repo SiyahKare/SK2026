@@ -486,6 +486,110 @@ export const PRODUCTS: Product[] = [
       "value": "Research / Development"
     }
   ]
+},
+{
+  "id": "echo-os",
+  "name": "ECHO.OS",
+  "category": "ai",
+  "icon": "Cpu",
+  "repoUrl": "https://github.com/onurmutlu/echo-os",
+  "stack": [
+    "Python",
+    "FastAPI",
+    "OpenAI",
+    "ComfyUI"
+  ],
+  "description": {
+    "tr": "Görsel, ses ve hikâye üretimi için AI iş akışı altyapısı.",
+    "en": "AI workflow infrastructure for visual, audio and story production.",
+    "ru": "ИИ-инфраструктура для создания изображений, аудио и историй."
+  },
+  "longDescription": {
+    "tr": "Depoda planlama, görev yönetimi, görsel üretim adaptörleri ve ses işleme komutları belgelenmiştir. Üretim ortamı doğrulaması bekleniyor.",
+    "en": "The repository documents planning, task management, image generation adapters and audio commands. Production validation is pending.",
+    "ru": "В репозитории описаны планирование, задачи, адаптеры генерации изображений и аудио. Проверка в production ожидается."
+  },
+  "features": {
+    "tr": [
+      "Proje planlama",
+      "Görsel üretim adaptörleri",
+      "Ses üretimi ve transkripsiyon"
+    ],
+    "en": [
+      "Project planning",
+      "Image generation adapters",
+      "Audio generation and transcription"
+    ],
+    "ru": [
+      "Планирование проектов",
+      "Адаптеры генерации изображений",
+      "Генерация и распознавание аудио"
+    ]
+  },
+  "slug": "echo-os",
+  "status": "building",
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "MVP / Development"
+    }
+  ]
+},
+{
+  "id": "industrial-automation",
+  "name": "SiyahKare Industrial",
+  "category": "web",
+  "icon": "Activity",
+  "repoUrl": "https://github.com/SiyahKare/industrial-automation-mvp",
+  "stack": [
+    "FastAPI",
+    "Next.js",
+    "TimescaleDB",
+    "MQTT"
+  ],
+  "description": {
+    "tr": "Endüstriyel veri, enerji analitiği ve görsel formül motoru MVP'si.",
+    "en": "Industrial data, energy analytics and visual formula engine MVP.",
+    "ru": "MVP промышленных данных, энергоаналитики и визуальных формул."
+  },
+  "longDescription": {
+    "tr": "Simüle edilmiş sensör verileri, zaman serisi depolama ve görsel formül editörü üzerine geliştirilen MVP. Gerçek cihaz entegrasyonu ve performans ölçümü henüz doğrulanmadı.",
+    "en": "MVP built around simulated sensor data, time-series storage and a visual formula editor. Hardware integration and performance remain unverified.",
+    "ru": "MVP с симуляцией датчиков, хранением временных рядов и визуальным редактором формул. Интеграция оборудования и производительность не подтверждены."
+  },
+  "features": {
+    "tr": [
+      "Sensör veri simülasyonu",
+      "Enerji ve maliyet formülleri",
+      "Görsel editör"
+    ],
+    "en": [
+      "Sensor data simulation",
+      "Energy and cost formulas",
+      "Visual editor"
+    ],
+    "ru": [
+      "Симуляция датчиков",
+      "Формулы энергии и затрат",
+      "Визуальный редактор"
+    ]
+  },
+  "slug": "industrial-automation",
+  "status": "building",
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "MVP / Development"
+    }
+  ]
 }
 ];
 
