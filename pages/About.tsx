@@ -16,6 +16,14 @@ const About: React.FC = () => {
       p: { en: 'Our assistants are built to rely on what the business told them, and to hand over when they do not know.', tr: 'Asistanlarımız işletmenin verdiği bilgiye dayanacak, bilmediğinde işi insana devredecek şekilde tasarlanır.', ru: 'Ассистенты опираются на информацию бизнеса и передают диалог человеку, когда не знают ответа.' } },
     { h: { en: 'The owner decides', tr: 'Son söz işletmede', ru: 'Решает владелец' },
       p: { en: 'Approval comes first; automation is something you switch on.', tr: 'Önce onaylı çalışır; otomatik mod isteyenin açtığı bir seçenektir.', ru: 'Сначала подтверждение; автоматический режим включается по желанию.' } },
+    { h: { en: 'No unproven claims', tr: 'Kanıtsız iddia yok', ru: 'Без недоказанных обещаний' },
+      p: { en: 'No invented reviews, sales figures or return promises. A concept image is never presented as a working screen.', tr: 'Uydurma yorum, satış rakamı ya da getiri vaadi kullanmayız. Konsept görseli gerçek ürün ekranı gibi sunmayız.', ru: 'Никаких выдуманных отзывов, цифр продаж и обещаний дохода. Концепт не выдаётся за рабочий экран.' } },
+  ];
+
+  const steps = [
+    { en: 'Discovery', tr: 'Keşif', ru: 'Изучение' }, { en: 'Design', tr: 'Tasarım', ru: 'Проектирование' },
+    { en: 'Build', tr: 'Geliştirme', ru: 'Разработка' }, { en: 'Test', tr: 'Test', ru: 'Тестирование' },
+    { en: 'Launch', tr: 'Yayın', ru: 'Запуск' },
   ];
 
   const services = [
@@ -38,14 +46,14 @@ const About: React.FC = () => {
         <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8">{t({ en: 'About', tr: 'Hakkımızda', ru: 'О нас' })}</h1>
         <p className={`text-xl md:text-2xl font-light leading-relaxed mb-20 ${muted}`}>
           {t({
-            en: 'SiyahKare is a small software studio founded by Onur Mutlu. We build AI assistants and Telegram products that help businesses answer customers and sell.',
-            tr: 'SiyahKare, Onur Mutlu\'nun kurduğu küçük bir yazılım stüdyosu. İşletmelerin müşteriye cevap vermesine ve satış yapmasına yardım eden yapay zekâ asistanları ve Telegram ürünleri geliştiriyoruz.',
-            ru: 'SiyahKare — небольшая студия разработки, основанная Онуром Мутлу. Мы делаем ИИ-ассистентов и продукты для Telegram, которые помогают бизнесу отвечать клиентам и продавать.'
+            en: 'SiyahKare is an independent technology studio founded by Onur Mutlu. We build AI assistants and Telegram products that help businesses answer customers and sell.',
+            tr: 'SiyahKare, Onur Mutlu\'nun kurduğu bağımsız bir teknoloji stüdyosu. İşletmelerin müşteriye cevap vermesine ve satış yapmasına yardım eden yapay zekâ asistanları ve Telegram ürünleri geliştiriyoruz.',
+            ru: 'SiyahKare — независимая технологическая студия, основанная Онуром Мутлу. Мы делаем ИИ-ассистентов и продукты для Telegram, которые помогают бизнесу отвечать клиентам и продавать.'
           })}
         </p>
 
         <h2 className="text-3xl font-bold mb-8">{t({ en: 'How we work', tr: 'Nasıl çalışırız', ru: 'Как мы работаем' })}</h2>
-        <div className="grid md:grid-cols-3 gap-6 mb-20">
+        <div className="grid md:grid-cols-2 gap-6 mb-10">
           {principles.map((x) => (
             <div key={x.h.en} className={card}>
               <h3 className="font-bold text-lg mb-3">{t(x.h)}</h3>
@@ -53,6 +61,12 @@ const About: React.FC = () => {
             </div>
           ))}
         </div>
+
+        <ol className="flex flex-wrap items-center gap-3 mb-20">
+          {steps.map((s, i) => (
+            <li key={s.en} className="px-5 py-3 rounded-full border border-black/10 dark:border-white/10"><span className="text-cyan-500 font-mono mr-2">{i + 1}</span>{t(s)}</li>
+          ))}
+        </ol>
 
         <h2 className="text-3xl font-bold mb-8">{t({ en: 'What we take on', tr: 'Hangi işleri alıyoruz', ru: 'За что берёмся' })}</h2>
         <ul className="space-y-3 mb-20">

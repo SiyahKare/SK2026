@@ -153,19 +153,19 @@ const Home: React.FC = () => {
               {t({ en: 'New: SoruPilot for Trendyol sellers', tr: 'Yeni: Trendyol satıcıları için SoruPilot', ru: 'Новое: SoruPilot для продавцов Trendyol' })}
             </motion.div>
             
-            <h1 className="text-5xl md:text-8xl font-bold tracking-tighter mb-10 bg-gradient-to-b from-[#050505] dark:from-white via-[#050505] dark:via-white to-black/40 dark:to-white/40 bg-clip-text text-transparent leading-[1.05] pb-2">
+            <h1 className="text-4xl md:text-7xl font-bold tracking-tighter mb-10 bg-gradient-to-b from-[#050505] dark:from-white via-[#050505] dark:via-white to-black/40 dark:to-white/40 bg-clip-text text-transparent leading-[1.05] pb-2">
               {t({ 
-                en: 'AI that answers your customers', 
-                tr: 'Müşterinize cevap veren yapay zekâ', 
-                ru: 'ИИ, который отвечает вашим клиентам' 
+                en: 'AI for business. Software for real work.', 
+                tr: 'İşletmeler için yapay zekâ. Gerçek işler için yazılım.', 
+                ru: 'ИИ для бизнеса. Софт для настоящих задач.' 
               })}
             </h1>
             
             <p className="text-lg md:text-2xl text-zinc-600 dark:text-zinc-400 mb-14 max-w-3xl mx-auto leading-relaxed font-light">
               {t({ 
-                en: 'SiyahKare builds AI assistants and Telegram products that help businesses answer customers and sell.',
-                tr: 'SiyahKare, işletmelerin müşteriye cevap vermesine ve satış yapmasına yardım eden yapay zekâ asistanları ve Telegram ürünleri geliştirir.',
-                ru: 'SiyahKare делает ИИ-ассистентов и продукты для Telegram, которые помогают бизнесу отвечать клиентам и продавать.' 
+                en: 'We build AI assistants and Telegram products that make customer messages, sales and digital workflows easier.',
+                tr: 'Müşteri iletişimini, satış süreçlerini ve dijital iş akışlarını kolaylaştıran yapay zekâ asistanları ve Telegram ürünleri geliştiriyoruz.',
+                ru: 'Мы делаем ИИ-ассистентов и продукты для Telegram, которые упрощают общение с клиентами, продажи и рабочие процессы.' 
               })}
             </p>
 
