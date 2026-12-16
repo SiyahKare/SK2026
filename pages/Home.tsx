@@ -163,9 +163,9 @@ const Home: React.FC = () => {
             
             <p className="text-lg md:text-2xl text-zinc-600 dark:text-zinc-400 mb-14 max-w-3xl mx-auto leading-relaxed font-light">
               {t({ 
-                en: 'We focus on real business workflows with AI assistants, Telegram commerce infrastructure, business software and developer education.',
-                tr: 'Yapay zekâ asistanları, Telegram ticaret altyapısı, işletme yazılımları ve geliştirici eğitimleriyle gerçek iş süreçlerine odaklanıyoruz.',
-                ru: 'Мы создаём ИИ-ассистентов, инфраструктуру торговли в Telegram, бизнес-софт и обучение разработчиков.' 
+                en: 'We focus on real business workflows with AI assistants, Telegram commerce infrastructure, business software, developer education and Web3 research.',
+                tr: 'Yapay zekâ asistanları, Telegram ticaret altyapısı, işletme yazılımları, geliştirici eğitimleri ve Web3 araştırmalarıyle gerçek iş süreçlerine odaklanıyoruz.',
+                ru: 'Мы создаём ИИ-ассистентов, инфраструктуру торговли в Telegram, бизнес-софт, обучение разработчиков и исследования Web3.' 
               })}
             </p>
 
@@ -202,7 +202,7 @@ const Home: React.FC = () => {
                 {t({ en: 'What we are building', tr: 'Neler inşa ediyoruz', ru: 'Что мы создаём' })}
               </h2>
               <p className="text-zinc-600 dark:text-zinc-500 text-xl font-light">
-                {t({ en: 'AI assistants and Telegram products that help businesses answer customers and sell.', tr: 'İşletmelerin müşteriye cevap vermesine ve satış yapmasına yardım eden AI asistanlar ve Telegram ürünleri.', ru: 'ИИ-ассистенты и продукты для Telegram, которые помогают бизнесу отвечать клиентам и продавать.' })}
+                {t({ en: 'AI assistants, Telegram commerce, business software and blockchain research.', tr: 'AI asistanlar, Telegram ticareti, işletme yazılımları ve blockchain araştırmaları.', ru: 'ИИ-ассистенты, торговля в Telegram, бизнес-софт и исследования блокчейна.' })}
               </p>
             </div>
             <a href="#/products" className="flex items-center gap-3 text-cyan-500 dark:text-cyan-400 font-black group px-8 py-4 rounded-2xl bg-cyan-500/5 hover:bg-cyan-500/10 transition-all border border-cyan-500/20">
