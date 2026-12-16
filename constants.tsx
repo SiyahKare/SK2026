@@ -332,6 +332,160 @@ export const PRODUCTS: Product[] = [
       "value": "2027 · Development"
     }
   ]
+},
+{
+  "id": "solradar",
+  "name": "SOLRADAR AI",
+  "icon": "Activity",
+  "repoUrl": "https://github.com/onurmutlu/solradar",
+  "stack": [
+    "Solana",
+    "Devnet"
+  ],
+  "description": {
+    "tr": "Solana zincir üstü analiz ve token geliştirme deneyleri.",
+    "en": "Solana on-chain analysis and token development experiments.",
+    "ru": "Эксперименты с ончейн-анализом и токенами Solana."
+  },
+  "longDescription": {
+    "tr": "Yalnızca devnet üzerinde deneysel MVP. Mainnet işlemleri, gerçek ödeme veya token satışı sunulmaz.",
+    "en": "Experimental devnet-only MVP. No mainnet operations, live payments or token sales.",
+    "ru": "Экспериментальный MVP только в devnet. Без операций mainnet, реальных платежей и продажи токенов."
+  },
+  "features": {
+    "tr": [
+      "Devnet geliştirme ortamı",
+      "Zincir üstü analiz araştırması",
+      "Token geliştirme deneyleri"
+    ],
+    "en": [
+      "Devnet development environment",
+      "On-chain analysis research",
+      "Token development experiments"
+    ],
+    "ru": [
+      "Среда разработки devnet",
+      "Исследование ончейн-анализа",
+      "Эксперименты с токенами"
+    ]
+  },
+  "slug": "solradar",
+  "category": "crypto",
+  "status": "building",
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Research / Development"
+    }
+  ]
+},
+{
+  "id": "levibot",
+  "name": "LeviBot",
+  "icon": "Activity",
+  "repoUrl": "https://github.com/SiyahKare/levibot",
+  "stack": [
+    "Python",
+    "LightGBM",
+    "Redis Streams",
+    "ClickHouse"
+  ],
+  "description": {
+    "tr": "AI destekli kripto piyasa verisi ve sinyal araştırma platformu.",
+    "en": "AI-powered crypto market data and signal research platform.",
+    "ru": "Платформа исследования крипторынка и сигналов с ИИ."
+  },
+  "longDescription": {
+    "tr": "Depoda ML sinyal motoru, olay tabanlı veri işleme, Telegram paneli ve risk kontrolleri belgelenmiştir. Canlı performans veya getiri doğrulanmamıştır.",
+    "en": "The repository documents an ML signal engine, event-driven processing, Telegram dashboard and risk controls. Live performance and returns are not verified.",
+    "ru": "В репозитории описаны ML-сигналы, событийная обработка, панель Telegram и контроль рисков. Доходность не подтверждена."
+  },
+  "features": {
+    "tr": [
+      "ML sinyal motoru",
+      "Zaman serisi veri altyapısı",
+      "Risk kontrolü ve gözlemlenebilirlik"
+    ],
+    "en": [
+      "ML signal engine",
+      "Time-series data infrastructure",
+      "Risk controls and observability"
+    ],
+    "ru": [
+      "ML-сигналы",
+      "Инфраструктура временных рядов",
+      "Контроль рисков и мониторинг"
+    ]
+  },
+  "slug": "levibot",
+  "category": "crypto",
+  "status": "building",
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Research / Development"
+    }
+  ]
+},
+{
+  "id": "seferverse-1789",
+  "name": "SeferVerse 1789",
+  "icon": "Layers",
+  "repoUrl": "https://github.com/SiyahKare/seferverse-1789",
+  "stack": [
+    "Base",
+    "Solidity",
+    "Hardhat",
+    "FastAPI"
+  ],
+  "description": {
+    "tr": "Base üzerinde NFT, dijital kültür ve akıllı kontrat araştırmaları.",
+    "en": "NFT, digital culture and smart contract research on Base.",
+    "ru": "Исследования NFT, цифровой культуры и смарт-контрактов на Base."
+  },
+  "longDescription": {
+    "tr": "Açık depo token ve NFT kontratları, dApp ve Mini App mimarisini belgeler. Yayın, güvenlik denetimi ve ekonomik değer doğrulanmış değildir; satış teklifi değildir.",
+    "en": "The public repository documents token and NFT contracts, dApp and Mini App architecture. Deployment, audit and economic value are unverified; not a sales offer.",
+    "ru": "Публичный репозиторий описывает контракты токенов и NFT, dApp и Mini App. Развёртывание, аудит и стоимость не подтверждены; не предложение продажи."
+  },
+  "features": {
+    "tr": [
+      "ERC-20 ve NFT kontrat araştırması",
+      "dApp ve Mini App mimarisi",
+      "Hardhat geliştirme araçları"
+    ],
+    "en": [
+      "ERC-20 and NFT contract research",
+      "dApp and Mini App architecture",
+      "Hardhat development tooling"
+    ],
+    "ru": [
+      "Исследование ERC-20 и NFT",
+      "Архитектура dApp и Mini App",
+      "Инструменты Hardhat"
+    ]
+  },
+  "slug": "seferverse-1789",
+  "category": "crypto",
+  "status": "building",
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Research / Development"
+    }
+  ]
 }
 ];
 
