@@ -10,7 +10,6 @@ export const LANGUAGES: { code: Language; label: string; flag: string }[] = [
 export const NAV_ITEMS: NavItem[] = [
   { label: { en: 'Home', tr: 'Ana Sayfa', ru: 'Главная' }, path: '/' },
   { label: { en: 'Products', tr: 'Ürünler', ru: 'Продукты' }, path: '/products' },
-  { label: { en: 'DAO', tr: 'DAO', ru: 'DAO' }, path: '/dao' },
   { label: { en: 'About', tr: 'Hakkımızda', ru: 'О нас' }, path: '/about' },
   { label: { en: 'Contact', tr: 'İletişim', ru: 'Контакты' }, path: '/contact' },
 ];
@@ -69,9 +68,9 @@ export const PRODUCTS: Product[] = [
       ru: 'Готовый магазин для продажи цифровых товаров и подписок внутри Telegram за Telegram Stars.'
     },
     longDescription: {
-      en: 'Telegram requires digital goods, subscriptions and AI access sold in bots and Mini Apps to be paid in Stars. Stars Mini App Kit brings a bot in line with that rule in a few hours: a Mini App storefront, one-tap Stars payments, a purchase library, and monthly subscriptions that renew through Telegram\'s own 30-day Star subscriptions.',
-      tr: "Telegram, botlarda ve Mini App'lerde satılan dijital ürün, abonelik ve AI erişiminin Stars ile ödenmesini istiyor. Stars Mini App Kit bir botu birkaç saatte bu kurala uygun hale getirir: Mini App vitrin, Stars ile tek dokunuşla ödeme, \"Satın aldıklarım\" kütüphanesi ve Telegram'ın 30 günlük Star aboneliğiyle kendiliğinden yenilenen aylık abonelikler.",
-      ru: 'Telegram требует, чтобы цифровые товары, подписки и доступ к ИИ в ботах и Mini App оплачивались в Stars. Stars Mini App Kit за несколько часов приводит бота к этому правилу: витрина в Mini App, оплата Stars в одно касание, библиотека покупок и ежемесячные подписки, которые продлеваются через 30-дневные подписки Telegram.'
+      en: 'Telegram requires digital goods, subscriptions and AI access sold in bots and Mini Apps to be paid in Stars. Stars Mini App Kit aims to bring a bot in line with that rule: a Mini App storefront, one-tap Stars payments, a purchase library, and monthly subscriptions that renew through Telegram\'s own 30-day Star subscriptions.',
+      tr: "Telegram, botlarda ve Mini App'lerde satılan dijital ürün, abonelik ve AI erişiminin Stars ile ödenmesini istiyor. Stars Mini App Kit bir botu bu kurala uygun hale getirmeyi hedefler: Mini App vitrin, Stars ile tek dokunuşla ödeme, \"Satın aldıklarım\" kütüphanesi ve Telegram'ın 30 günlük Star aboneliğiyle kendiliğinden yenilenen aylık abonelikler.",
+      ru: 'Telegram требует, чтобы цифровые товары, подписки и доступ к ИИ в ботах и Mini App оплачивались в Stars. Stars Mini App Kit помогает привести бота к этому правилу: витрина в Mini App, оплата Stars в одно касание, библиотека покупок и ежемесячные подписки, которые продлеваются через 30-дневные подписки Telegram.'
     },
     features: {
       en: ['Mini App storefront', 'One-tap Stars payments', 'Monthly Star subscriptions', 'Subscription status alerts', 'Turkish and English'],
