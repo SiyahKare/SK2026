@@ -17,7 +17,6 @@ const Footer: React.FC = () => {
   const links = [
     { href: '#/products', label: { en: 'Products', tr: 'Ürünler', ru: 'Продукты' } },
     { href: '#/about', label: { en: 'About', tr: 'Hakkımızda', ru: 'О нас' } },
-    { href: '#/dao', label: { en: 'DAO (experiment)', tr: 'DAO (deneme)', ru: 'DAO (эксперимент)' } },
     { href: '#/contact', label: { en: 'Contact', tr: 'İletişim', ru: 'Контакты' } },
     { href: '#/privacy', label: { en: 'Privacy', tr: 'Gizlilik', ru: 'Конфиденциальность' } },
   ];
