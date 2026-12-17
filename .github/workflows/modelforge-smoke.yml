@@ -1,0 +1,19 @@
+name: ModelForge offline smoke
+on:
+  push:
+    branches: [feat/modelforge-training]
+  pull_request:
+    paths:
+      - 'engineering/modelforge/**'
+      - '.github/workflows/modelforge-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s engineering/modelforge -p 'test_*.py' -v
