@@ -23,6 +23,65 @@ const spec = (en: string, tr: string, ru: string, value: string) => ({ label: { 
 // Bu liste github.com/onurmutlu ve github.com/SiyahKare ana sayfalarıyla aynı tutulur.
 export const PRODUCTS: Product[] = [
 {
+  "id": "answerrank",
+  "name": "AnswerRank AI",
+  "slug": "answerrank",
+  "icon": "Activity",
+  "category": "ai",
+  "status": "building",
+  "description": {
+    "tr": "Markaların ve rakiplerinin AI aramalarındaki görünürlüğünü kaynak ve yanıt kanıtlarıyla analiz eden ajans odaklı platform.",
+    "en": "Agency-focused AI search visibility analysis with evidence from brand mentions, competitors and citations.",
+    "ru": "Платформа для агентств: анализ видимости брендов и конкурентов в ИИ-поиске с ответами и ссылками на источники."
+  },
+  "longDescription": {
+    "tr": "SiyahKare'nin AI arama görünürlüğü ürünü. Pilot kapsamındaki sorgular model, dil, zaman ve kaynak bilgileriyle raporlanır. Tek sağlayıcılı audit için başlangıç fiyat hedefi $79; çok sağlayıcılı karşılaştırma ve izleme ayrı doğrulama aşamasındadır. Müşteri portalı ve otomatik tahsilat henüz genel kullanıma açık değildir; görünürlük veya sıralama garantisi verilmez.",
+    "en": "SiyahKare's AI search visibility product. Scoped pilot queries are reported with model, locale, timestamp and citation evidence. Indicative single-provider audit price: $79; multi-provider comparison and monitoring remain subject to validation. The customer portal and automatic billing are not publicly available; visibility or ranking is not guaranteed.",
+    "ru": "Продукт SiyahKare для анализа видимости в ИИ-поиске. Пилотные запросы сопровождаются данными о модели, языке, времени и источниках. Ориентир цены аудита одного провайдера — $79; сравнение нескольких провайдеров и мониторинг требуют проверки. Клиентский портал и автоматическая оплата пока недоступны публично; позиции не гарантируются."
+  },
+  "features": {
+    "tr": [
+      "Sorgu bazlı marka ve rakip analizi",
+      "Yanıt ve kaynak kanıtı, PDF/CSV raporları",
+      "Teknik SEO/GEO iyileştirme önerileri"
+    ],
+    "en": [
+      "Query-level brand and competitor analysis",
+      "Answer and citation evidence, PDF/CSV reporting",
+      "Technical SEO/GEO improvement recommendations"
+    ],
+    "ru": [
+      "Анализ брендов и конкурентов по запросам",
+      "Ответы и ссылки, отчёты PDF/CSV",
+      "Рекомендации по техническому SEO/GEO"
+    ]
+  },
+  "stack": [
+    "Python",
+    "FastAPI",
+    "SQLite",
+    "HTML/CSS"
+  ],
+  "specs": [
+    {
+      "label": {
+        "tr": "Pilot fiyat hedefi",
+        "en": "Indicative pilot price",
+        "ru": "Ориентир цены пилота"
+      },
+      "value": "$79"
+    },
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Controlled pilot"
+    }
+  ]
+},
+{
   "id": "modelforge",
   "name": "ModelForge",
   "slug": "modelforge",
