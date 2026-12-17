@@ -92,7 +92,7 @@ PANEL = "<!doctype html><html lang=\"tr\"><head><meta charset=\"utf-8\"><meta na
 
 @app.get("/",response_class=HTMLResponse,include_in_schema=False)
 def panel():
-    html=PANEL.replace("<h1>ModelForge</h1>","<h1>ModelForge</h1><a href=\"/studio\" style=\"color:#c5f66d\">Training Studio</a>")
+    html=PANEL.replace("<h1>ModelForge</h1>","<h1>ModelForge</h1><a href=\"/studio\" style=\"color:#c5f66d\">Training Studio</a> <a href=\"/gpu-ops\" style=\"color:#c5f66d\">GPU Operations</a>")
     script=html.split("<script>",1)[1].split("</script>",1)[0]
     digest=base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
     return HTMLResponse(html,headers={
@@ -191,3 +191,102 @@ def review_get(rid: str):
         raise HTTPException(404,"Release not found") from None
     except ValueError as exc:
         raise HTTPException(422,str(exc)) from None
+
+# GPU operation tracking: all spend and destruction actions remain external.
+import sqlite3
+from typing import Literal
+from gpu_operations import GPUOperations
+from provider_status import configured_observation
+
+class GPURequest(BaseModel):
+    job_id: str = Field(pattern=r"^[a-f0-9]{32}$")
+    provider: Literal["runpod","vast"]
+    offer_id: str = Field(min_length=1,max_length=128)
+    hourly_total_usd: Decimal = Field(gt=0,le=100)
+    vram_gb: int = Field(ge=32,le=512,strict=True)
+    disk_gb: int = Field(ge=60,le=100000,strict=True)
+    minutes: int = Field(ge=1,le=1440,strict=True)
+    expires_in: int = Field(default=300,ge=60,le=3600,strict=True)
+    verified: StrictBool
+
+class GPUConfirmation(BaseModel):
+    confirmed: StrictBool
+
+class GPUAttachment(GPUConfirmation):
+    instance: str = Field(min_length=1,max_length=128)
+    started: int = Field(gt=0,strict=True)
+    actual_rate: Decimal = Field(gt=0,le=100000)
+
+class GPUDestroyed(GPUConfirmation):
+    stopped_at: int = Field(gt=0,strict=True)
+    reference: str = Field(min_length=1,max_length=256)
+
+class GPUFinalBill(GPUConfirmation):
+    total: Decimal = Field(ge=0,le=100000)
+    reference: str = Field(min_length=1,max_length=256)
+
+def gpuops():
+    return GPUOperations(studio())
+
+def gpu_action(fn):
+    try:
+        return fn(gpuops())
+    except KeyError:
+        raise HTTPException(404,"Operation or job not found") from None
+    except sqlite3.IntegrityError:
+        raise HTTPException(409,"Conflicting GPU operation or instance") from None
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from None
+
+@app.get("/gpu/operations",dependencies=[Depends(auth)])
+def gpu_ops_list():
+    return {"data":gpuops().list()}
+
+@app.post("/gpu/operations",status_code=201,dependencies=[Depends(auth)])
+def gpu_ops_create(body: GPURequest):
+    quote={"provider":body.provider,"id":body.offer_id,"hourly_total_usd":str(body.hourly_total_usd),
+           "gpu":"RTX 5090","vram_gb":body.vram_gb,"disk_gb":body.disk_gb,
+           "verified":body.verified,"rentable":body.verified}
+    return gpu_action(lambda ops:ops.request(body.job_id,quote,body.minutes,body.expires_in,body.verified))
+
+@app.get("/gpu/operations/{rid}",dependencies=[Depends(auth)])
+def gpu_ops_get(rid: str):
+    return gpu_action(lambda ops:ops.get(rid))
+
+@app.post("/gpu/operations/{rid}/approve",dependencies=[Depends(auth)])
+def gpu_ops_approve(rid: str,body: GPUConfirmation):
+    return gpu_action(lambda ops:ops.approve(rid,body.confirmed))
+
+@app.post("/gpu/operations/{rid}/cancel",dependencies=[Depends(auth)])
+def gpu_ops_cancel(rid: str):
+    return gpu_action(lambda ops:ops.cancel(rid))
+
+@app.post("/gpu/operations/{rid}/attach",dependencies=[Depends(auth)])
+def gpu_ops_attach(rid: str,body: GPUAttachment):
+    return gpu_action(lambda ops:ops.attach(rid,body.instance,body.started,body.actual_rate,body.confirmed))
+
+@app.post("/gpu/operations/{rid}/cleanup",dependencies=[Depends(auth)])
+def gpu_ops_cleanup(rid: str):
+    return gpu_action(lambda ops:ops.cleanup(rid))
+
+@app.post("/gpu/operations/{rid}/destroyed",dependencies=[Depends(auth)])
+def gpu_ops_destroyed(rid: str,body: GPUDestroyed):
+    return gpu_action(lambda ops:ops.destroyed(rid,body.confirmed,body.stopped_at,body.reference))
+
+@app.post("/gpu/operations/{rid}/billing",dependencies=[Depends(auth)])
+def gpu_ops_billing(rid: str,body: GPUFinalBill):
+    return gpu_action(lambda ops:ops.close_billing(rid,body.total,body.confirmed,body.reference))
+
+@app.post("/gpu/operations/{rid}/observe",dependencies=[Depends(auth)])
+def gpu_ops_observe(rid: str):
+    return gpu_action(lambda ops:ops.observe(rid,configured_observation))
+
+@app.get("/gpu-ops",response_class=HTMLResponse,include_in_schema=False)
+def gpu_ops_panel():
+    html=Path(__file__).with_name("gpu_ops_panel.html").read_text(encoding="utf-8")
+    script=html.split("<script>",1)[1].split("</script>",1)[0]
+    digest=base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
+    return HTMLResponse(html,headers={
+        "Cache-Control":"no-store",
+        "Content-Security-Policy":f"default-src 'none'; script-src 'sha256-{digest}'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+        "X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer"})
