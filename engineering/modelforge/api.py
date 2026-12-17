@@ -92,9 +92,10 @@ PANEL = "<!doctype html><html lang=\"tr\"><head><meta charset=\"utf-8\"><meta na
 
 @app.get("/",response_class=HTMLResponse,include_in_schema=False)
 def panel():
-    script=PANEL.split("<script>",1)[1].split("</script>",1)[0]
+    html=PANEL.replace("<h1>ModelForge</h1>","<h1>ModelForge</h1><a href=\"/studio\" style=\"color:#c5f66d\">Training Studio</a>")
+    script=html.split("<script>",1)[1].split("</script>",1)[0]
     digest=base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
-    return HTMLResponse(PANEL,headers={
+    return HTMLResponse(html,headers={
         "Cache-Control":"no-store",
         "Content-Security-Policy":f"default-src 'none'; script-src 'sha256-{digest}'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
         "X-Content-Type-Options":"nosniff",
@@ -110,3 +111,51 @@ from catalog_service import discover
 @app.get("/gpu/catalog", dependencies=[Depends(auth)])
 def gpu_catalog():
     return discover(os.environ.get("RUNPOD_API_KEY"), os.environ.get("VAST_API_KEY"))
+
+
+# Studio routes expose only planning and metadata, never GPU execution.
+from studio import Studio
+from pydantic import StrictBool
+
+def studio():
+    return Studio(Path(os.environ.get("MODELFORGE_STUDIO_ROOT", "studio-data")),registry())
+
+class DatasetImport(BaseModel):
+    jsonl: str = Field(min_length=1,max_length=2_000_000)
+    authorized: StrictBool
+
+@app.post("/studio/datasets",status_code=201,dependencies=[Depends(auth)])
+def dataset_import(body: DatasetImport):
+    try:
+        return studio().import_dataset(body.jsonl,body.authorized)
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from None
+
+@app.get("/studio/datasets",dependencies=[Depends(auth)])
+def dataset_list():
+    return {"data":studio().list_datasets()}
+
+@app.post("/studio/plans",status_code=201,dependencies=[Depends(auth)])
+def studio_plan(body: Job):
+    try:
+        return studio().create_plan(body.model_dump(mode="json"))
+    except KeyError:
+        raise HTTPException(404,"Dataset not found") from None
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from None
+
+@app.get("/studio/models",dependencies=[Depends(auth)])
+def studio_models():
+    return {"data":studio().models().list()}
+
+@app.get("/studio",response_class=HTMLResponse,include_in_schema=False)
+def studio_panel():
+    html=Path(__file__).with_name("studio_panel.html").read_text(encoding="utf-8")
+    script=html.split("<script>",1)[1].split("</script>",1)[0]
+    digest=base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
+    return HTMLResponse(html,headers={
+        "Cache-Control":"no-store",
+        "Content-Security-Policy":f"default-src 'none'; script-src 'sha256-{digest}'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+        "X-Content-Type-Options":"nosniff",
+        "Referrer-Policy":"no-referrer",
+    })
