@@ -47,15 +47,23 @@ def create_app(ledger, models):
         if config is None or identity not in config["tenants"]:
             raise HTTPException(404,"Model unavailable")
         messages=[m.model_dump() for m in body.messages]
-        # Trusted tokenizer must account for the actual provider chat template.
+        if body.max_tokens > config.get("max_output", 2048):
+            raise HTTPException(422,"Output limit exceeded")
+        # Bound must cover the actual provider chat template (or full context).
         upper=config["input_bound"](messages)
         if type(upper) is not int or not 1<=upper<=config["max_input"]:
             raise HTTPException(422,"Input limit exceeded")
+        gate=config.get("gate")
+        if gate is not None and not gate.acquire(blocking=False):
+            raise HTTPException(429,"Model busy")
         try:
             result=metered_call(ledger,identity,config["tariff"],upper,body.max_tokens,
                                 lambda limit:config["invoke"](messages,limit))
         except ValueError:
             raise HTTPException(402,"Budget unavailable") from None
+        finally:
+            if gate is not None:
+                gate.release()
         if result["state"]!="settled":
             raise HTTPException(503,detail={"state":result["state"],"reservation_id":result["reservation_id"]})
         answer=result["result"]
