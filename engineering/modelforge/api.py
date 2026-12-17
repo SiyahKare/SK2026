@@ -159,3 +159,35 @@ def studio_panel():
         "X-Content-Type-Options":"nosniff",
         "Referrer-Policy":"no-referrer",
     })
+
+
+# Review Lab: imports evidence and evaluates it; no deployment API.
+from review_lab import ReviewLab
+
+class EvaluationEvidence(BaseModel):
+    job_id: str = Field(pattern=r"^[a-f0-9]{32}$")
+    cases: list[dict] = Field(min_length=1,max_length=100)
+    authorized: StrictBool
+
+@app.post("/studio/releases",status_code=201,dependencies=[Depends(auth)])
+def review_create(body: EvaluationEvidence):
+    try:
+        return ReviewLab(studio()).evaluate(body.job_id,body.cases,body.authorized)
+    except KeyError:
+        raise HTTPException(404,"Model or job not found") from None
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from None
+
+@app.get("/studio/releases",dependencies=[Depends(auth)])
+def review_list():
+    return {"data":ReviewLab(studio()).list()}
+
+@app.get("/studio/releases/{rid}",dependencies=[Depends(auth)])
+def review_get(rid: str):
+    try:
+        lab=ReviewLab(studio())
+        return {**lab.get(rid),"review_approved":lab.approval(rid) is not None}
+    except KeyError:
+        raise HTTPException(404,"Release not found") from None
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from None
