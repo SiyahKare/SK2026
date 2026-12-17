@@ -17,10 +17,10 @@ class Tariff:
         n=integer(input_tokens,10**7)*self.input_rate+integer(output_tokens,10**7)*self.output_rate
         return (n+999999)//1000000
 
-def metered_call(ledger, tenant, tariff, max_input, max_output, invoke):
+def metered_call(ledger, tenant, tariff, max_input, max_output, invoke, reserve=None):
     """Invoke a trusted adapter once. Uncertain charges remain reserved for reconciliation."""
     reserved=max(1,tariff.cost(max_input,max_output))
-    rid=ledger.reserve(tenant,reserved)
+    rid=reserve(reserved) if reserve is not None else ledger.reserve(tenant,reserved)
     try:
         result=invoke(max_output)
         usage=result["usage"]
