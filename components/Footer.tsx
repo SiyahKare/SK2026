@@ -13,8 +13,11 @@ const SOCIALS = [
 ];
 
 const Footer: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const servicePrefix = language === 'tr' ? '' : '/en';
   const links = [
+    { href: servicePrefix + '/services/ai-visibility-audit/', label: { en: 'AI Visibility Audit', tr: 'AI Görünürlük Analizi', ru: 'Аудит видимости ИИ' } },
+    { href: servicePrefix + '/services/seo-geo-implementation/', label: { en: 'SEO / GEO Services', tr: 'SEO / GEO Hizmetleri', ru: 'Услуги SEO / GEO' } },
     { href: '#/products', label: { en: 'Products', tr: 'Ürünler', ru: 'Продукты' } },
     { href: '#/about', label: { en: 'About', tr: 'Hakkımızda', ru: 'О нас' } },
     { href: '#/dao', label: { en: 'DAO (experiment)', tr: 'DAO (deneme)', ru: 'DAO (эксперимент)' } },
@@ -62,3 +65,4 @@ const Footer: React.FC = () => {
 };
 
 export default Footer;
+

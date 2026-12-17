@@ -1,0 +1,219 @@
+[
+  {
+    "slug": "ai-visibility-audit",
+    "tr": {
+      "title": "AI görünürlük analizi ve GEO",
+      "description": "AnswerRank AI ile markanızın yapay zekâ yanıtlarında nasıl geçtiğini, hangi sitelerin kaynak gösterildiğini ve SEO/GEO iyileştirme fırsatlarını kanıtlarıyla inceleyin.",
+      "audience": "SEO ajansları, B2B SaaS ekipleri ve dijital hizmet markaları.",
+      "deliverables": [
+        "Hedef pazarınız için 10 ilgili sorguyla pilot görünürlük analizi",
+        "Marka anılma oranı, kaynak URL'leri ve rakip karşılaştırması",
+        "Önceliklendirilmiş SEO/GEO aksiyonları, taranabilirlik ve dizine eklenme kontrol listesi",
+        "Tarih, sağlayıcı ve sorgu düzeyinde kanıt içeren audit raporu"
+      ],
+      "process": "Önce hedef müşteri ve sorgu setini belirleriz. Verilen yanıtları ve gerçek kaynakları ayrı inceler, teknik ve içerik açıklarını raporlarız. Sonraki ölçümde aynı sorguları kullanarak değişimi karşılaştırırız.",
+      "limit": "Pilot ücret: 79 USD. Uygulama ve tekrar ölçüm ayrıca kapsamlandırılır. Arama motorlarında kayıt, dizine eklenme, kaynak gösterilme veya sıralama garantisi verilmez.",
+      "cta": "79 USD pilot audit iste"
+    },
+    "en": {
+      "title": "AI visibility audit and GEO",
+      "description": "AnswerRank AI examines how your brand appears in AI answers, which websites are cited and which SEO/GEO improvements are backed by evidence.",
+      "audience": "SEO agencies, B2B SaaS teams and digital service brands.",
+      "deliverables": [
+        "Pilot visibility analysis across 10 relevant queries for your target market",
+        "Brand mention rate, source URLs and competitor comparison",
+        "Prioritized SEO/GEO actions and crawlability/indexing checklist",
+        "Audit report with query-level evidence, dates and provider details"
+      ],
+      "process": "We define the target audience and query set first. We distinguish actual citations from generated answers and report technical and content gaps. Follow-up measurements reuse the same queries to compare changes.",
+      "limit": "Pilot fee: USD 79. Implementation and repeat measurements are scoped separately. Search registration, indexing, citations and rankings are not guaranteed.",
+      "cta": "Request a USD 79 pilot audit"
+    }
+  },
+  {
+    "slug": "seo-geo-implementation",
+    "tr": {
+      "title": "SEO, GEO ve yapay zekâ arama hazırlığı",
+      "description": "Sitenizin taranabilirliğini, hizmet içeriklerini, yapılandırılmış verisini ve arama motorlarına gönderim hazırlığını iyileştiren teknik uygulama hizmeti.",
+      "audience": "Audit sonrası aksiyonları uygulamak isteyen markalar ve SEO ajansları.",
+      "deliverables": [
+        "Teknik SEO: robots.txt, sitemap, canonical, dil ve erişilebilir HTML kontrolleri",
+        "Hizmet sayfaları, içerik bağlantıları ve doğrulanabilir marka bilgileri",
+        "Google Search Console ve Bing Webmaster Tools sahiplik doğrulama desteği; uygun sitelerde IndexNow kurulumu",
+        "AI arama botu erişim politikaları ve aynı sorgularla önce/sonra ölçüm planı"
+      ],
+      "process": "Audit bulgularından öncelik listesi çıkarır, değişiklikleri test ortamında doğrularız. Yayın ve hesap doğrulama müşteri onayından sonra yapılır; dizin durumu ve kaynak gösterilme oranı ayrı ayrı izlenir.",
+      "limit": "Uygulama ve izleme proje kapsamına göre fiyatlandırılır. ChatGPT ve Perplexity için evrensel ücretli kayıt sistemi veya görünürlük garantisi sunulmaz. Bot erişimi kaynak gösterilmeyi garanti etmez.",
+      "cta": "SEO/GEO uygulama teklifi iste"
+    },
+    "en": {
+      "title": "SEO, GEO and AI search readiness",
+      "description": "Technical implementation to improve site crawlability, service content, structured data and readiness for search-engine submission.",
+      "audience": "Brands and SEO agencies ready to implement audit recommendations.",
+      "deliverables": [
+        "Technical SEO: robots.txt, sitemap, canonical, language and accessible HTML checks",
+        "Service pages, internal links and verifiable brand information",
+        "Google Search Console and Bing Webmaster Tools ownership-verification assistance; IndexNow setup where appropriate",
+        "AI search crawler policies and a before/after measurement plan using the same queries"
+      ],
+      "process": "We prioritize audit findings and validate changes in a test environment. Deployment and account verification require customer approval. Index status and citation rate are monitored separately.",
+      "limit": "Implementation and monitoring are priced by scope. There is no universal paid registration or visibility guarantee for ChatGPT or Perplexity. Crawler access does not guarantee citations.",
+      "cta": "Request SEO/GEO implementation"
+    }
+  },
+  {
+    "slug": "ai-assistants",
+    "tr": {
+      "title": "İşletmeler için yapay zekâ asistanları",
+      "description": "Ürün, hizmet, sipariş ve destek sorularını işletmenizin bilgi kaynaklarıyla yanıtlayan özel AI asistanı geliştirme.",
+      "audience": "Müşteri soruları yoğun olan e-ticaret ve hizmet işletmeleri.",
+      "deliverables": [
+        "Onaylı bilgi kaynakları ve soru seti",
+        "Yanıt doğruluğu ve kaynak kontrolü için değerlendirme senaryoları",
+        "İnsan operatöre aktarım ve yanıt verilemeyen soru akışı",
+        "Pilot entegrasyon ve kullanım maliyeti raporu"
+      ],
+      "process": "Destek kayıtlarından tekrar eden soruları sınıflandırırız. İzinli kaynaklarla küçük bir pilot kurar, doğru ve yanıtsız bırakılması gereken örnekleri test ederiz.",
+      "limit": "Kanal entegrasyonları ve üretim kapasitesi keşif aşamasında doğrulanır. Asistanın her soruya doğru cevap vermesi garanti edilmez.",
+      "cta": "AI asistan pilotu planla"
+    },
+    "en": {
+      "title": "AI assistants for businesses",
+      "description": "Custom AI assistant development for product, service, order and support questions using your business's knowledge sources.",
+      "audience": "E-commerce and service businesses with recurring customer enquiries.",
+      "deliverables": [
+        "Approved knowledge sources and evaluation questions",
+        "Answer accuracy and citation checks",
+        "Human escalation and unanswered-question workflow",
+        "Pilot integration and usage-cost report"
+      ],
+      "process": "We classify recurring support questions, build a small pilot using authorized sources and test both answerable and unanswerable examples.",
+      "limit": "Channel access and production capacity are verified during discovery. Correct answers to every question are not guaranteed.",
+      "cta": "Plan an AI assistant pilot"
+    }
+  },
+  {
+    "slug": "ai-automation-chatbots",
+    "tr": {
+      "title": "Chatbot ve iş süreci otomasyonu",
+      "description": "Tekrarlanan müşteri taleplerini, form verilerini ve görev aktarımını kontrollü chatbot ve otomasyon akışlarına dönüştürme.",
+      "audience": "Manuel talepleri ve müşteri operasyonlarını azaltmak isteyen ekipler.",
+      "deliverables": [
+        "Mevcut süreç haritası ve otomasyon sınırları",
+        "Webhook, doğrulama ve hata yönetimi içeren pilot akış",
+        "Riskli adımlarda insan onayı",
+        "Test senaryoları ve işletim maliyeti tahmini"
+      ],
+      "process": "En sık tekrarlanan bir akışı seçeriz. Girdi doğrulaması, yeniden deneme, tekrarlı işlem koruması ve hata bildirimlerini senaryoya göre planlarız.",
+      "limit": "Otomatik mesaj, ödeme veya veri aktarımı ancak yetki ve kapsam doğrulandıktan sonra etkinleştirilir.",
+      "cta": "Otomasyon kapsamı iste"
+    },
+    "en": {
+      "title": "Chatbots and business process automation",
+      "description": "Turn recurring enquiries, form inputs and task handoffs into controlled chatbot and automation workflows.",
+      "audience": "Teams seeking to reduce manual request handling and customer operations.",
+      "deliverables": [
+        "Process map and automation boundaries",
+        "Pilot workflow with webhooks, validation and error handling",
+        "Human approval for consequential steps",
+        "Test scenarios and operating-cost estimate"
+      ],
+      "process": "We select one frequent workflow and plan input validation, retries, duplicate prevention and failure notifications according to its requirements.",
+      "limit": "Automated messaging, payment or data transfer is enabled only after access and scope are agreed.",
+      "cta": "Request automation discovery"
+    }
+  },
+  {
+    "slug": "telegram-mini-apps",
+    "tr": {
+      "title": "Telegram Mini App ve Stars entegrasyonu",
+      "description": "Telegram içinde çalışan dijital ürün mağazaları, bot arayüzleri ve Stars ödeme akışları için geliştirme hizmeti.",
+      "audience": "Telegram topluluk sahipleri ve dijital ürün satan girişimler.",
+      "deliverables": [
+        "Mobil uyumlu Mini App pilotu",
+        "Bot ve ödeme entegrasyonu için sunucu tarafı doğrulama",
+        "Sipariş durumu ve tekrarlı ödeme olayları için testler",
+        "Teslimat, destek ve yayın kontrol listesi"
+      ],
+      "process": "Ürün kataloğunu ve ödeme akışını tanımlarız. Test ortamında kullanıcı kimliği, ödeme olayı ve dijital ürün teslimatını kontrol ederiz.",
+      "limit": "Canlı bot ve ödeme açılışı hesap yetkilerine, Telegram kurallarına ve müşteri onayına bağlıdır.",
+      "cta": "Mini App kapsamı iste"
+    },
+    "en": {
+      "title": "Telegram Mini Apps and Stars integration",
+      "description": "Development services for digital product stores, bot interfaces and Stars payment flows inside Telegram.",
+      "audience": "Telegram community owners and founders selling digital products.",
+      "deliverables": [
+        "Mobile-friendly Mini App pilot",
+        "Server-side validation for bot and payment integration",
+        "Tests for order status and duplicate payment events",
+        "Delivery, support and release checklist"
+      ],
+      "process": "We define the product catalog and payment flow, then verify user identity, payment events and digital delivery in a test environment.",
+      "limit": "Live bot and payment activation depends on account permissions, Telegram rules and customer approval.",
+      "cta": "Request Mini App discovery"
+    }
+  },
+  {
+    "slug": "crm-sales-automation",
+    "tr": {
+      "title": "CRM ve satış otomasyonu",
+      "description": "Potansiyel müşteri kayıtlarını, satış aşamalarını ve takip görevlerini tek bir kontrollü süreçte birleştiren pilot sistemler.",
+      "audience": "Küçük işletmeler, SaaS ekipleri ve satış operasyonları.",
+      "deliverables": [
+        "Müşteri ve satış aşaması veri modeli",
+        "Lead kaydı, görev atama ve durum takibi pilotu",
+        "Yetkilendirme ve veri dışa aktarma kapsamı",
+        "Dönüşüm ve takip süresi ölçüm planı"
+      ],
+      "process": "Mevcut müşteri giriş noktalarını belirler, tek bir satış hattını pilot olarak kurarız. Takip görevlerini ve durum değişikliklerini test ederiz.",
+      "limit": "Dışarıya otomatik pazarlama mesajı gönderme veya üçüncü taraf CRM bağlantısı ayrı yetki ve onay gerektirir.",
+      "cta": "CRM pilotu planla"
+    },
+    "en": {
+      "title": "CRM and sales automation",
+      "description": "Pilot systems that organize leads, sales stages and follow-up tasks into one controlled workflow.",
+      "audience": "Small businesses, SaaS teams and sales operations.",
+      "deliverables": [
+        "Lead and sales-stage data model",
+        "Pilot lead intake, task assignment and status tracking",
+        "Authorization and data export scope",
+        "Conversion and follow-up time measurement plan"
+      ],
+      "process": "We map existing lead sources, implement one pilot sales pipeline and test follow-up tasks and status transitions.",
+      "limit": "Automated outbound marketing and third-party CRM connections require separate permission and approval.",
+      "cta": "Plan a CRM pilot"
+    }
+  },
+  {
+    "slug": "ai-agents-workflows",
+    "tr": {
+      "title": "AI ajanları ve güvenilir iş akışları",
+      "description": "Belge işleme, bilgi erişimi ve çok adımlı görevler için ölçülebilir, kontrollü AI ajanları ve model entegrasyonları.",
+      "audience": "Ürün ekipleri, geliştiriciler ve belge yoğun operasyonlar.",
+      "deliverables": [
+        "Görev, araç erişimi ve maliyet sınırları",
+        "İzinli bilgi kaynaklarıyla prototip ajan akışı",
+        "Başarısızlık, insan onayı ve yeniden deneme testleri",
+        "Değerlendirme seti, gecikme ve token ölçüm planı"
+      ],
+      "process": "Belirli bir görevi seçerek araç kullanımını sınırlarız. Kaynak doğrulama, hata durumları ve insan denetimini pilot değerlendirmeye dahil ederiz.",
+      "limit": "Model seçimi, eğitim, entegrasyon ve üretim altyapısı gereksinimler netleştikten sonra fiyatlandırılır.",
+      "cta": "AI ajanı keşfi iste"
+    },
+    "en": {
+      "title": "AI agents and reliable workflows",
+      "description": "Measurable and controlled AI agents and model integrations for document processing, knowledge retrieval and multi-step tasks.",
+      "audience": "Product teams, developers and document-heavy operations.",
+      "deliverables": [
+        "Task, tool-access and cost boundaries",
+        "Prototype agent workflow using authorized sources",
+        "Failure, human-approval and retry tests",
+        "Evaluation set, latency and token measurement plan"
+      ],
+      "process": "We select one task and constrain tool use. Source verification, failure scenarios and human oversight become part of pilot evaluation.",
+      "limit": "Model selection, training, integration and production infrastructure are priced after requirements are clarified.",
+      "cta": "Request AI agent discovery"
+    }
+  }
+]

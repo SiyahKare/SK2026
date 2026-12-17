@@ -46,8 +46,14 @@ Requires Node.js.
 ```bash
 npm install
 npm run dev     # http://localhost:3000
-npm run build   # production build in dist/
+npm run seo:test # static HTML, metadata, crawl/link and sitemap checks
+npm run build   # production build and static service pages in dist/
+npm run preview # locally inspect production service URLs
 ```
+
+## SEO / GEO services
+
+Service page content is in `content/seo-services.json` (TR/EN). The build emits genuine HTML at `/services/<slug>/` and `/en/services/<slug>/`, plus `/sitemap.xml`. No JavaScript is required for these service pages. Home and footer link to the same URLs. For local page inspection, build then use preview. See [search readiness and verification](docs/search-readiness.md) for the release procedure.
 
 ## Deploy
 
@@ -56,3 +62,4 @@ Pushes to `main` deploy through Vercel and Cloudflare Workers Builds. Every pull
 ## Contact links
 
 Social and contact links live in `content/contact.ts`; the footer, About, Contact and Privacy pages read from there.
+

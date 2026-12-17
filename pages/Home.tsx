@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { PRODUCTS, LAB_GROUPS } from '../constants.tsx';
 import { ArrowRight, Bot, Activity, Zap, Globe, Cpu, Layers, FlaskConical, Languages, ExternalLink, Github } from 'lucide-react';
 import SoruPilotFlow from '../components/SoruPilotFlow';
+import ServiceLinks from '../components/ServiceLinks';
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
 
 const HeroBackground = () => {
@@ -192,6 +193,8 @@ const Home: React.FC = () => {
         </div>
 
       </section>
+
+      <ServiceLinks />
 
       {/* Featured Products */}
       <section className="py-32 border-t border-black/5 dark:border-white/5 bg-zinc-50 dark:bg-[#080808]/90 relative transition-colors overflow-hidden">
@@ -399,3 +402,4 @@ const Home: React.FC = () => {
 };
 
 export default Home;
+

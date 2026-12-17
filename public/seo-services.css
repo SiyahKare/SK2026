@@ -1,0 +1,31 @@
+.sk-static {color:#18181b;background:#fafafa;font:16px/1.65 Inter,system-ui,sans-serif;margin:0;min-height:100vh;}
+.sk-static *, .sk-static *::before, .sk-static *::after {box-sizing:border-box;}
+.sk-static a {color:inherit;text-decoration:none;}
+.sk-static a:hover {text-decoration:underline;}
+.sk-static a:focus-visible {outline:3px solid #0891b2;outline-offset:4px;}
+.sk-header,.sk-footer {display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.25rem clamp(1rem,5vw,4rem);border-bottom:1px solid #d4d4d8;}
+.sk-header nav,.sk-footer {display:flex;gap:1.25rem;flex-wrap:wrap;}
+.sk-brand {font-size:1.6rem;font-weight:800;letter-spacing:-.08em;}
+.sk-brand span,.sk-eyebrow {color:#087d98;}
+.sk-main {max-width:1050px;margin:auto;padding:clamp(2rem,6vw,5rem) clamp(1rem,4vw,2rem);}
+.sk-eyebrow {font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+.sk-main h1 {font-size:clamp(2.2rem,5vw,4rem);line-height:1.12;letter-spacing:-.05em;margin:.8rem 0 1.2rem;overflow-wrap:anywhere;}
+.sk-lead {font-size:clamp(1.1rem,2vw,1.35rem);max-width:760px;color:#52525b;}
+.sk-static .sk-cta {display:inline-block;color:#071014;background:#67e8f9;padding:.75rem 1.1rem;border-radius:.5rem;font-weight:700;margin:.5rem 0 1rem;}
+.sk-main section {margin-top:2.5rem;border-top:1px solid #d4d4d8;padding-top:1.5rem;}
+.sk-main section h2 {margin:0 0 .75rem;line-height:1.2;font-size:1.45rem;}
+.sk-main ul {padding-left:1.25rem;list-style:disc;}
+.sk-main li {margin:.4rem 0;}
+.sk-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;}
+.sk-grid a {display:flex;flex-direction:column;padding:1.25rem;border:1px solid #d4d4d8;border-radius:.75rem;gap:.6rem;background:#fff;}
+.sk-grid a span {font-size:.95rem;color:#52525b;}
+.sk-footer {border-top:1px solid #d4d4d8;border-bottom:0;justify-content:flex-start;}
+.sk-skip {position:absolute;top:0;left:0;transform:translateY(-100%);padding:.5rem;background:#67e8f9;color:black;}
+.sk-skip:focus {transform:translateY(0);}
+@media(prefers-color-scheme:dark) {
+  .sk-static {background:#050505;color:#f4f4f5;}
+  .sk-header,.sk-footer,.sk-main section,.sk-grid a {border-color:#27272a;}
+  .sk-brand span,.sk-eyebrow {color:#67e8f9;}
+  .sk-lead,.sk-grid a span {color:#a1a1aa;}
+  .sk-grid a {background:#111113;}
+}
