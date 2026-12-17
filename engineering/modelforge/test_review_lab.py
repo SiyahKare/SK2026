@@ -63,7 +63,11 @@ class ReviewTests(unittest.TestCase):
         rid=report["release_id"]
         with self.assertRaises(PermissionError):
             self.lab.approve(rid)
+        from saas_runtime import verified_handoff
+        with self.assertRaises(ValueError):
+            verified_handoff(self.s.root,self.s.jobs.path,rid,True)
         decision=self.lab.approve(rid,True)
+        self.assertEqual(verified_handoff(self.s.root,self.s.jobs.path,rid,True)["release_id"],rid)
         self.assertFalse(decision["deployment_authorized"])
         self.assertEqual(decision,self.lab.approve(rid,True))
         self.assertTrue(self.client.get("/studio/releases/"+rid,headers=self.auth).json()["review_approved"])
