@@ -2,7 +2,7 @@ FROM python:3.11-slim
 WORKDIR /app
 COPY requirements-api.txt .
 RUN pip install --no-cache-dir -r requirements-api.txt && useradd -u 10001 -m app && mkdir /data && chown app:app /data
-COPY api.py jobs.py budget.py eval.py ./
+COPY api.py jobs.py budget.py eval.py catalog_service.py runpod_catalog.py vast_catalog.py ./
 USER app
 ENV MODELFORGE_DB=/data/jobs.db
 EXPOSE 8000
