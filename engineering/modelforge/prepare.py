@@ -7,6 +7,7 @@ from pathlib import Path
 
 def prepare(lines, seed=42):
     rows = {}
+    prompts = {}
     for i, line in enumerate(lines, 1):
         if not line.strip():
             continue
@@ -20,6 +21,11 @@ def prepare(lines, seed=42):
             if messages[-1]["role"] != "assistant" or not any(m["role"] == "user" for m in messages):
                 raise ValueError("expected user and final assistant")
             canonical = json.dumps({"messages": [{"role": m["role"], "content": m["content"].strip()} for m in messages]}, ensure_ascii=False, sort_keys=True)
+            normalized=json.loads(canonical)["messages"]
+            prompt=json.dumps(normalized[:-1],ensure_ascii=False,sort_keys=True)
+            if prompt in prompts and prompts[prompt]!=canonical:
+                raise ValueError("Conflicting assistant answers for same prompt")
+            prompts[prompt]=canonical
             rows[hashlib.sha256(canonical.encode()).hexdigest()] = canonical
         except (ValueError, KeyError, TypeError) as exc:
             raise ValueError(f"Invalid dataset row {i}") from exc
