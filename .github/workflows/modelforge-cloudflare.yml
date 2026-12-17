@@ -1,10 +1,5 @@
 name: Deploy ModelForge Cloudflare API
 on:
-  push:
-    branches: [feat/modelforge-training]
-    paths:
-      - 'engineering/modelforge/cloud/**'
-      - '.github/workflows/modelforge-cloudflare.yml'
   workflow_dispatch:
 permissions:
   contents: read
