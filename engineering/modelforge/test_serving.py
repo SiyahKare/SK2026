@@ -12,7 +12,7 @@ class ServingTests(unittest.TestCase):
     @patch("serving.build_opener")
     def test_local_request(self, opener):
         response = MagicMock()
-        response.__enter__.return_value.read.return_value = b'{"choices":[{"message":{"content":"ok"}}]}'
+        response.__enter__.return_value.read.return_value = b'{"model":"model","choices":[{"message":{"content":"ok"}}],"usage":{"prompt_tokens":3,"completion_tokens":1,"total_tokens":4}}'
         opener.return_value.open.return_value = response
         result = complete("model", [{"role":"user","content":"test"}], "key")
         self.assertEqual(result["answer"], "ok")
