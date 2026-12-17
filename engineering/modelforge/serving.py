@@ -1,6 +1,6 @@
 """Local inference client for a separately configured vLLM server."""
 import json
-from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.request import Request, build_opener, HTTPRedirectHandler, ProxyHandler
 from urllib.error import HTTPError
 
 class NoRedirect(HTTPRedirectHandler):
@@ -22,14 +22,20 @@ def complete(model, messages, api_key, max_tokens=256, port=8000):
     req = Request(f"http://127.0.0.1:{port}/v1/chat/completions",data=body,
                   headers={"Authorization":"Bearer "+api_key,"Content-Type":"application/json"})
     try:
-        with build_opener(NoRedirect()).open(req,timeout=60) as response:
+        with build_opener(ProxyHandler({}), NoRedirect()).open(req,timeout=60) as response:
             raw = response.read(2_000_001)
     except HTTPError as exc:
         raise RuntimeError(f"Inference HTTP {exc.code}") from None
     if len(raw)>2_000_000:
         raise ValueError("Inference response too large")
     result=json.loads(raw)
+    if result.get("model") != model or len(result["choices"]) != 1:
+        raise ValueError("Unexpected inference model or choice count")
     answer=result["choices"][0]["message"]["content"]
     if not isinstance(answer,str):
         raise ValueError("Invalid inference answer")
-    return {"answer":answer,"model":model,"usage":result.get("usage")}
+    usage=result["usage"]
+    inp,out,total=(usage[k] for k in ("prompt_tokens","completion_tokens","total_tokens"))
+    if any(type(n) is not int or n<0 for n in (inp,out,total)) or total!=inp+out or out>max_tokens:
+        raise ValueError("Invalid inference usage")
+    return {"answer":answer,"model":model,"usage":{"prompt_tokens":inp,"completion_tokens":out,"total_tokens":total}}
