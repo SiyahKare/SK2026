@@ -1,0 +1,8 @@
+**/.git
+**/.env*
+**/*.db*
+**/__pycache__
+studio-data
+output
+prepared
+web/node_modules
