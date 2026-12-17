@@ -186,3 +186,50 @@ authorized or performed**; actual secure serving configuration remains a
 separate task. Local hashes detect accidental or unauthorized file changes
 relative to a registered release; the local ledger is not a signed,
 tamper-proof audit system. CI uses fixtures, not real trained weights.
+
+## Managed SaaS pilot
+
+The separate managed customer runtime is local-only and uses a *new* test
+ledger, not the operator job registry or the earlier demo ledger. All prices
+and credits remain simulated. It does not integrate payment or subscription
+providers. Set an independent MODELFORGE_SAAS_ADMIN_TOKEN (at least 32
+characters, not a customer/API-provider key), then explicitly initialize:
+
+```sh
+python saas_runtime.py --db ./saas-pilot.db --initialize-local-test-ledger
+```
+
+On later runs omit the initialization flag. Open the admin panel at
+http://127.0.0.1:8103/admin and the customer playground at http://127.0.0.1:8103/.
+Create a tenant, grant the configured model, and issue a key. Keys are shown
+only at creation; stored identifiers are SHA-256 digests. Inspect daily
+quota, test balance, model-level usage and held credit. Disable an account
+or revoke a key to block subsequent admissions (already admitted inference
+can finish). UTC-day quotas count admitted invocations, including uncertain
+results, not merely successful responses. Optional Idempotency-Key headers
+reject a duplicate admission with HTTP 409; they do not replay responses.
+Credit, entitlement, key validity and quota are checked atomically before
+reserving the maximum estimated charge. Credits are for simulated USD
+micros (1,000,000 micros = 1 simulated USD). Unknown/malformed upstream
+results keep reservations held for manual reconciliation.
+
+The native managed local-inference mode requires a passing release with a
+manual handoff approval, plus operator confirmation that the independently
+started upstream is serving the intended reviewed adapter:
+
+```sh
+python saas_runtime.py --db ./saas-pilot.db --mode local \
+  --model EXACT_SERVED_MODEL_ID --upstream-port 8000 --context-tokens 4096 \
+  --release-id APPROVED_RELEASE_ID --studio-root ./studio-data \
+  --studio-jobs-db ./jobs.db --confirm-upstream-adapter
+```
+
+Set MODELFORGE_UPSTREAM_KEY independently. The release is verified at startup,
+not continuously, and upstream model weights are not remotely attested.
+The example context length is not a measured capability; configure the
+actual engine accordingly. No endpoint provisions, publishes or deploys a
+model. Use a single process on localhost; do not expose the admin or
+inference API to the internet. Tenant isolation is application-level on a
+single local SQLite database. Production still needs signed/secured audit
+records, reconciliation tooling, resilient billing/idempotency policies,
+network security, service monitoring, backups and payment integration.
