@@ -27,6 +27,19 @@ def create_app(ledger, models):
     def balance(authorization: str | None = Header(default=None)):
         return {"balance_usd_micros":ledger.balance(tenant(authorization))}
 
+    @app.get("/v1/models")
+    def catalog(authorization: str | None = Header(default=None)):
+        identity=tenant(authorization)
+        return {"object":"list","data":[{"id":name,"object":"model","owned_by":"modelforge"}
+                for name,config in sorted(models.items()) if identity in config["tenants"]]}
+
+    @app.get("/v1/usage")
+    def usage(limit: int = 50, authorization: str | None = Header(default=None)):
+        identity=tenant(authorization)
+        if not 1<=limit<=100:
+            raise HTTPException(422,"Invalid limit")
+        return {"data":ledger.history(identity,limit)}
+
     @app.post("/v1/chat/completions")
     def completion(body: Completion, authorization: str | None = Header(default=None)):
         identity=tenant(authorization)
