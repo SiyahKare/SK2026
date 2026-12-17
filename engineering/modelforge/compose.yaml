@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    ports:
+      - '127.0.0.1:8101:8000'
+    environment:
+      MODELFORGE_ADMIN_TOKEN: ${MODELFORGE_ADMIN_TOKEN:?Set a strong operator token}
+    volumes:
+      - jobs:/data
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+volumes:
+  jobs:
