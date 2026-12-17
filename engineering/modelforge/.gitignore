@@ -1,0 +1,8 @@
+.env
+.env.*
+*.db
+*.db-*
+studio-data/
+output/
+prepared/
+__pycache__/
