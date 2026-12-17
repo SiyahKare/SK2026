@@ -1,14 +1,16 @@
-"""Explicit offline customer pilot. No external model, payment or GPU calls."""
+"""Customer pilot: offline simulation or explicitly configured loopback inference."""
 import argparse
 import base64
 import hashlib
 import os
 from pathlib import Path
+from threading import BoundedSemaphore
 
 from fastapi.responses import HTMLResponse
 from customer_api import create_app
 from metering import Tariff
 from tenant_ledger import Ledger
+from serving import complete
 
 MODEL = "offline-demo"
 DEMO_BALANCE = 1_000_000
@@ -25,12 +27,39 @@ def demo_invoke(messages, limit):
     }}
 
 def build_demo(ledger, tenant):
-    ledger.balance(tenant)  # Fail closed unless the tenant already exists.
-    app = create_app(ledger, {
+    return build_panel(ledger, tenant, {
         MODEL: {"tenants": {tenant}, "input_bound": units, "max_input": 8192,
                 "tariff": Tariff(1_000_000, 2_000_000), "invoke": demo_invoke}
-    })
+    }, "offline_demo")
+
+def build_local(ledger, tenant, model, upstream_port, upstream_key, context_tokens,
+                max_output=512, tariff=Tariff(1_000_000, 2_000_000)):
+    """Reserve against a configured full upstream context, not guessed tokens.
+    Operator must configure the upstream to enforce this context ceiling.
+    All credit is fictitious; uncertainty is never auto-refunded.
+    """
+    if not isinstance(model,str) or not model.strip() or len(model)>200 or model==MODEL:
+        raise ValueError("Explicit upstream model name required")
+    if type(upstream_port) is not int or not 1<=upstream_port<=65535 or not upstream_key or "\n" in upstream_key or "\r" in upstream_key:
+        raise ValueError("Invalid loopback upstream configuration")
+    if type(context_tokens) is not int or not 128<=context_tokens<=131072:
+        raise ValueError("Invalid context limit")
+    if type(max_output) is not int or not 1<=max_output<=min(2048,context_tokens-1):
+        raise ValueError("Invalid output limit")
+    config={"tenants":{tenant},"input_bound":lambda messages:context_tokens,
+            "max_input":context_tokens,"max_output":max_output,"tariff":tariff,
+            "gate":BoundedSemaphore(1),
+            "invoke":lambda messages,limit:complete(model,messages,upstream_key,limit,upstream_port)}
+    return build_panel(ledger,tenant,{model:config},"local_inference")
+
+def build_panel(ledger, tenant, models, mode):
+    ledger.balance(tenant)  # Fail closed unless the tenant already exists.
+    app=create_app(ledger,models)
     panel = Path(__file__).with_name("customer_panel.html").read_text(encoding="utf-8")
+    if mode=="local_inference":
+        panel=panel.replace("Offline simülasyon. Gerçek model çalışmaz; kredi ve token değerleri test amaçlıdır. Ödeme alınmaz.",
+            "Yerel model bağlantısı. Gerçek yanıt ve sunucunun bildirdiği token kullanımı; krediler test amaçlıdır. Ödeme alınmaz.")
+        panel=panel.replace("Simüle kullanım:", "Model sunucusu kullanımı:")
     script = panel.split("<script>", 1)[1].split("</script>", 1)[0]
     digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
 
@@ -50,7 +79,8 @@ def build_demo(ledger, tenant):
 
     @app.get("/health")
     def health():
-        return {"status": "ok", "mode": "offline_demo", "external_calls": False}
+        return {"status": "ok", "mode": mode, "external_calls": False,
+                "upstream": "loopback_configured_not_probed" if mode=="local_inference" else "none"}
     return app
 
 def main():
@@ -63,6 +93,11 @@ def main():
     serve = sub.add_parser("serve")
     serve.add_argument("--host", default="127.0.0.1", choices=["127.0.0.1", "0.0.0.0"])
     serve.add_argument("--port", type=int, default=8102)
+    serve.add_argument("--mode", choices=["demo","local"], default="demo")
+    serve.add_argument("--model")
+    serve.add_argument("--upstream-port", type=int, default=8000)
+    serve.add_argument("--context-tokens", type=int)
+    serve.add_argument("--max-output", type=int, default=512)
     args = parser.parse_args()
     os.umask(0o077)
     if args.action == "init":
@@ -78,7 +113,19 @@ def main():
         print(ledger.issue_key(args.tenant))
         return
     import uvicorn
-    uvicorn.run(build_demo(ledger, args.tenant), host=args.host, port=args.port)
+    if args.mode=="local":
+        if args.host!="127.0.0.1" or args.port==args.upstream_port:
+            parser.error("Local inference pilot requires loopback binding and distinct ports")
+        if args.context_tokens is None or not args.model:
+            parser.error("Local mode requires --model and --context-tokens")
+        try:
+            app=build_local(ledger,args.tenant,args.model,args.upstream_port,
+                os.environ.get("MODELFORGE_UPSTREAM_KEY",""),args.context_tokens,args.max_output)
+        except ValueError as exc:
+            parser.error(str(exc))
+    else:
+        app=build_demo(ledger,args.tenant)
+    uvicorn.run(app, host=args.host, port=args.port)
 
 if __name__ == "__main__":
     main()
