@@ -137,3 +137,52 @@ not imply quality, authenticity or authorization to deploy. A killed worker
 may leave a job marked running and requires operator recovery; automatic
 retry and remote scheduling are not implemented. Do not expose this operator
 server publicly, commit local data, or transfer it without authorization.
+
+## Evaluation Lab and release handoff
+
+The Training Studio includes a closed-answer evaluation panel. It accepts
+a JSON array of benchmark cases with `id`, `messages`, `reference`,
+`baseline`, `candidate`, and optional boolean `critical`. Evidence supplied
+through the panel is labeled **operator_supplied**, not independently run.
+Only successful registered Studio jobs are eligible. Exact prompt overlap
+with either train or validation and duplicate benchmark prompts are rejected.
+The gate requires >=30 cases, >=80% normalized exact match, no regression
+relative to baseline, and every critical answer correct. This is not an
+adequate evaluation for general open-ended conversation or model safety.
+
+Alternatively, provide a JSON file of independent benchmark cases (omit
+baseline/candidate answers), and run two independently configured local
+OpenAI-compatible model servers. Confirm that the candidate server actually
+loads the registered adapter and the baseline serves the intended base
+model. The reported model IDs are checked by the local client; there is no
+cryptographic attestation of the weights loaded by either server.
+
+Set MODELFORGE_BASELINE_KEY and MODELFORGE_CANDIDATE_KEY in the environment.
+Then explicitly run:
+
+```sh
+python review_lab.py benchmark --job YOUR_SUCCESSFUL_JOB_ID \
+  --cases ./holdout.json --baseline-model EXACT_BASE_ID --baseline-port 8000 \
+  --candidate-model EXACT_CANDIDATE_ID --candidate-port 8001 \
+  --max-tokens 128 --approve-local-inference
+```
+
+This can execute up to 200 sequential local inference requests (100 cases),
+never rents a GPU, and has no cloud cost cap. No results are registered if
+the inference loop fails before completion. The benchmark and release
+evidence is stored locally, not uploaded; treat it as private training data.
+Credentials are excluded from persisted evidence.
+
+After personally inspecting a passing release, explicitly record manual
+handoff approval:
+
+```sh
+python review_lab.py approve --release EXACT_RELEASE_ID --confirm-review
+```
+
+The command rechecks adapter, dataset and evidence hashes, refuses blocked
+releases, and writes an exclusive approval record. **No deployment is
+authorized or performed**; actual secure serving configuration remains a
+separate task. Local hashes detect accidental or unauthorized file changes
+relative to a registered release; the local ledger is not a signed,
+tamper-proof audit system. CI uses fixtures, not real trained weights.
