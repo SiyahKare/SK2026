@@ -66,3 +66,10 @@ class Ledger:
         if row is None:
             raise ValueError("Unknown tenant")
         return row[0]
+
+    def history(self,tenant,limit=50):
+        if type(limit) is not int or not 1<=limit<=100:
+            raise ValueError("Invalid limit")
+        with self.connect() as db:
+            rows=db.execute("SELECT id,amount,actual,state FROM reservations WHERE tenant=? ORDER BY rowid DESC LIMIT ?",(tenant,limit)).fetchall()
+        return [dict(zip(("id","reserved_usd_micros","actual_usd_micros","state"),row)) for row in rows]
