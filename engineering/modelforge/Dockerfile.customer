@@ -2,7 +2,7 @@ FROM python:3.11-slim
 WORKDIR /app
 COPY requirements-api.txt .
 RUN pip install --no-cache-dir -r requirements-api.txt && useradd -u 10001 -m app && mkdir /data && chown app:app /data
-COPY customer_runtime.py customer_api.py customer_panel.html tenant_ledger.py metering.py ./
+COPY customer_runtime.py customer_api.py customer_panel.html tenant_ledger.py metering.py serving.py ./
 USER app
 EXPOSE 8102
 ENTRYPOINT ["python", "customer_runtime.py", "--db", "/data/demo.db"]
