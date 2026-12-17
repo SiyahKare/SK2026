@@ -62,3 +62,21 @@ def cancel(jid: str):
     except RuntimeError:
         raise HTTPException(409,"Job missing or not queued")
     return {"id":jid,"status":"cancelled"}
+
+
+from eval import compare
+
+class Evaluation(BaseModel):
+    reference: dict[str,str] = Field(min_length=1,max_length=500)
+    baseline: dict[str,str] = Field(min_length=1,max_length=500)
+    candidate: dict[str,str] = Field(min_length=1,max_length=500)
+
+@app.post("/evaluations",dependencies=[Depends(auth)])
+def evaluate(data: Evaluation):
+    for rows in (data.reference,data.baseline,data.candidate):
+        if any(not k or len(k)>128 or len(v)>8192 for k,v in rows.items()):
+            raise HTTPException(422,"Invalid evaluation sample")
+    try:
+        return compare(data.reference,data.baseline,data.candidate)
+    except ValueError as exc:
+        raise HTTPException(422,str(exc)) from exc
