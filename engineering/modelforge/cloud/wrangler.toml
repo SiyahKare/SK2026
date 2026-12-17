@@ -1,6 +1,6 @@
 name = "modelforge-api"
 main = "worker.js"
-compatibility_date = "2026-12-17"
+compatibility_date = "2026-12-17"\nworkers_dev = true\nroutes = [{ pattern = "api.modelforge.siyahkare.com", custom_domain = true }]
 
 [[d1_databases]]
 binding = "DB"
