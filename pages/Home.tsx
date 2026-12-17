@@ -3,6 +3,7 @@ import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { PRODUCTS, LAB_GROUPS } from '../constants.tsx';
 import { ArrowRight, Bot, Activity, Zap, Globe, Cpu, Layers, FlaskConical, Languages, ExternalLink, Github } from 'lucide-react';
+import { featured } from '../content/featured';
 import SoruPilotFlow from '../components/SoruPilotFlow';
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
 
@@ -155,17 +156,17 @@ const Home: React.FC = () => {
             
             <h1 className="text-4xl md:text-7xl font-bold tracking-tighter mb-10 bg-gradient-to-b from-[#050505] dark:from-white via-[#050505] dark:via-white to-black/40 dark:to-white/40 bg-clip-text text-transparent leading-[1.05] pb-2">
               {t({ 
-                en: 'Custom AI. Software for real work.', 
-                tr: 'İşletmenize özel AI. Gerçek işler için yazılım.', 
-                ru: 'ИИ под ваш бизнес. Софт для настоящих задач.' 
+                en: 'Answer customer questions and take orders.',
+                tr: 'Müşterilerinizi yanıtlayın, sipariş alın.',
+                ru: 'Отвечайте клиентам и принимайте заказы.'
               })}
             </h1>
             
             <p className="text-lg md:text-2xl text-zinc-600 dark:text-zinc-400 mb-14 max-w-3xl mx-auto leading-relaxed font-light">
               {t({ 
-                en: 'Custom model fine-tuning, dataset preparation, AI evaluation, assistants, Telegram commerce and Web3 research. Explore our AI engineering pilots and development roadmap.',
-                tr: 'Özel model eğitimi, veri seti hazırlama, AI değerlendirme, yapay zekâ asistanları, Telegram ticareti ve Web3 araştırmaları. AI mühendisliği pilotlarımızı ve geliştirme yol haritamızı keşfedin.',
-                ru: 'Дообучение моделей, подготовка данных, оценка ИИ, ассистенты, торговля в Telegram и исследования Web3. Изучите пилоты и планы разработки.' 
+                en: 'Try a pickup order from a QR menu, explore a Telegram store, or scope a custom AI pilot with your own data.',
+                tr: 'QR menüden bir gel-al siparişi verin, Telegram mağazasını inceleyin veya kendi verinizle bir yapay zekâ pilotu planlayın.',
+                ru: 'Попробуйте заказ навынос через QR-меню, изучите магазин в Telegram или спланируйте пилот ИИ на своих данных.'
               })}
             </p>
 
@@ -173,10 +174,10 @@ const Home: React.FC = () => {
               <motion.a 
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                href="#/contact" 
+                href="/products/nasip-business/"
                 className="w-full sm:w-auto px-12 py-5 bg-cyan-500 text-black font-black rounded-2xl hover:bg-cyan-400 transition-all shadow-[0_0_30px_rgba(6,182,212,0.3)] flex items-center justify-center gap-2"
               >
-                {t({ en: 'Request Demo', tr: 'Demo İste', ru: 'Запросить демо' })}
+                {t(featured[0].action)}
                 <ArrowRight className="w-5 h-5" />
               </motion.a>
               <motion.a 
@@ -199,11 +200,9 @@ const Home: React.FC = () => {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-24 gap-10">
             <div className="max-w-2xl">
               <h2 className="text-4xl md:text-6xl font-bold mb-8 tracking-tight text-[#050505] dark:text-white leading-none">
-                {t({ en: 'What we are building', tr: 'Neler inşa ediyoruz', ru: 'Что мы создаём' })}
+                {t({ en: 'What would you like to do?', tr: 'İşletmeniz için ne yapmak istiyorsunuz?', ru: 'Какую задачу вы хотите решить?' })}
               </h2>
-              <p className="text-zinc-600 dark:text-zinc-500 text-xl font-light">
-                {t({ en: 'Model training, AI assistants, Telegram commerce, business software and blockchain research.', tr: 'Model eğitimi, AI asistanlar, Telegram ticareti, işletme yazılımları ve blockchain araştırmaları.', ru: 'Дообучение моделей, ИИ-ассистенты, торговля в Telegram, бизнес-софт и блокчейн.' })}
-              </p>
+
             </div>
             <a href="#/products" className="flex items-center gap-3 text-cyan-500 dark:text-cyan-400 font-black group px-8 py-4 rounded-2xl bg-cyan-500/5 hover:bg-cyan-500/10 transition-all border border-cyan-500/20">
               {t({ en: 'All products', tr: 'Tüm ürünler', ru: 'Все продукты' })} 
@@ -212,7 +211,8 @@ const Home: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            {PRODUCTS.map((product, idx) => {
+            {featured.map((offer, idx) => {
+              const product = PRODUCTS.find(item => item.slug === offer.slug)!;
               const Icon = iconMap[product.icon] || Cpu;
               return (
                 <motion.div
@@ -230,7 +230,8 @@ const Home: React.FC = () => {
                     <Icon className="w-12 h-12 text-cyan-500 dark:text-cyan-400" />
                   </div>
                   <div className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-3">{product.status === "live" ? t({en:"Live",tr:"Yayında",ru:"Работает"}) : t({en:"In development",tr:"Geliştiriliyor",ru:"В разработке"})}</div>
-                  <h3 className="text-3xl font-bold mb-6 relative z-10 text-[#050505] dark:text-white tracking-tight">{product.name}</h3>
+                  <h3 className="text-3xl font-bold mb-6 relative z-10 text-[#050505] dark:text-white tracking-tight">{t(offer.title)}</h3>
+                  <p className="font-semibold mb-2">{product.name}</p>
                   <p className="text-zinc-600 dark:text-zinc-500 mb-10 line-clamp-2 relative z-10 text-lg font-light leading-relaxed">{t(product.description)}</p>
                   <ul className="space-y-4 mb-12 relative z-10">
                     {t(product.features).map((feature, i) => (
@@ -247,8 +248,8 @@ const Home: React.FC = () => {
                         <ExternalLink className="w-4 h-4" />
                       </a>
                     )}
-                    <a href={`#/products/${product.slug}`} className="text-sm font-black text-[#050505] dark:text-white group-hover:text-cyan-500 dark:group-hover:text-cyan-400 flex items-center gap-3 transition-colors">
-                      {t({ en: 'Details', tr: 'Detaylar', ru: 'Подробнее' })}
+                    <a href={`/products/${product.slug}/`} className="text-sm font-black text-[#050505] dark:text-white group-hover:text-cyan-500 dark:group-hover:text-cyan-400 flex items-center gap-3 transition-colors">
+                      {t(offer.action)}
                       <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-all translate-x-[-10px] group-hover:translate-x-0" />
                     </a>
                   </div>

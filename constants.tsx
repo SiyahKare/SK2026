@@ -423,9 +423,9 @@ export const PRODUCTS: Product[] = [
       ru: 'Готовый магазин для продажи цифровых товаров и подписок внутри Telegram за Telegram Stars.'
     },
     longDescription: {
-      en: 'Telegram requires digital goods, subscriptions and AI access sold in bots and Mini Apps to be paid in Stars. Stars Mini App Kit brings a bot in line with that rule in a few hours: a Mini App storefront, one-tap Stars payments, a purchase library, and monthly subscriptions that renew through Telegram\'s own 30-day Star subscriptions.',
-      tr: "Telegram, botlarda ve Mini App'lerde satılan dijital ürün, abonelik ve AI erişiminin Stars ile ödenmesini istiyor. Stars Mini App Kit bir botu birkaç saatte bu kurala uygun hale getirir: Mini App vitrin, Stars ile tek dokunuşla ödeme, \"Satın aldıklarım\" kütüphanesi ve Telegram'ın 30 günlük Star aboneliğiyle kendiliğinden yenilenen aylık abonelikler.",
-      ru: 'Telegram требует, чтобы цифровые товары, подписки и доступ к ИИ в ботах и Mini App оплачивались в Stars. Stars Mini App Kit за несколько часов приводит бота к этому правилу: витрина в Mini App, оплата Stars в одно касание, библиотека покупок и ежемесячные подписки, которые продлеваются через 30-дневные подписки Telegram.'
+      tr: '7.500 TL / 250 USD kurulum paketi. Paket, Telegram vitrini, dijital ürün kataloğu, Stars ödeme akışı, satın alma geçmişi ve aylık abonelik yapılandırmasını kapsar. Botunuzu ve satacağınız ilk ürünü paylaşarak kurulum talebi oluşturabilirsiniz.',
+      en: 'Setup package: TRY 7,500 / USD 250. Includes a Telegram storefront, digital catalog, Stars checkout, purchase history and monthly subscription configuration. Share your bot and first product to request setup.',
+      ru: 'Пакет настройки — 7 500 TRY / 250 USD. Включает витрину в Telegram, каталог, оплату в Stars, историю покупок и настройку ежемесячной подписки. Для заявки укажите своего бота и первый товар.'
     },
     features: {
       en: ['Mini App storefront', 'One-tap Stars payments', 'Monthly Star subscriptions', 'Subscription status alerts', 'Turkish and English'],

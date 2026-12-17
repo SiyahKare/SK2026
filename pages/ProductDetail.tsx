@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import PickupDemo from '../components/PickupDemo';
 import DatasetValidator from '../components/DatasetValidator';
 import { PRODUCTS } from '../constants.tsx';
 import { productIconMap, StatusBadge } from './Products';
@@ -90,6 +91,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
               <div className="mb-4"><StatusBadge status={product.status} /></div>
               <h1 className="text-6xl md:text-7xl font-bold mb-6 tracking-tighter text-[#050505] dark:text-white">{product.name}</h1>
               <p className="text-2xl text-zinc-600 dark:text-zinc-400 font-light leading-relaxed mb-6">{t(product.description)}</p>
+              {slug === 'nasip-business' && <PickupDemo />}
               <p className="text-zinc-600 dark:text-zinc-400 leading-loose mb-12">{t(product.longDescription)}</p>
 
               <div className="flex flex-col sm:flex-row gap-6 mb-16">
