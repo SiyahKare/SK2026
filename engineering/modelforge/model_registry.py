@@ -25,6 +25,13 @@ class ModelRegistry:
             db.execute("INSERT INTO model_versions VALUES (?,?,?,?,?)",
                        (name, version, artifact_id, payload, datetime.now(timezone.utc).isoformat()))
 
+    def get(self,name,version):
+        with sqlite3.connect(self.path) as db:
+            row=db.execute("SELECT artifact_id,metadata,created FROM model_versions WHERE name=? AND version=?",(name,version)).fetchone()
+        if row is None:
+            raise KeyError("Model version not found")
+        return {"name":name,"version":version,"artifact_id":row[0],"metadata":json.loads(row[1]),"created":row[2]}
+
     def list(self, limit=50):
         if type(limit) is not int or not 1 <= limit <= 100:
             raise ValueError("Invalid limit")
