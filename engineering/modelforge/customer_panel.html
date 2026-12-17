@@ -7,7 +7,7 @@
 <p class="notice">Offline simülasyon. Gerçek model çalışmaz; kredi ve token değerleri test amaçlıdır. Ödeme alınmaz.</p>
 <div class="layout"><div>
 <section><h2>API erişimi</h2><label>Test API anahtarı<input id="key" type="password" autocomplete="off" spellcheck="false"></label><div class="actions"><button id="connect">Bağlan</button><button id="logout" class="secondary">Çıkış</button></div><p id="status" role="status">Bağlantı bekleniyor.</p></section>
-<section><h2>Test kredisi</h2><output id="balance">—</output><p>Simüle USD bakiyesi</p><button id="refresh" class="secondary" disabled>Yenile</button></section>
+<section><h2>Test kredisi</h2><output id="balance">—</output><p>Simüle USD bakiyesi</p><p id="quotaStatus" hidden></p><button id="refresh" class="secondary" disabled>Yenile</button></section>
 </div><div>
 <section><h2>Playground</h2><form id="chat"><label>Model<select id="model" required disabled></select></label><label>Mesaj<textarea id="prompt" required maxlength="8192" placeholder="Test mesajı yazın"></textarea></label><label>Çıktı sınırı<input id="max" type="number" min="1" max="2048" value="64" required></label><button id="send" disabled>İstek gönder</button></form><pre id="answer" aria-live="polite">Henüz yanıt yok.</pre></section>
 </div></div>
@@ -17,11 +17,12 @@ const el=id=>document.getElementById(id);
 let token="", epoch=0, busy=false;
 const usd=n=>n==null?"—":"$"+(n/1000000).toFixed(6);
 function lock(value){busy=value;el("connect").disabled=value;el("refresh").disabled=value||!token;el("model").disabled=value||!token;el("send").disabled=value||!token||!el("model").value}
-function clear(){el("balance").textContent="—";el("model").replaceChildren();el("rows").replaceChildren();el("answer").textContent="Henüz yanıt yok."}
-async function api(path,body){const response=await fetch(path,{method:body?"POST":"GET",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined,cache:"no-store",redirect:"error"});const data=await response.json();if(!response.ok)throw Error("HTTP "+response.status+" — "+JSON.stringify(data.detail||"İstek başarısız"));return data}
+function clear(){el("balance").textContent="—";el("quotaStatus").textContent="";el("model").replaceChildren();el("rows").replaceChildren();el("answer").textContent="Henüz yanıt yok."}
+async function api(path,body){const response=await fetch(path,{method:body?"POST":"GET",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json",...(path==="/v1/chat/completions"&&!el("quotaStatus").hidden?{"Idempotency-Key":crypto.randomUUID()}: {})},body:body?JSON.stringify(body):undefined,cache:"no-store",redirect:"error"});const data=await response.json();if(!response.ok)throw Error("HTTP "+response.status+" — "+JSON.stringify(data.detail||"İstek başarısız"));return data}
 async function sync(s){
 const [balance,models,usage]=await Promise.all([api("/v1/balance"),api("/v1/models"),api("/v1/usage")]);if(s!==epoch)return;
 el("balance").textContent=usd(balance.balance_usd_micros);
+if(!el("quotaStatus").hidden){const q=await api("/v1/quota");if(s!==epoch)return;el("quotaStatus").textContent=q.used+"/"+q.daily_limit+" günlük istek (UTC)";}
 const selected=el("model").value;
 el("model").replaceChildren(...models.data.map(m=>new Option(m.id,m.id)));
 if(models.data.some(m=>m.id===selected))el("model").value=selected;
