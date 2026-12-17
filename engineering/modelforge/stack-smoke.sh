@@ -25,3 +25,20 @@ dc up -d
 wait_ready
 curl -fsS -H "Authorization: Bearer $MODELFORGE_SAAS_ADMIN_TOKEN" http://127.0.0.1:8103/admin/tenants/smoke >/dev/null
 echo 'Pilot persistence smoke passed'
+original_project="$COMPOSE_PROJECT_NAME"
+backup_dir="$(mktemp -d)"
+restore_project="mf-restore-$(python3 -c 'import secrets; print(secrets.token_hex(6))')"
+cleanup(){
+  COMPOSE_PROJECT_NAME="$restore_project" docker compose -f compose.pilot.yaml down -v
+  COMPOSE_PROJECT_NAME="$original_project" docker compose -f compose.pilot.yaml down -v
+  rm -rf "$backup_dir"
+}
+trap cleanup EXIT
+bash backup-pilot.sh "$backup_dir/snapshot"
+dc down
+export COMPOSE_PROJECT_NAME="$restore_project"
+bash restore-pilot.sh "$backup_dir/snapshot"
+dc up -d
+wait_ready
+curl -fsS -H "Authorization: Bearer $MODELFORGE_SAAS_ADMIN_TOKEN" http://127.0.0.1:8103/admin/tenants/smoke >/dev/null
+echo 'Isolated backup and restore smoke passed'
