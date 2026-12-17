@@ -1,7 +1,7 @@
-const json=(data,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"no-store"}});
+const ORIGIN="https://modelforge.siyahkare.com";\nconst json=(data,status=200)=>Response.json(data,{status,headers:{"Cache-Control":"no-store","Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Methods":"GET,POST,OPTIONS","Access-Control-Allow-Headers":"Authorization,Content-Type","Vary":"Origin"}});
 export default {
  async fetch(req,env){
-  const path=new URL(req.url).pathname;
+  const path=new URL(req.url).pathname;\n  const origin=req.headers.get("Origin");\n  if(origin && origin!==ORIGIN)return json({error:"Origin not allowed"},403);\n  if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{"Access-Control-Allow-Origin":ORIGIN,"Access-Control-Allow-Methods":"GET,POST,OPTIONS","Access-Control-Allow-Headers":"Authorization,Content-Type","Access-Control-Max-Age":"86400","Vary":"Origin"}});
   if(path==="/health"&&req.method==="GET")return json({status:"ok",gpu_provisioning:false});
   if(!env.ADMIN_TOKEN||env.ADMIN_TOKEN.length<32)return json({error:"Not configured"},503);
   const enc=new TextEncoder();
