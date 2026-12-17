@@ -143,12 +143,11 @@ const Home: React.FC = () => {
           >
 
             
-            <h1 className="text-4xl md:text-7xl font-bold tracking-tighter mb-10 bg-gradient-to-b from-[#050505] dark:from-white via-[#050505] dark:via-white to-black/40 dark:to-white/40 bg-clip-text text-transparent leading-[1.05] pb-2">
-              {t({ 
-                en: 'Learning models. Decentralized networks.',
-                tr: 'Öğrenen modeller. Merkeziyetsiz ağlar.',
-                ru: 'Обучаемые модели. Децентрализованные сети.'
-              })}
+            <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tighter mb-10 leading-[1.08] text-zinc-950 dark:text-white">
+              {t({ tr: 'Gelecekte yapılabileceklerin', en: 'What are the limits', ru: 'Где границы того,' })}{' '}
+              <span className="block text-cyan-700 dark:text-cyan-400">
+                {t({ tr: 'sınırı nedir?', en: 'of what comes next?', ru: 'что станет возможным?' })}
+              </span>
             </h1>
             
             <p className="text-lg md:text-2xl text-zinc-600 dark:text-zinc-400 mb-14 max-w-3xl mx-auto leading-relaxed font-light">
