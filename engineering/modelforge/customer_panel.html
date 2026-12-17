@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ModelForge · Model API</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui;background:#0b0d12;color:#e8edf6}*{box-sizing:border-box}body{margin:0}main{max-width:1050px;margin:auto;padding:32px 20px}header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid #262d38;padding:0 0 20px}h1{font-size:28px;letter-spacing:-1px;margin:0}h2{font-size:17px;margin:0 0 16px}p{color:#a4b0c2;line-height:1.5}.notice{color:#f9ce84;background:#302719;padding:12px;border-radius:8px}.layout{display:grid;grid-template-columns:1fr 1.6fr;gap:16px}section{background:#141922;border:1px solid #252e3c;border-radius:12px;padding:20px;margin:16px 0}label{display:grid;gap:6px;color:#afbacb;margin:12px 0}input,select,textarea,button{font:inherit;color:inherit;border:1px solid #354154;background:#0c111a;border-radius:7px;padding:12px;width:100%}button{cursor:pointer;background:#bafa79;color:#15210c;font-weight:700;border:none}button.secondary{background:#26354a;color:#f4f6fa}button:disabled{opacity:.42;cursor:default}textarea{resize:vertical;min-height:110px}.actions{display:flex;gap:8px}output{font-size:30px;color:#bafa79;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0c111a;padding:12px;border-radius:8px;min-height:70px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px 6px;border-bottom:1px solid #293141}td{overflow-wrap:anywhere}th{color:#a4b0c2}#status{min-height:25px;overflow-wrap:anywhere}#history{overflow:auto}@media(max-width:700px){.layout{grid-template-columns:1fr}main{padding:20px 12px}section{margin:4px 0}}
+</style></head><body><main>
+<header><div><h1>ModelForge</h1><p>Customer API / Playground</p></div><span>Yerel pilot</span></header>
+<p class="notice">Offline simülasyon. Gerçek model çalışmaz; kredi ve token değerleri test amaçlıdır. Ödeme alınmaz.</p>
+<div class="layout"><div>
+<section><h2>API erişimi</h2><label>Test API anahtarı<input id="key" type="password" autocomplete="off" spellcheck="false"></label><div class="actions"><button id="connect">Bağlan</button><button id="logout" class="secondary">Çıkış</button></div><p id="status" role="status">Bağlantı bekleniyor.</p></section>
+<section><h2>Test kredisi</h2><output id="balance">—</output><p>Simüle USD bakiyesi</p><button id="refresh" class="secondary" disabled>Yenile</button></section>
+</div><div>
+<section><h2>Playground</h2><form id="chat"><label>Model<select id="model" required disabled></select></label><label>Mesaj<textarea id="prompt" required maxlength="8192" placeholder="Test mesajı yazın"></textarea></label><label>Çıktı sınırı<input id="max" type="number" min="1" max="2048" value="64" required></label><button id="send" disabled>İstek gönder</button></form><pre id="answer" aria-live="polite">Henüz yanıt yok.</pre></section>
+</div></div>
+<section><h2>Kullanım geçmişi</h2><div id="history"><table><thead><tr><th>İstek</th><th>Rezerve USD</th><th>Gerçekleşen USD</th><th>Durum</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main><script>
+const el=id=>document.getElementById(id);
+let token="", epoch=0, busy=false;
+const usd=n=>n==null?"—":"$"+(n/1000000).toFixed(6);
+function lock(value){busy=value;el("connect").disabled=value;el("refresh").disabled=value||!token;el("model").disabled=value||!token;el("send").disabled=value||!token||!el("model").value}
+function clear(){el("balance").textContent="—";el("model").replaceChildren();el("rows").replaceChildren();el("answer").textContent="Henüz yanıt yok."}
+async function api(path,body){const response=await fetch(path,{method:body?"POST":"GET",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined,cache:"no-store",redirect:"error"});const data=await response.json();if(!response.ok)throw Error("HTTP "+response.status+" — "+JSON.stringify(data.detail||"İstek başarısız"));return data}
+async function sync(s){
+const [balance,models,usage]=await Promise.all([api("/v1/balance"),api("/v1/models"),api("/v1/usage")]);if(s!==epoch)return;
+el("balance").textContent=usd(balance.balance_usd_micros);
+const selected=el("model").value;
+el("model").replaceChildren(...models.data.map(m=>new Option(m.id,m.id)));
+if(models.data.some(m=>m.id===selected))el("model").value=selected;
+el("rows").replaceChildren();
+for(const item of usage.data){const tr=document.createElement("tr");for(const value of [item.id,usd(item.reserved_usd_micros),usd(item.actual_usd_micros),item.state]){const td=document.createElement("td");td.textContent=value;tr.append(td)}el("rows").append(tr)}
+}
+async function run(fn){if(busy||!token)return;const s=epoch;lock(true);try{await fn(s);if(s===epoch)el("status").textContent="Bağlı."}catch(e){if(s===epoch)el("status").textContent=e.message}finally{if(s===epoch)lock(false)}}
+el("connect").onclick=()=>{if(busy)return;token=el("key").value.trim();el("key").value="";epoch++;clear();if(!token){el("status").textContent="Anahtar gerekli.";lock(false);return}run(async s=>{try{await sync(s)}catch(e){if(s===epoch){token="";clear()}throw e}})};
+el("logout").onclick=()=>{epoch++;token="";el("key").value="";el("prompt").value="";clear();lock(false);el("status").textContent="Çıkış yapıldı."};
+el("refresh").onclick=()=>run(sync);
+el("chat").onsubmit=e=>{e.preventDefault();run(async s=>{const data=await api("/v1/chat/completions",{model:el("model").value,messages:[{role:"user",content:el("prompt").value}],max_tokens:Number(el("max").value)});if(s!==epoch)return;el("answer").textContent=data.choices[0].message.content+"\n\nSimüle kullanım: "+JSON.stringify(data.usage);await sync(s)})};
+</script></body></html>
