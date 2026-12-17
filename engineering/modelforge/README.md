@@ -51,3 +51,43 @@ verified chat-template token accounting, idempotency, rate limits, secret
 management, billing reconciliation, TLS and operational monitoring.
 
 Run all tests: `python -m unittest discover -p 'test_*.py' -v`.
+
+## Local inference pilot (real model HTTP integration)
+
+The same customer panel can now use an independently running OpenAI-compatible
+text inference service. This mode runs only on the host loopback interface.
+It neither starts nor downloads a model, rents a GPU, nor calls a cloud API.
+
+1. Start the inference engine separately, binding it to 127.0.0.1:8000.
+   Use an authenticated server and explicitly set its supported context limit.
+   See [vLLM's serving documentation](https://docs.vllm.ai/en/stable/serving/openai_compatible_server/).
+2. Set the upstream credential as the environment variable
+   `MODELFORGE_UPSTREAM_KEY`, using a secure local secret prompt rather than
+   writing it into command history. It is never sent to the browser.
+3. Create an independent local test ledger (or reuse an existing pilot ledger):
+
+```sh
+python customer_runtime.py --db local-pilot.db init
+python customer_runtime.py --db local-pilot.db serve --mode local \
+  --model YOUR_EXACT_SERVED_MODEL_ID --upstream-port 8000 \
+  --context-tokens 4096 --max-output 512
+```
+
+The context and model ID above are examples, not measured hardware limits.
+The configured context must be at least the real server context cap, and
+must match the operator's intended limits. Model ID must match the server's
+response. The customer token is independent from the upstream credential.
+Use the test key printed by init at http://127.0.0.1:8102.
+
+The pilot reserves the entire configured context plus the requested output
+length before invoking the model. Actual usage is settled from a validated
+upstream response; invalid, excessive or missing usage keeps the reservation
+for manual reconciliation. This is intentionally conservative, not accurate
+prompt pre-tokenization, a provider billing meter, or a hard GPU budget.
+There is one simultaneous inference per model per process. Use one process.
+HTTP proxies, redirects and non-loopback upstream addresses are disallowed.
+Do not expose either the inference engine or this pilot publicly.
+
+The customer Docker image remains an offline-demo package by default;
+real local inference mode is intended for host-native operation.
+The integration tests use a loopback HTTP fixture, not trained weights.
