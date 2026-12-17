@@ -233,3 +233,42 @@ inference API to the internet. Tenant isolation is application-level on a
 single local SQLite database. Production still needs signed/secured audit
 records, reconciliation tooling, resilient billing/idempotency policies,
 network security, service monitoring, backups and payment integration.
+
+## GPU Operations (RunPod / Vast) — manual, no paid action
+
+Open the authenticated operator's `/gpu-ops` panel. First create a verified
+Studio training plan. Enter an independently checked single RTX 5090 quote
+with >=32 GB VRAM, >=60 GB disk, and the total hourly price. A catalog
+advertisement is not an all-in rental quote. The price, intended duration,
+and reserve must fit the Studio plan. Explicit local approval only records
+the plan: it invites no provider action and is **not spending authorization**.
+
+After independently renting an authorized instance outside this application,
+enter its real ID, actual start time, and all-in hourly price. A price
+increase, outdated quote or passed deadline triggers cleanup attention.
+Only one open GPU operation per training job is allowed. The estimated
+elapsed compute/storage cost is not a provider bill or a hard billing cap.
+
+Refresh the panel or run the local cleanup monitor from this directory:
+
+```sh
+python gpu_operations.py --root ./studio-data --jobs-db ./jobs.db
+# Optional explicit foreground monitoring; Ctrl-C to stop.
+python gpu_operations.py --root ./studio-data --jobs-db ./jobs.db --watch --interval 30
+```
+
+The monitor reports outstanding cleanup or billing confirmation, and the
+one-shot command returns exit code 2 when manual attention remains.
+No background process is installed automatically. Terminal interruption or
+job completion does not stop a rented GPU. Terminate it in the provider
+console, verify the actual destruction and remaining storage/other charges,
+then record the destruction and final invoice in the local ledger. The
+record is operator reported, not independently verified by the application.
+
+Optional read-only observations use an independently configured
+RUNPOD_API_KEY or VAST_API_KEY and only query the attached instance's
+status. No state observation (including an absent, stopped or terminated
+record) is evidence that billing stopped. API keys, other provider
+resources, URLs, and raw errors are excluded from returned observations.
+Provider response schemas are covered with fixtures; real account API
+testing remains outstanding. Provider write actions are intentionally absent.
