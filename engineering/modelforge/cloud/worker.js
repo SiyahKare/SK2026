@@ -7,7 +7,7 @@ export default {
   const enc=new TextEncoder();
   const a=enc.encode(req.headers.get("Authorization")||"");
   const b=enc.encode("Bearer "+env.ADMIN_TOKEN);
-  if(a.length!==b.length||!crypto.subtle.timingSafeEqual(a,b))return json({error:"Unauthorized"},401);
+  let mismatch=a.length^b.length;for(let i=0;i<Math.max(a.length,b.length);i++)mismatch|=(a[i]||0)^(b[i]||0);if(mismatch!==0)return json({error:"Unauthorized"},401);
   if(!env.DB)return json({error:"Database not configured"},503);
   if(path==="/jobs"&&req.method==="GET"){
    const r=await env.DB.prepare("SELECT * FROM jobs WHERE tenant=? ORDER BY created DESC LIMIT 50").bind("operator").all();
