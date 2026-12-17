@@ -14,3 +14,40 @@ After explicit spending approval, choose a Vast.ai RTX 5090 instance with verifi
 Transfer only approved prepared data. Run the dry-run again, then remove --dry-run for a bounded 20-step smoke test. Record peak VRAM, elapsed time, training/evaluation metrics and dependency versions. Download adapter and manifest via SSH, verify files, then destroy the instance and verify billing stopped. Do not rely on process exit to stop rental charges.
 
 Never deploy a trained adapter to SmolBiz automatically. Alice Flash remains independent. No production quality claim until held-out evaluation passes.
+
+## Customer pilot — local, offline, no GPU
+
+The operator API remains separate (8101 in the existing local setup).
+The customer pilot uses 8102 and a separate **test-only** SQLite ledger.
+No remote database, real money, LLM or provider call is involved. The offline
+adapter returns a fixed response and counts whitespace units for simulation;
+these are not real model tokens or commercial tariff quotes.
+
+Run from `engineering/modelforge` after installing requirements:
+
+```sh
+python -m pip install -r requirements-api.txt
+python customer_runtime.py --db ./demo.db init
+python customer_runtime.py --db ./demo.db serve
+```
+
+Open http://127.0.0.1:8102 and connect using the key printed by init.
+Keep the key private. The test credit is generated once for the local tenant;
+a second init fails rather than resetting credit. To issue another key, use
+`python customer_runtime.py --db ./demo.db issue-key`. Do not commit demo.db.
+
+Container alternative (does not create a cloud database):
+
+```sh
+docker build -f Dockerfile.customer -t modelforge-customer-demo .
+docker volume create modelforge-demo-ledger
+docker run --rm -v modelforge-demo-ledger:/data modelforge-customer-demo init
+docker run --rm -p 127.0.0.1:8102:8102 -v modelforge-demo-ledger:/data modelforge-customer-demo
+```
+
+Use only the localhost binding shown above. Do not publish this test app or
+reuse its ledger for paid customers. Production requires a real adapter with
+verified chat-template token accounting, idempotency, rate limits, secret
+management, billing reconciliation, TLS and operational monitoring.
+
+Run all tests: `python -m unittest discover -p 'test_*.py' -v`.
