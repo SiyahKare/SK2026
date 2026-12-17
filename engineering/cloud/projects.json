@@ -20,13 +20,6 @@
       "admitted": false
     },
     {
-      "id": "smolbiz",
-      "repo": "SiyahKare/smolbiz",
-      "target": "review",
-      "evidence": "legacy Laravel Mix root; inspect actual Worker deployment",
-      "admitted": false
-    },
-    {
       "id": "vibeshield",
       "repo": "onurmutlu/vibeshield",
       "target": "review",
