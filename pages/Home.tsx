@@ -112,7 +112,7 @@ const HeroBackground = () => {
 };
 
 const Home: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { scrollY } = useScroll();
   const yHero = useTransform(scrollY, [0, 500], [0, -100]);
   const opacityHero = useTransform(scrollY, [0, 400], [1, 0]);
@@ -250,7 +250,7 @@ const Home: React.FC = () => {
                         <ExternalLink className="w-4 h-4" />
                       </a>
                     )}
-                    <a href={`#/products/${product.slug}`} className="text-sm font-black text-[#050505] dark:text-white group-hover:text-cyan-500 dark:group-hover:text-cyan-400 flex items-center gap-3 transition-colors">
+                    <a href={`${language === 'tr' ? '' : '/' + language}/products/${product.slug}/`} className="text-sm font-black text-[#050505] dark:text-white group-hover:text-cyan-500 dark:group-hover:text-cyan-400 flex items-center gap-3 transition-colors">
                       {t({ en: 'Details', tr: 'Detaylar', ru: 'Подробнее' })}
                       <ArrowRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-all translate-x-[-10px] group-hover:translate-x-0" />
                     </a>

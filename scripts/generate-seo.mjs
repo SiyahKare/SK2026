@@ -1,6 +1,7 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { products, productLocales, productRoute, renderProduct } from './product-seo.mjs';
 
 const base = 'https://www.siyahkare.com';
 export const services = JSON.parse(await readFile(new URL('../content/seo-services.json', import.meta.url), 'utf8'));
@@ -59,7 +60,7 @@ export function renderService(service, lang) {
 `;
 }
 export function renderSitemap() {
-  const urls = [base+'/', ...services.flatMap(service=>locales.map(lang=>base+route(service.slug,lang)))];
+  const urls = [base+'/', ...services.flatMap(service=>locales.map(lang=>base+route(service.slug,lang))), ...products.flatMap(p=>productLocales.map(lang=>base+productRoute(p.slug,lang)))];
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(url=>'  <url><loc>'+escape(url)+'</loc></url>').join('\n')+'\n</urlset>\n';
 }
 export async function generate(out) {
@@ -69,9 +70,14 @@ export async function generate(out) {
     await mkdir(dir,{recursive:true});
     await writeFile(join(dir,'index.html'),renderService(service,lang),'utf8');
   }
+  for (const product of products) for (const lang of productLocales) {
+    const dir = join(out, productRoute(product.slug,lang).slice(1));
+    await mkdir(dir,{recursive:true});
+    await writeFile(join(dir,'index.html'),renderProduct(product,lang),'utf8');
+  }
   await writeFile(join(out,'sitemap.xml'),renderSitemap(),'utf8');
 }
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   await generate(process.argv[2] || 'dist');
-  console.log('Generated '+(services.length*locales.length)+' static service pages and sitemap.');
+  console.log('Generated '+(services.length*locales.length)+' static service pages, '+(products.length*productLocales.length)+' product pages and sitemap.');
 }

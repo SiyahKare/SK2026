@@ -103,7 +103,7 @@ const CategoryFilter: React.FC<{ activeFilter: string; onFilterChange: (id: stri
 export const productIconMap: any = { Bot, Activity, Zap, Layers, Globe, Cpu };
 
 const Products: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [filter, setFilter] = useState<string>('all');
 
   const filteredProducts = PRODUCTS.filter(p => filter === 'all' || p.category === filter);
@@ -189,7 +189,7 @@ const Products: React.FC = () => {
                   </div>
 
                   <div className="mt-auto pt-6 border-t border-black/5 dark:border-white/5 flex gap-3">
-                    <a href={`#/products/${product.slug}`} className="flex-1 py-4 bg-[#050505] dark:bg-white text-white dark:text-black font-black rounded-2xl text-center text-xs hover:scale-[1.02] transition-transform">
+                    <a href={`${language === 'tr' ? '' : '/' + language}/products/${product.slug}/`} className="flex-1 py-4 bg-[#050505] dark:bg-white text-white dark:text-black font-black rounded-2xl text-center text-xs hover:scale-[1.02] transition-transform">
                       {t({ en: 'Details', tr: 'Detaylar', ru: 'Подробнее' })}
                     </a>
                     {product.demoUrl && (
@@ -293,3 +293,4 @@ const Products: React.FC = () => {
 };
 
 export default Products;
+

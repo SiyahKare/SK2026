@@ -53,7 +53,7 @@ npm run preview # locally inspect production service URLs
 
 ## SEO / GEO services
 
-Service page content is in `content/seo-services.json` (TR/EN). The build emits genuine HTML at `/services/<slug>/` and `/en/services/<slug>/`, plus `/sitemap.xml`. No JavaScript is required for these service pages. Home and footer link to the same URLs. For local page inspection, build then use preview. See [search readiness and verification](docs/search-readiness.md) for the release procedure.
+Service page content is in `content/seo-services.json` (TR/EN). The build emits genuine HTML at `/services/<slug>/` and `/en/services/<slug>/`, plus `/sitemap.xml`. Product pages are generated from the existing PRODUCTS catalog for TR/EN/RU under /products/<slug>/, /en/products/<slug>/ and /ru/products/<slug>/. No JavaScript is required for these service/product pages. Existing interactive product details remain linked. Home and footer link to the same URLs. For local page inspection, build then use preview. See [search readiness and verification](docs/search-readiness.md) for the release procedure.
 
 ## Deploy
 
