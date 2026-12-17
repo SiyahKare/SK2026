@@ -2,6 +2,7 @@
 No cloud provisioning, uploads, or remote-code execution."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 def load(path):
@@ -37,6 +38,8 @@ def main():
     print(json.dumps(manifest))
     if a.dry_run:
         return
+    if not re.fullmatch(r"[0-9a-f]{40}",a.revision):
+        p.error("Pin model revision to a commit SHA")
     import torch
     from datasets import Dataset
     from transformers import BitsAndBytesConfig
