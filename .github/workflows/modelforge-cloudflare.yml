@@ -1,0 +1,37 @@
+name: Deploy ModelForge Cloudflare API
+on:
+  push:
+    branches: [feat/modelforge-training]
+    paths:
+      - 'engineering/modelforge/cloud/**'
+      - '.github/workflows/modelforge-cloudflare.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Apply D1 schema
+        working-directory: engineering/modelforge/cloud
+        run: npx --yes wrangler@4 d1 execute modelforge --remote --file=./schema.sql
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Set operator secret
+        working-directory: engineering/modelforge/cloud
+        run: printf '%s' "$MODELFORGE_ADMIN_TOKEN" | npx --yes wrangler@4 secret put ADMIN_TOKEN
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MODELFORGE_ADMIN_TOKEN: ${{ secrets.MODELFORGE_ADMIN_TOKEN }}
+      - name: Deploy Worker
+        working-directory: engineering/modelforge/cloud
+        run: npx --yes wrangler@4 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
