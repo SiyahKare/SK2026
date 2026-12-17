@@ -40,3 +40,16 @@ class Registry:
                 (target,datetime.now(timezone.utc).isoformat(),tenant,jid,expected))
             if cur.rowcount!=1:
                 raise RuntimeError("Job missing or state changed")
+
+    def list(self,tenant,limit=50):
+        if not 1 <= limit <= 100:
+            raise ValueError("Invalid limit")
+        with sqlite3.connect(self.path) as db:
+            db.row_factory=sqlite3.Row
+            rows=db.execute("SELECT * FROM jobs WHERE tenant=? ORDER BY created DESC,id DESC LIMIT ?",(tenant,limit)).fetchall()
+            result=[]
+            for row in rows:
+                item=dict(row)
+                item["spec"]=json.loads(item["spec"])
+                result.append(item)
+            return result
