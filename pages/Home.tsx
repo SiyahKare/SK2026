@@ -141,32 +141,21 @@ const Home: React.FC = () => {
             transition={{ duration: 0.8 }}
             className="text-center max-w-5xl mx-auto"
           >
-            <motion.div 
-              initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.2 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-500 dark:text-cyan-400 text-sm font-medium mb-10 backdrop-blur-md"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
-              </span>
-              {t({ en: '2027 portfolio: AI model engineering & SaaS', tr: '2027 portföyü: AI model mühendisliği ve SaaS', ru: 'Портфель 2027: ИИ-модели и SaaS' })}
-            </motion.div>
+
             
             <h1 className="text-4xl md:text-7xl font-bold tracking-tighter mb-10 bg-gradient-to-b from-[#050505] dark:from-white via-[#050505] dark:via-white to-black/40 dark:to-white/40 bg-clip-text text-transparent leading-[1.05] pb-2">
               {t({ 
-                en: 'Answer customer questions and take orders.',
-                tr: 'Müşterilerinizi yanıtlayın, sipariş alın.',
-                ru: 'Отвечайте клиентам и принимайте заказы.'
+                en: 'Learning models. Decentralized networks.',
+                tr: 'Öğrenen modeller. Merkeziyetsiz ağlar.',
+                ru: 'Обучаемые модели. Децентрализованные сети.'
               })}
             </h1>
             
             <p className="text-lg md:text-2xl text-zinc-600 dark:text-zinc-400 mb-14 max-w-3xl mx-auto leading-relaxed font-light">
               {t({ 
-                en: 'Try a pickup order from a QR menu, explore a Telegram store, or scope a custom AI pilot with your own data.',
-                tr: 'QR menüden bir gel-al siparişi verin, Telegram mağazasını inceleyin veya kendi verinizle bir yapay zekâ pilotu planlayın.',
-                ru: 'Попробуйте заказ навынос через QR-меню, изучите магазин в Telegram или спланируйте пилот ИИ на своих данных.'
+                en: 'SiyahKare develops custom AI models and blockchain applications.',
+                tr: 'SiyahKare, özel yapay zekâ modelleri ve blokzincir tabanlı uygulamalar geliştirir.',
+                ru: 'SiyahKare разрабатывает специализированные модели ИИ и блокчейн-приложения.'
               })}
             </p>
 
@@ -174,20 +163,13 @@ const Home: React.FC = () => {
               <motion.a 
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                href="/products/nasip-business/"
+                href="#/products"
                 className="w-full sm:w-auto px-12 py-5 bg-cyan-500 text-black font-black rounded-2xl hover:bg-cyan-400 transition-all shadow-[0_0_30px_rgba(6,182,212,0.3)] flex items-center justify-center gap-2"
               >
-                {t(featured[0].action)}
+                {t({ tr: 'Projeleri keşfet', en: 'Explore projects', ru: 'Посмотреть проекты' })}
                 <ArrowRight className="w-5 h-5" />
               </motion.a>
-              <motion.a 
-                whileHover={{ scale: 1.05, backgroundColor: "rgba(0,0,0,0.05)" }}
-                whileTap={{ scale: 0.95 }}
-                href="#/products" 
-                className="w-full sm:w-auto px-12 py-5 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[#050505] dark:text-white font-bold rounded-2xl transition-all flex items-center justify-center gap-2 backdrop-blur-sm"
-              >
-                {t({ en: 'See products', tr: 'Ürünleri gör', ru: 'Смотреть продукты' })}
-              </motion.a>
+
             </div>
           </motion.div>
         </div>

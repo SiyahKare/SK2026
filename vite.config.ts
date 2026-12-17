@@ -22,7 +22,7 @@ function productPages(): Plugin {
           `<li><a href="/products/${offer.slug}/">${escapeHtml(offer.title.tr)}</a></li>`
         ).join('');
         const mount = (body: string) => template.replace('<div id="root"></div>', () => `<div id="root"><main>${body}</main></div>`);
-        index.source = mount(`<h1>Müşterilerinizi yanıtlayın, sipariş alın.</h1><p>SiyahKare işletmeler için yapay zekâ asistanları, QR sipariş sistemleri ve Telegram mağazaları geliştirir.</p><ul>${links}</ul>`);
+        index.source = mount(`<h1>Öğrenen modeller. Merkeziyetsiz ağlar.</h1><p>SiyahKare, özel yapay zekâ modelleri ve blokzincir tabanlı uygulamalar geliştirir.</p><ul>${links}</ul>`);
         for (const offer of featured) {
           const product = PRODUCTS.find(item => item.slug === offer.slug);
           if (!product) throw new Error('Unknown featured product: ' + offer.slug);
