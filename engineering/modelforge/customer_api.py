@@ -3,6 +3,7 @@ from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 from metering import metered_call
 from typing import Literal
+from saas_ledger import AdmissionDenied
 
 class Message(BaseModel):
     role: Literal["system","user","assistant"]
@@ -13,7 +14,7 @@ class Completion(BaseModel):
     messages: list[Message] = Field(min_length=1,max_length=32)
     max_tokens: int = Field(default=256,ge=1,le=2048)
 
-def create_app(ledger, models):
+def create_app(ledger, models, managed=False):
     app=FastAPI(title="ModelForge Customer API",docs_url=None,redoc_url=None,openapi_url=None)
     def tenant(auth):
         if not auth or not auth.startswith("Bearer "):
@@ -23,6 +24,14 @@ def create_app(ledger, models):
             raise HTTPException(401,"Unauthorized")
         return identity
 
+    def allowed(identity,name,config):
+        return ledger.allowed(identity,name) if managed else identity in config["tenants"]
+
+    if managed:
+        @app.get("/v1/quota")
+        def quota(authorization: str | None = Header(default=None)):
+            return ledger.quota(tenant(authorization))
+
     @app.get("/v1/balance")
     def balance(authorization: str | None = Header(default=None)):
         return {"balance_usd_micros":ledger.balance(tenant(authorization))}
@@ -31,7 +40,7 @@ def create_app(ledger, models):
     def catalog(authorization: str | None = Header(default=None)):
         identity=tenant(authorization)
         return {"object":"list","data":[{"id":name,"object":"model","owned_by":"modelforge"}
-                for name,config in sorted(models.items()) if identity in config["tenants"]]}
+                for name,config in sorted(models.items()) if allowed(identity,name,config)]}
 
     @app.get("/v1/usage")
     def usage(limit: int = 50, authorization: str | None = Header(default=None)):
@@ -41,10 +50,10 @@ def create_app(ledger, models):
         return {"data":ledger.history(identity,limit)}
 
     @app.post("/v1/chat/completions")
-    def completion(body: Completion, authorization: str | None = Header(default=None)):
+    def completion(body: Completion, authorization: str | None = Header(default=None), idempotency_key: str | None = Header(default=None)):
         identity=tenant(authorization)
         config=models.get(body.model)
-        if config is None or identity not in config["tenants"]:
+        if config is None or not allowed(identity,body.model,config):
             raise HTTPException(404,"Model unavailable")
         messages=[m.model_dump() for m in body.messages]
         if body.max_tokens > config.get("max_output", 2048):
@@ -58,7 +67,10 @@ def create_app(ledger, models):
             raise HTTPException(429,"Model busy")
         try:
             result=metered_call(ledger,identity,config["tariff"],upper,body.max_tokens,
-                                lambda limit:config["invoke"](messages,limit))
+                                lambda limit:config["invoke"](messages,limit),
+                                reserve=(lambda amount:ledger.reserve_request(identity,authorization[7:],body.model,amount,idempotency_key)) if managed else None)
+        except AdmissionDenied as exc:
+            raise HTTPException(exc.status,str(exc)) from None
         except ValueError:
             raise HTTPException(402,"Budget unavailable") from None
         finally:
