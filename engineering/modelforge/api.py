@@ -104,3 +104,9 @@ def panel():
 @app.get("/jobs",dependencies=[Depends(auth)])
 def list_jobs(limit: int = Query(default=50,ge=1,le=100)):
     return {"jobs":registry().list("operator",limit)}
+
+from catalog_service import discover
+
+@app.get("/gpu/catalog", dependencies=[Depends(auth)])
+def gpu_catalog():
+    return discover(os.environ.get("RUNPOD_API_KEY"), os.environ.get("VAST_API_KEY"))
