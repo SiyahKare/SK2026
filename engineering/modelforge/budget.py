@@ -1,9 +1,15 @@
 """Offline GPU rental budget planner. Does not rent or terminate instances."""
 import argparse
 import json
-from decimal import Decimal, ROUND_FLOOR
+from decimal import Decimal, InvalidOperation, ROUND_FLOOR
 
 def plan(hourly, budget, reserve, minutes):
+    try:
+        hourly,budget,reserve = (Decimal(str(x)) for x in (hourly,budget,reserve))
+    except (InvalidOperation, ValueError, TypeError) as exc:
+        raise ValueError("Invalid prices") from exc
+    if type(minutes) is not int:
+        raise ValueError("Duration must be an integer")
     if not all(x.is_finite() for x in (hourly,budget,reserve)):
         raise ValueError("Finite prices required")
     if hourly <= 0 or budget <= reserve or reserve < 0 or minutes <= 0:
