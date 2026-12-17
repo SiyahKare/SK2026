@@ -34,6 +34,11 @@ def build_demo(ledger, tenant):
 
 def build_local(ledger, tenant, model, upstream_port, upstream_key, context_tokens,
                 max_output=512, tariff=Tariff(1_000_000, 2_000_000)):
+    config=local_config(model,upstream_port,upstream_key,context_tokens,max_output,tariff)
+    config["tenants"]={tenant}
+    return build_panel(ledger,tenant,{model:config},"local_inference")
+
+def local_config(model,upstream_port,upstream_key,context_tokens,max_output,tariff):
     """Reserve against a configured full upstream context, not guessed tokens.
     Operator must configure the upstream to enforce this context ceiling.
     All credit is fictitious; uncertainty is never auto-refunded.
@@ -46,20 +51,23 @@ def build_local(ledger, tenant, model, upstream_port, upstream_key, context_toke
         raise ValueError("Invalid context limit")
     if type(max_output) is not int or not 1<=max_output<=min(2048,context_tokens-1):
         raise ValueError("Invalid output limit")
-    config={"tenants":{tenant},"input_bound":lambda messages:context_tokens,
+    config={"input_bound":lambda messages:context_tokens,
             "max_input":context_tokens,"max_output":max_output,"tariff":tariff,
             "gate":BoundedSemaphore(1),
             "invoke":lambda messages,limit:complete(model,messages,upstream_key,limit,upstream_port)}
-    return build_panel(ledger,tenant,{model:config},"local_inference")
+    return config
 
-def build_panel(ledger, tenant, models, mode):
-    ledger.balance(tenant)  # Fail closed unless the tenant already exists.
-    app=create_app(ledger,models)
+def build_panel(ledger, tenant, models, mode, managed=False):
+    if not managed:
+        ledger.balance(tenant)  # Fail closed unless the tenant already exists.
+    app=create_app(ledger,models,managed=managed)
     panel = Path(__file__).with_name("customer_panel.html").read_text(encoding="utf-8")
     if mode=="local_inference":
         panel=panel.replace("Offline simülasyon. Gerçek model çalışmaz; kredi ve token değerleri test amaçlıdır. Ödeme alınmaz.",
             "Yerel model bağlantısı. Gerçek yanıt ve sunucunun bildirdiği token kullanımı; krediler test amaçlıdır. Ödeme alınmaz.")
         panel=panel.replace("Simüle kullanım:", "Model sunucusu kullanımı:")
+    if managed:
+        panel=panel.replace("Yerel pilot","Çok müşterili yerel pilot").replace('id="quotaStatus" hidden','id="quotaStatus"')
     script = panel.split("<script>", 1)[1].split("</script>", 1)[0]
     digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
 
