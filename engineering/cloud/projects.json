@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "capacity_assumption_mib": 24576,
+  "host_reserve_mib": 6144,
+  "projects": [
+    {
+      "id": "corporate",
+      "repo": "SiyahKare/SK2026",
+      "target": "vercel",
+      "evidence": "root Vite package.json inspected",
+      "admitted": false
+    },
+    {
+      "id": "modelforge",
+      "repo": "SiyahKare/SK2026",
+      "ref": "feat/modelforge-training",
+      "path": "engineering/modelforge",
+      "target": "oracle",
+      "ram_mib": 2048,
+      "admitted": false
+    },
+    {
+      "id": "smolbiz",
+      "repo": "SiyahKare/smolbiz",
+      "target": "review",
+      "evidence": "legacy Laravel Mix root; inspect actual Worker deployment",
+      "admitted": false
+    },
+    {
+      "id": "vibeshield",
+      "repo": "onurmutlu/vibeshield",
+      "target": "review",
+      "evidence": "root Dockerfile and package.json absent",
+      "admitted": false
+    },
+    {
+      "id": "stars",
+      "target": "review",
+      "admitted": false
+    },
+    {
+      "id": "gavatcore",
+      "target": "review",
+      "admitted": false
+    },
+    {
+      "id": "nasip",
+      "target": "review",
+      "admitted": false
+    },
+    {
+      "id": "answerrank",
+      "target": "review",
+      "admitted": false
+    },
+    {
+      "id": "growth-engine",
+      "target": "review",
+      "admitted": false
+    }
+  ]
+}
