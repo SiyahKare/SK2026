@@ -91,3 +91,49 @@ Do not expose either the inference engine or this pilot publicly.
 The customer Docker image remains an offline-demo package by default;
 real local inference mode is intended for host-native operation.
 The integration tests use a loopback HTTP fixture, not trained weights.
+
+## Training Studio — single operator, local only
+
+The operator API now provides `/studio` for explicitly authorized JSONL
+imports, deterministic train/validation splits, SHA-256 dataset manifests,
+preflight planning, queued jobs and local model-registry inspection.
+Duplicate full conversations are deduplicated; conflicting final answers
+for an identical prompt are rejected. This prevents exact-prompt leakage,
+not semantic or paraphrase leakage. Dataset text stays on the local host.
+
+Use the existing internal operator server and token. To run natively from
+this directory:
+
+```sh
+# Set MODELFORGE_ADMIN_TOKEN securely in the environment (at least 32 chars).
+export MODELFORGE_DB=./jobs.db
+export MODELFORGE_STUDIO_ROOT=./studio-data
+uvicorn api:app --host 127.0.0.1 --port 8101
+```
+
+Open http://127.0.0.1:8101/studio and provide the operator token.
+Upload only licensed/authorized data. The initial dataset input limit is
+2 MB and 10,000 lines; no PII detection or redaction is implied.
+Use a full immutable model commit SHA, not a branch name. The price field
+is a manually supplied estimate, not a live provider quote.
+
+Clicking the plan button verifies hashes and split structure before queueing.
+It never provisions a GPU, downloads weights or launches training.
+In a separately prepared CUDA environment, with the same local job registry
+and Studio data directory, the operator may explicitly run a queued plan:
+
+```sh
+python studio.py --root ./studio-data --jobs-db ./jobs.db \
+  --job YOUR_QUEUED_JOB_ID --approve-local-execution
+```
+
+This executes the existing bounded local QLoRA runner. Its timeout is based on
+the estimated allowed compute duration, **not** a hard provider billing cap.
+Termination of an externally rented GPU remains a separate operator action.
+Training dependencies and actual model compatibility still require real GPU
+integration testing. The API Docker image remains CPU-only and planning-only.
+Completed adapters are hashed and registered as unreviewed; the registry does
+not imply quality, authenticity or authorization to deploy. A killed worker
+may leave a job marked running and requires operator recovery; automatic
+retry and remote scheduling are not implemented. Do not expose this operator
+server publicly, commit local data, or transfer it without authorization.
