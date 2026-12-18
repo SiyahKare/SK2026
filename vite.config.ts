@@ -26,7 +26,7 @@ function organizationJsonLd() {
         '@type': 'Organization',
         '@id': SITE + '/#org',
         name: 'SiyahKare',
-        alternateName: ['Siyah Kare', 'SiyahKare AI', 'SiyahKare Yazılım'],
+        alternateName: ['Siyah Kare', 'SiyahKare AI', 'SiyahKare Yazılım', 'SiyahKare Digital', 'SiyahKare İnteraktif Dijital Ajans'],
         url: SITE + '/',
         logo: SITE + '/favicon.svg',
         image: 'https://siyahkare.com/og.png',
@@ -38,7 +38,7 @@ function organizationJsonLd() {
         telephone: CONTACT.whatsappNumber.replace(/\s/g, ''),
         contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: CONTACT.email, telephone: CONTACT.whatsappNumber.replace(/\s/g, ''), availableLanguage: ['tr', 'en', 'ru'] }],
         knowsAbout: FOCUS.map(f => f.title.tr).concat(['Telegram Mini Apps', 'Telegram Stars', 'Trendyol API', 'Yandex AI Studio']),
-        sameAs: [CONTACT.linkedin, CONTACT.instagram, CONTACT.github, CONTACT.x, CONTACT.telegram, 'https://github.com/onurmutlu'],
+        sameAs: [CONTACT.linkedinCompany, CONTACT.youtube, CONTACT.instagram, CONTACT.github, CONTACT.x, CONTACT.telegram, 'https://github.com/onurmutlu'],
         makesOffer: PRODUCTS.filter(p => p.demoUrl).map(p => ({
           '@type': 'Offer',
           itemOffered: { '@type': 'SoftwareApplication', name: p.name, url: p.demoUrl, applicationCategory: 'BusinessApplication', description: p.description.tr },
@@ -63,7 +63,7 @@ function homeBody() {
 <p>Kurucu: <a href="${CONTACT.linkedin}">${escapeHtml(CONTACT.founder)}</a> · Konum: ${CONTACT.city}, ${CONTACT.region}, Türkiye</p>
 <h2>Çalışma alanları</h2>${areas}
 <h2>Ürünler</h2><ul>${products}</ul>
-<h2>İletişim</h2><p>Telegram <a href="${CONTACT.telegram}">${CONTACT.telegramHandle}</a> · WhatsApp <a href="${CONTACT.whatsapp}">${escapeHtml(CONTACT.whatsappNumber)}</a> · E-posta <a href="mailto:${CONTACT.email}">${CONTACT.email}</a> · <a href="${CONTACT.instagram}">Instagram</a> · <a href="${CONTACT.linkedin}">LinkedIn</a> · <a href="${CONTACT.github}">GitHub</a></p>`;
+<h2>İletişim</h2><p>Telegram <a href="${CONTACT.telegram}">${CONTACT.telegramHandle}</a> · WhatsApp <a href="${CONTACT.whatsapp}">${escapeHtml(CONTACT.whatsappNumber)}</a> · E-posta <a href="mailto:${CONTACT.email}">${CONTACT.email}</a> · <a href="${CONTACT.instagram}">Instagram</a> · <a href="${CONTACT.linkedinCompany}">LinkedIn</a> · <a href="${CONTACT.youtube}">YouTube</a> · <a href="${CONTACT.github}">GitHub</a></p>`;
 }
 
 function llmsTxt() {
@@ -72,7 +72,8 @@ function llmsTxt() {
     `- Founder: ${CONTACT.founder} (${CONTACT.linkedin})`,
     `- Location: ${CONTACT.city}, ${CONTACT.region}, Turkey. Markets: Turkey and Russia.`,
     `- Contact: Telegram ${CONTACT.telegramHandle}, WhatsApp ${CONTACT.whatsappNumber}, ${CONTACT.email}`,
-    `- Profiles: ${CONTACT.instagram}, ${CONTACT.github}, ${CONTACT.x}`,
+    `- Profiles: ${CONTACT.linkedinCompany}, ${CONTACT.youtube}, ${CONTACT.instagram}, ${CONTACT.github}, ${CONTACT.x}`,
+    '- Also known as: SiyahKare Digital, SiyahKare İnteraktif Dijital Ajans (same company).',
     '- Status labels are honest: "live" works today; "building" is in development; "prototype" and "research" are not production products.',
     '', '## Focus areas', '',
     ...FOCUS.map(f => `- ${f.title.en}: ${f.text.en}`),

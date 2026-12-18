@@ -8,6 +8,8 @@ export const CONTACT = {
   github: 'https://github.com/SiyahKare',
   linkedin: 'https://www.linkedin.com/in/onurbulutmutlu/',
   instagram: 'https://www.instagram.com/siyahkarecom/',
+  linkedinCompany: 'https://www.linkedin.com/company/siyahkare-interaktif-dijital-ajans/',
+  youtube: 'https://www.youtube.com/@siyahkaredigital',
   founder: 'Onur Bulut Mutlu',
   city: 'İzmit',
   region: 'Kocaeli',

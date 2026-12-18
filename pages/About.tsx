@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { Github, Linkedin, ArrowRight, Instagram } from 'lucide-react';
+import { Github, Linkedin, ArrowRight, Instagram, Youtube } from 'lucide-react';
 import { CONTACT } from '../content/contact';
 
 const card = 'p-8 rounded-3xl border border-black/5 dark:border-white/10 bg-zinc-50 dark:bg-white/[0.03]';
@@ -93,6 +93,8 @@ const About: React.FC = () => {
           <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="px-6 py-4 rounded-xl border border-black/10 dark:border-white/10 flex items-center gap-2"><Linkedin className="w-4 h-4" />Onur Mutlu</a>
           <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" className="px-6 py-4 rounded-xl border border-black/10 dark:border-white/10 flex items-center gap-2"><Github className="w-4 h-4" />GitHub</a>
           <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" className="px-6 py-4 rounded-xl border border-black/10 dark:border-white/10 flex items-center gap-2"><Instagram className="w-4 h-4" />Instagram</a>
+          <a href={CONTACT.linkedinCompany} target="_blank" rel="noopener noreferrer" className="px-6 py-4 rounded-xl border border-black/10 dark:border-white/10 flex items-center gap-2"><Linkedin className="w-4 h-4" />{t({ tr: 'Şirket sayfası', en: 'Company page', ru: 'Страница компании' })}</a>
+          <a href={CONTACT.youtube} target="_blank" rel="noopener noreferrer" className="px-6 py-4 rounded-xl border border-black/10 dark:border-white/10 flex items-center gap-2"><Youtube className="w-4 h-4" />YouTube</a>
         </div>
       </div>
     </div>

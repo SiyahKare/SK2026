@@ -1,12 +1,13 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { Github, Twitter, Linkedin, Send, MessageCircle, Mail, Instagram, MapPin } from 'lucide-react';
+import { Github, Twitter, Linkedin, Send, MessageCircle, Mail, Instagram, MapPin, Youtube } from 'lucide-react';
 import { CONTACT } from '../content/contact';
 
 const SOCIALS = [
   { label: 'X', href: CONTACT.x, icon: Twitter },
-  { label: 'LinkedIn', href: CONTACT.linkedin, icon: Linkedin },
+  { label: 'LinkedIn', href: CONTACT.linkedinCompany, icon: Linkedin },
   { label: 'Instagram', href: CONTACT.instagram, icon: Instagram },
+  { label: 'YouTube', href: CONTACT.youtube, icon: Youtube },
   { label: 'GitHub', href: CONTACT.github, icon: Github },
   { label: 'Telegram', href: CONTACT.telegram, icon: Send },
   { label: 'WhatsApp', href: CONTACT.whatsapp, icon: MessageCircle },
