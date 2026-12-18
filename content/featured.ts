@@ -1,4 +1,43 @@
 export const featured = [
+{
+  "slug": "growth-engine",
+  "title": {
+    "tr": "Büyüme operasyonlarını birleştirin",
+    "en": "Unify growth operations",
+    "ru": "Объедините процессы роста"
+  },
+  "action": {
+    "tr": "Ürünü incele",
+    "en": "Explore product",
+    "ru": "О продукте"
+  }
+},
+{
+  "slug": "answerrank",
+  "title": {
+    "tr": "AI arama görünürlüğünü ölçün",
+    "en": "Measure AI search visibility",
+    "ru": "Измерьте видимость в ИИ-поиске"
+  },
+  "action": {
+    "tr": "Ürünü incele",
+    "en": "Explore product",
+    "ru": "О продукте"
+  }
+},
+{
+  "slug": "vibeshield",
+  "title": {
+    "tr": "Kod risklerini inceleyin",
+    "en": "Review code risk",
+    "ru": "Оцените риски кода"
+  },
+  "action": {
+    "tr": "Ürünü incele",
+    "en": "Explore product",
+    "ru": "О продукте"
+  }
+},
   {
     slug: 'nasip-business',
     title: { tr: 'QR menüden gel-al siparişi alın', en: 'Take pickup orders from a QR menu', ru: 'Принимайте заказы навынос через QR-меню' },
