@@ -4,6 +4,9 @@ import react from '@vitejs/plugin-react';
 import { PRODUCTS } from './constants';
 import { featured } from './content/featured';
 
+const SITE = 'https://www.siyahkare.com';
+const productUrl = (slug: string) => SITE + '/products/' + slug + '/';
+
 function escapeHtml(value: string) {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
@@ -25,17 +28,24 @@ function productPages(): Plugin {
         index.source = mount(`<h1>Gelecekte yapılabileceklerin sınırı nedir?</h1><p>SiyahKare, özel yapay zekâ modelleri ve blokzincir tabanlı uygulamalar geliştirir.</p><ul>${links}</ul>`);
         for (const product of PRODUCTS) {
           const offer = featured.find(item => item.slug === product.slug);
-          const url = `https://www.siyahkare.com/products/${product.slug}/`;
+          const url = productUrl(product.slug);
           const title = escapeHtml(product.name + ' | SiyahKare');
           const summary = escapeHtml(product.description.tr);
-          const body = `<h1>${escapeHtml(offer?.title.tr ?? product.name)}</h1><h2>${escapeHtml(product.name)}</h2><p>${summary}</p><p>${escapeHtml(product.longDescription.tr)}</p><a href="/">SiyahKare</a>`;
+          const features = product.features.tr.map(item => '<li>' + escapeHtml(item) + '</li>').join('');
+          const body = `<h1>${escapeHtml(offer?.title.tr ?? product.name)}</h1><h2>${escapeHtml(product.name)}</h2><p>${summary}</p><p>${escapeHtml(product.longDescription.tr)}</p><ul>${features}</ul><a href="/">SiyahKare</a>`;
           const page = mount(body)
             .replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')
             .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*/g, '$1' + summary)
             .replace(/(<meta property="og:title" content=")[^"]*/, '$1' + title)
-            .replace(/(<meta property="og:url" content=")[^"]*/, '$1' + url);
+            .replace(/(<meta property="og:url" content=")[^"]*/, (_, prefix) => prefix + url)
+            .replace(/(<link rel="canonical" href=")[^"]*/, (_, prefix) => prefix + url);
           this.emitFile({ type: 'asset', fileName: `products/${product.slug}/index.html`, source: page });
         }
+        const urls = [SITE + '/', ...PRODUCTS.map(product => productUrl(product.slug))];
+        const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+          urls.map(url => '<url><loc>' + escapeHtml(url) + '</loc></url>').join('') + '</urlset>';
+        if (!bundle['sitemap.xml']) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap });
+        if (!bundle['robots.txt']) this.emitFile({ type: 'asset', fileName: 'robots.txt', source: 'User-agent: *\nAllow: /\nSitemap: ' + SITE + '/sitemap.xml\n' });
       },
     },
   };

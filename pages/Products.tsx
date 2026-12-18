@@ -11,7 +11,9 @@ import {
   ExternalLink,
   FlaskConical,
   MessageSquare,
-  LayoutGrid
+  LayoutGrid,
+  Search,
+  X
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
@@ -78,11 +80,12 @@ const CategoryFilter: React.FC<{ activeFilter: string; onFilterChange: (id: stri
   ];
 
   return (
-    <div className="mb-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {tiers.map((tier) => (
         <motion.button
           key={tier.id}
           onClick={() => onFilterChange(activeFilter === tier.id ? 'all' : tier.id)}
+          aria-pressed={activeFilter === tier.id}
           whileHover={{ y: -3 }}
           whileTap={{ scale: 0.98 }}
           className={`relative w-full min-w-0 p-5 rounded-[28px] border transition-all duration-300 flex items-center gap-4 text-left
@@ -110,8 +113,16 @@ export const productIconMap: any = { Bot, Activity, Zap, Layers, Globe, Cpu, Shi
 const Products: React.FC = () => {
   const { t } = useLanguage();
   const [filter, setFilter] = useState<string>('all');
-
-  const filteredProducts = PRODUCTS.filter(p => filter === 'all' || p.category === filter);
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState<ProductStatus | 'all'>('all');
+  const normalize = (value: string) => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/ı/g, 'i');
+  const term = normalize(query.trim());
+  const filteredProducts = PRODUCTS.filter(p =>
+    (filter === 'all' || p.category === filter) &&
+    (status === 'all' || p.status === status) &&
+    (!term || normalize([p.name, p.slug, ...Object.values(p.description), ...p.stack, ...t(p.features)].join(' ')).includes(term))
+  );
+  const clearFilters = () => { setFilter('all'); setStatus('all'); setQuery(''); };
 
   return (
     <div className="pt-32 pb-20 bg-white dark:bg-[#050505] transition-colors duration-300">
@@ -144,6 +155,30 @@ const Products: React.FC = () => {
         </div>
 
         <CategoryFilter activeFilter={filter} onFilterChange={setFilter} />
+
+        <div className="mb-8 flex flex-col sm:flex-row gap-3">
+          <label className="relative flex-1">
+            <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 pointer-events-none" />
+            <input type="search" value={query} onChange={e => setQuery(e.target.value)}
+              aria-label={t({tr:'Ürün ara',en:'Search products',ru:'Поиск продуктов'})}
+              placeholder={t({tr:'Ürün, teknoloji veya kullanım alanı ara',en:'Search products, technology or use cases',ru:'Поиск продуктов, технологий и задач'})}
+              className="w-full rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#0a0a0a] px-12 py-4 text-sm focus:outline-none focus:border-cyan-500" />
+          </label>
+          <select value={status} onChange={e => setStatus(e.target.value as ProductStatus | 'all')}
+            aria-label={t({tr:'Ürün aşaması',en:'Product stage',ru:'Этап продукта'})}
+            className="rounded-2xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#0a0a0a] px-4 py-4 text-sm">
+            <option value="all">{t({tr:'Tüm aşamalar',en:'All stages',ru:'Все этапы'})}</option>
+            {(Object.keys(STATUS_LABELS) as ProductStatus[]).map(s => <option key={s} value={s}>{t(STATUS_LABELS[s])}</option>)}
+          </select>
+          <button type="button" onClick={clearFilters} className="rounded-2xl border border-black/10 dark:border-white/10 px-4 py-4 text-sm inline-flex items-center justify-center gap-2 hover:border-cyan-500">
+            <X className="w-4 h-4" /> {t({tr:'Temizle',en:'Reset',ru:'Сбросить'})}
+          </button>
+        </div>
+        <p className="text-sm text-zinc-500 mb-8" role="status" aria-live="polite">{filteredProducts.length} / {PRODUCTS.length} {t({tr:'ürün',en:'products',ru:'продуктов'})}</p>
+        {filteredProducts.length === 0 && <div className="mb-16 p-10 rounded-3xl border border-dashed border-black/10 dark:border-white/10 text-center">
+          <p className="text-zinc-500">{t({tr:'Filtrelere uyan ürün bulunamadı.',en:'No products match your filters.',ru:'Нет продуктов, подходящих под фильтры.'})}</p>
+          <button onClick={clearFilters} className="mt-4 text-cyan-500 font-bold">{t({tr:'Filtreleri temizle',en:'Clear filters',ru:'Очистить фильтры'})}</button>
+        </div>}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-32">
           <AnimatePresence mode="popLayout">
