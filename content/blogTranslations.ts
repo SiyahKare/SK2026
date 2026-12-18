@@ -85,6 +85,14 @@ export const TRANSLATIONS: Record<string, { en: PostCopy; ru: PostCopy }> = {
       tags: ['Trendyol', 'Customer questions', 'E-commerce'],
       body: [
         { type: 'p', text: 'Someone who presses "Ask the Seller" on a product page is usually very close to buying: they want to know the size, the delivery time or whether the item is genuine. Finding the same product from another seller while they wait takes seconds. Most sellers guess their response time; this post shows how to measure it instead.' },
+        { type: 'h2', text: 'First, the rules: how much time does Trendyol give you?' },
+        { type: 'ul', items: [
+          'According to Trendyol\'s developer documentation, a question not answered within 3 business days is closed as "unanswered" and can no longer be answered.',
+          'According to the seller-facing "Customer Questions Feature Rules", questions should be answered within 24 hours. If not, a reminder email is sent and 24 more hours are given, 48 hours in total. Late answers hurt your seller score.',
+          'Holding replies such as "we will get back to you shortly" do not stop the clock; you need to answer the question itself.',
+          'Answers may not contain contact details (phone, email, website, links) or advertising. Answers with banned words are rejected, and repeated rejections close the question permanently.',
+        ] },
+        { type: 'note', text: 'Rules can change over time; check the current text in your seller panel. To protect your score, aim for 24 hours and treat 3 business days as the absolute limit.' },
         { type: 'h2', text: 'Which numbers should you look at?' },
         { type: 'ul', items: [
           'Median response time: half of the questions were answered faster than this, half slower. A few extreme cases distort the average; they do not distort the median.',
@@ -116,6 +124,14 @@ export const TRANSLATIONS: Record<string, { en: PostCopy; ru: PostCopy }> = {
       tags: ['Trendyol', 'Вопросы покупателей', 'E-commerce'],
       body: [
         { type: 'p', text: 'Тот, кто нажимает «Спросить продавца» на странице товара, обычно уже почти готов купить: хочет уточнить размер, срок доставки или оригинальность. Пока он ждёт ответа, найти тот же товар у другого продавца — дело нескольких секунд. Большинство продавцов оценивают своё время ответа на глаз; в этой статье — как его измерить.' },
+        { type: 'h2', text: 'Сначала правила: сколько времени даёт Trendyol?' },
+        { type: 'ul', items: [
+          'Согласно документации Trendyol для разработчиков, вопрос без ответа в течение 3 рабочих дней закрывается как «без ответа», и ответить на него больше нельзя.',
+          'Согласно «Правилам функции вопросов покупателей» для продавцов, на вопросы нужно отвечать в течение 24 часов. Если ответа нет, приходит письмо-напоминание и даётся ещё 24 часа — всего 48 часов. Поздние ответы снижают рейтинг продавца.',
+          'Промежуточные ответы вроде «скоро ответим» не останавливают отсчёт: нужно ответить на сам вопрос.',
+          'В ответах нельзя указывать контакты (телефон, e-mail, сайт, ссылки) и размещать рекламу. Ответ с запрещёнными словами отклоняется, а после повторных отклонений вопрос закрывается навсегда.',
+        ] },
+        { type: 'note', text: 'Правила могут меняться — сверяйтесь с актуальным текстом в панели продавца. Чтобы сохранить рейтинг, ориентируйтесь на 24 часа, а 3 рабочих дня считайте абсолютным пределом.' },
         { type: 'h2', text: 'На какие цифры смотреть?' },
         { type: 'ul', items: [
           'Медианное время ответа: половина вопросов получила ответ быстрее, половина — медленнее. Несколько крайних случаев искажают среднее, но не медиану.',

@@ -120,7 +120,7 @@ function postJsonLd(post: (typeof POSTS)[number], lang: BlogLang = 'tr') {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
     inLanguage: lang,
     keywords: post.tags.join(', '),
     mainEntityOfPage: blogUrl(post.slug, lang),

@@ -15,6 +15,7 @@ export interface BlogPost {
   title: string;
   description: string;
   date: string; // YYYY-MM-DD
+  updated?: string; // YYYY-MM-DD, içerik sonradan güncellendiyse
   readMinutes: number;
   tags: string[];
   product?: string; // ilgili ürünün slug'ı (constants.tsx)
@@ -71,11 +72,20 @@ export const POSTS: BlogPost[] = [
     title: 'Trendyol\'da müşteri sorularına ne kadar hızlı cevap veriyorsunuz? Ölçmenin 3 yolu',
     description: 'Trendyol mağazanızda "Satıcıya Sor" sorularına cevap sürenizi nasıl ölçersiniz? Elle örnekleme, panel takibi ve API ile otomatik rapor; hangi rakamlara bakmalısınız.',
     date: '2026-12-19',
-    readMinutes: 5,
+    updated: '2026-12-19',
+    readMinutes: 6,
     tags: ['Trendyol', 'Müşteri soruları', 'E-ticaret'],
     product: 'sorupilot',
     body: [
       { type: 'p', text: 'Ürün sayfasında "Satıcıya Sor" butonuna basan biri genelde satın almaya çok yakındır: bedenini, kargosunu ya da orijinal olup olmadığını öğrenmek ister. Cevap gelene kadar aynı ürünü başka bir satıcıda bulması ise birkaç saniye sürer. Çoğu satıcı cevap süresini tahmin eder; bu yazıda tahmin yerine nasıl ölçeceğinizi anlatıyoruz.' },
+      { type: 'h2', text: 'Önce kurallar: Trendyol ne kadar süre tanıyor?' },
+      { type: 'ul', items: [
+        'Trendyol\'un geliştirici dokümanına göre 3 iş günü içinde cevaplanmayan soru "cevaplanmadı" olarak kapanır ve bir daha cevaplanamaz.',
+        'Satıcılara yönelik "Müşteri Soruları Özelliği Kuralları"na göre sorular 24 saat içinde cevaplanmalıdır. Cevaplanmazsa hatırlatma e-postası gelir ve 24 saat ek süre verilir; toplam süre 48 saattir. Geç cevap satıcı puanını olumsuz etkiler.',
+        '"En kısa sürede dönüş yapacağız" gibi ara cevaplar süreyi durdurmaz; sorunun kendisini cevaplamanız gerekir.',
+        'Cevaplarda telefon, e-posta, web sitesi, link gibi iletişim bilgisi ya da reklam olamaz. Yasaklı kelime içeren cevap reddedilir; tekrarlanan redlerde soru kalıcı olarak kapanır.',
+      ] },
+      { type: 'note', text: 'Kurallar zaman içinde değişebilir. Güncel metni satıcı panelinizden kontrol edin. Puanınızı korumak için 24 saati hedef, 3 iş gününü mutlak son sınır olarak düşünün.' },
       { type: 'h2', text: 'Hangi rakamlara bakmalısınız?' },
       { type: 'ul', items: [
         'Ortanca (medyan) cevap süresi: Soruların yarısı bu süreden kısa, yarısı uzun sürede cevaplanmıştır. Birkaç uç değer ortalamayı bozar; medyan bozmaz.',
