@@ -16,7 +16,7 @@ const Navbar: React.FC = () => {
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   // Statik /blog/... ve /products/... sayfalarında hash boştur; bölümü adresten çıkar.
-  const pathSection = window.location.pathname.match(/^\/(blog|products)\//)?.[1];
+  const pathSection = window.location.pathname.match(/^(?:\/(?:en|ru))?\/(blog|products)\//)?.[1];
   const currentPath = window.location.hash || (pathSection ? `#/${pathSection}` : '#/');
 
   // Keyboard shortcut for search

@@ -5,7 +5,7 @@ import { PRODUCTS, LAB_GROUPS } from '../constants.tsx';
 import { ArrowRight, Bot, Activity, Zap, Globe, Cpu, Layers, FlaskConical, ExternalLink, Github, Send, MessageCircle } from 'lucide-react';
 import { CONTACT } from '../content/contact';
 import { FOCUS } from '../content/focus';
-import { POSTS, postUrl } from '../content/blog';
+import { POSTS, postUrl, localizePost, type BlogLang } from '../content/blog';
 import { STATUS_LABELS } from './Products';
 import { featured } from '../content/featured';
 import SoruPilotFlow from '../components/SoruPilotFlow';
@@ -116,7 +116,7 @@ const HeroBackground = () => {
 };
 
 const Home: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { scrollY } = useScroll();
   const yHero = useTransform(scrollY, [0, 500], [0, -100]);
   const opacityHero = useTransform(scrollY, [0, 400], [1, 0]);
@@ -401,8 +401,8 @@ const Home: React.FC = () => {
             <a href="#/blog" className="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-bold">{t({ tr: 'Tüm yazılar', en: 'All posts', ru: 'Все статьи' })} <ArrowRight className="w-4 h-4" /></a>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
-            {[...POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).map(post => (
-              <a key={post.slug} href={postUrl(post.slug)} className="group p-8 rounded-3xl border border-black/10 dark:border-white/10 bg-zinc-50 dark:bg-[#0a0a0a] hover:border-cyan-500/50 transition-all">
+            {[...POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).map(p => localizePost(p, language as BlogLang)).map(post => (
+              <a key={post.slug} href={postUrl(post.slug, language as BlogLang)} className="group p-8 rounded-3xl border border-black/10 dark:border-white/10 bg-zinc-50 dark:bg-[#0a0a0a] hover:border-cyan-500/50 transition-all">
                 <div className="text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-400 mb-3">{post.tags[0]}</div>
                 <h3 className="text-xl font-bold mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">{post.title}</h3>
                 <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-3">{post.description}</p>

@@ -13,6 +13,9 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(() => {
+    // /en/... ve /ru/... adresleri dili belirler (blogun dile özel sayfaları).
+    const fromPath = window.location.pathname.match(/^\/(en|ru)(\/|$)/)?.[1] as Language | undefined;
+    if (fromPath) return fromPath;
     const saved = localStorage.getItem('sk-lang');
     return (saved as Language) || 'tr';
   });

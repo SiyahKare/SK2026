@@ -21,6 +21,10 @@ export interface BlogPost {
   body: BlogBlock[];
 }
 
+import { TRANSLATIONS } from './blogTranslations';
+
+export type BlogLang = 'tr' | 'en' | 'ru';
+export const BLOG_LANGS: BlogLang[] = ['tr', 'en', 'ru'];
 export const BLOG_AUTHOR = 'Onur Bulut Mutlu';
 
 export const POSTS: BlogPost[] = [
@@ -169,4 +173,19 @@ export const POSTS: BlogPost[] = [
   },
 ];
 
-export const postUrl = (slug: string) => `/blog/${slug}/`;
+const prefix = (lang: BlogLang) => (lang === 'tr' ? '' : `/${lang}`);
+export const postUrl = (slug: string, lang: BlogLang = 'tr') => `${prefix(lang)}/blog/${slug}/`;
+export const blogIndexUrl = (lang: BlogLang = 'tr') => `${prefix(lang)}/blog/`;
+
+/** Yazının istenen dildeki başlık, açıklama, etiket ve gövdesi (çeviri yoksa Türkçe). */
+export function localizePost(post: BlogPost, lang: BlogLang): BlogPost {
+  if (lang === 'tr') return post;
+  const copy = TRANSLATIONS[post.slug]?.[lang];
+  return copy ? { ...post, ...copy } : post;
+}
+
+/** /en/... ve /ru/... adreslerinden dili çıkarır. */
+export const langFromPath = (pathname: string): BlogLang | null => {
+  const m = pathname.match(/^\/(en|ru)(\/|$)/);
+  return m ? (m[1] as BlogLang) : null;
+};

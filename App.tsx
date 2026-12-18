@@ -16,12 +16,12 @@ import { ThemeProvider } from './context/ThemeContext';
 
 const App: React.FC = () => {
   const [currentRoute, setCurrentRoute] = useState<string>(() => {
-    return window.location.hash.slice(1) || window.location.pathname.replace(/\/$/, '') || '/';
+    return window.location.hash.slice(1) || window.location.pathname.replace(/^\/(en|ru)(?=\/)/, '').replace(/\/$/, '') || '/';
   });
 
   useEffect(() => {
     const handleHashChange = () => {
-      setCurrentRoute(window.location.hash.slice(1) || window.location.pathname.replace(/\/$/, '') || '/');
+      setCurrentRoute(window.location.hash.slice(1) || window.location.pathname.replace(/^\/(en|ru)(?=\/)/, '').replace(/\/$/, '') || '/');
       window.scrollTo(0, 0);
     };
     window.addEventListener('hashchange', handleHashChange);

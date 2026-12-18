@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { BLOG_AUTHOR, POSTS, postUrl, type BlogBlock } from '../content/blog';
+import { BLOG_AUTHOR, POSTS, postUrl, blogIndexUrl, localizePost, type BlogBlock, type BlogLang } from '../content/blog';
 import { PRODUCTS } from '../constants.tsx';
-import { formatDate } from './Blog';
+import { formatDate, MIN_LABEL } from './Blog';
 
 const Block: React.FC<{ block: BlogBlock }> = ({ block }) => {
   switch (block.type) {
@@ -27,8 +27,10 @@ const Block: React.FC<{ block: BlogBlock }> = ({ block }) => {
 };
 
 const BlogPost: React.FC<{ slug: string }> = ({ slug }) => {
-  const { t } = useLanguage();
-  const post = POSTS.find(p => p.slug === slug);
+  const { t, language } = useLanguage();
+  const lang = language as BlogLang;
+  const base = POSTS.find(p => p.slug === slug);
+  const post = base ? localizePost(base, lang) : undefined;
   useEffect(() => { if (post) document.title = post.title + ' | SiyahKare Blog'; }, [post]);
   if (!post) {
     return (
@@ -39,14 +41,14 @@ const BlogPost: React.FC<{ slug: string }> = ({ slug }) => {
     );
   }
   const product = post.product ? PRODUCTS.find(p => p.slug === post.product) : undefined;
-  const others = POSTS.filter(p => p.slug !== post.slug).slice(0, 3);
+  const others = POSTS.filter(p => p.slug !== post.slug).slice(0, 3).map(p => localizePost(p, lang));
   return (
     <article className="pt-32 pb-24">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <a href="#/blog" className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-cyan-500 mb-10"><ArrowLeft className="w-4 h-4" />Blog</a>
+        <a href={blogIndexUrl(lang)} className="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-cyan-500 mb-10"><ArrowLeft className="w-4 h-4" />Blog</a>
         <div className="flex flex-wrap items-center gap-3 text-sm text-zinc-500 mb-5">
-          <span>{formatDate(post.date)}</span>
-          <span className="flex items-center gap-1"><Clock className="w-4 h-4" />{post.readMinutes} dk okuma</span>
+          <span>{formatDate(post.date, lang)}</span>
+          <span className="flex items-center gap-1"><Clock className="w-4 h-4" />{post.readMinutes} {MIN_LABEL[lang]}</span>
           <span>· {BLOG_AUTHOR}</span>
         </div>
         <h1 className="text-4xl md:text-5xl font-bold tracking-tight leading-tight mb-6">{post.title}</h1>
@@ -63,7 +65,7 @@ const BlogPost: React.FC<{ slug: string }> = ({ slug }) => {
             <h2 className="text-xl font-bold mb-6">{t({ tr: 'Diğer yazılar', en: 'More posts', ru: 'Другие статьи' })}</h2>
             <ul className="space-y-4">
               {others.map(o => (
-                <li key={o.slug}><a href={postUrl(o.slug)} className="text-lg font-semibold hover:text-cyan-500 transition-colors">{o.title}</a></li>
+                <li key={o.slug}><a href={postUrl(o.slug, lang)} className="text-lg font-semibold hover:text-cyan-500 transition-colors">{o.title}</a></li>
               ))}
             </ul>
           </div>

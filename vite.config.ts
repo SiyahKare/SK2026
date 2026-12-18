@@ -6,7 +6,7 @@ import { featured } from './content/featured';
 import { exampleLabels, productExamples } from './content/productExamples';
 import { CONTACT } from './content/contact';
 import { FOCUS } from './content/focus';
-import { BLOG_AUTHOR, POSTS, type BlogBlock } from './content/blog';
+import { BLOG_AUTHOR, BLOG_LANGS, POSTS, localizePost, postUrl as postPath, blogIndexUrl, type BlogBlock, type BlogLang } from './content/blog';
 
 const SITE = 'https://www.siyahkare.com';
 const productUrl = (slug: string) => SITE + '/products/' + slug + '/';
@@ -83,8 +83,8 @@ function llmsTxt() {
     ...FOCUS.map(f => `- ${f.title.en}: ${f.text.en}`),
     '', '## Products', '',
     ...PRODUCTS.map(p => `- [${p.name}](${productUrl(p.slug)}) (${p.status}): ${p.description.en}${p.demoUrl ? ` Site: ${p.demoUrl}` : ''}`),
-    '', '## Blog (Turkish)', '',
-    ...[...POSTS].sort((a, b) => b.date.localeCompare(a.date)).map(p => `- [${p.title}](${blogUrl(p.slug)}): ${p.description}`),
+    '', '## Blog (Turkish originals; English at /en/blog/, Russian at /ru/blog/)', '',
+    ...[...POSTS].sort((a, b) => b.date.localeCompare(a.date)).map(p => localizePost(p, 'en')).map(p => `- [${p.title}](${blogUrl(p.slug, 'en')}): ${p.description}`),
     '', '## Not offered', '',
     '- No investment advice, token sale or return promises. Crypto work is research and prototypes.',
     '',
@@ -92,7 +92,15 @@ function llmsTxt() {
   return lines.join('\n');
 }
 
-const blogUrl = (slug?: string) => SITE + '/blog/' + (slug ? slug + '/' : '');
+const blogUrl = (slug?: string, lang: BlogLang = 'tr') => SITE + (slug ? postPath(slug, lang) : blogIndexUrl(lang));
+const BLOG_UI: Record<BlogLang, { title: string; intro: string; others: string; min: string; locale: string }> = {
+  tr: { title: 'SiyahKare Blog', intro: 'Trendyol, Telegram ve yapay zekâ asistanları üzerine pratik rehberler.', others: 'Diğer yazılar', min: 'dk', locale: 'tr_TR' },
+  en: { title: 'SiyahKare Blog', intro: 'Practical guides on Trendyol, Telegram and AI assistants.', others: 'More posts', min: 'min', locale: 'en_GB' },
+  ru: { title: 'Блог SiyahKare', intro: 'Практические руководства по Trendyol, Telegram и ИИ-ассистентам.', others: 'Другие статьи', min: 'мин', locale: 'ru_RU' },
+};
+const hreflang = (urlFor: (lang: BlogLang) => string) =>
+  BLOG_LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${urlFor(l)}">`).join('') +
+  `<link rel="alternate" hreflang="x-default" href="${urlFor('tr')}">`;
 
 function blockHtml(b: BlogBlock): string {
   switch (b.type) {
@@ -105,7 +113,7 @@ function blockHtml(b: BlogBlock): string {
   }
 }
 
-function postJsonLd(post: (typeof POSTS)[number]) {
+function postJsonLd(post: (typeof POSTS)[number], lang: BlogLang = 'tr') {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -113,9 +121,9 @@ function postJsonLd(post: (typeof POSTS)[number]) {
     description: post.description,
     datePublished: post.date,
     dateModified: post.date,
-    inLanguage: 'tr',
+    inLanguage: lang,
     keywords: post.tags.join(', '),
-    mainEntityOfPage: blogUrl(post.slug),
+    mainEntityOfPage: blogUrl(post.slug, lang),
     author: { '@type': 'Person', name: BLOG_AUTHOR, url: CONTACT.linkedin },
     publisher: { '@id': SITE + '/#org' },
     image: 'https://siyahkare.com/og.png',
@@ -169,18 +177,29 @@ function productPages(): Plugin {
           .replace(/(<link rel="canonical" href=")[^"]*/, (_, prefix) => prefix + url)
           .replace('</head>', () => extraHead + '\n</head>');
         const posts = [...POSTS].sort((a, b) => b.date.localeCompare(a.date));
-        const listBody = '<h1>SiyahKare Blog</h1><p>Trendyol, Telegram ve yapay zekâ asistanları üzerine pratik rehberler.</p><ul>' +
-          posts.map(p => `<li><a href="/blog/${p.slug}/">${escapeHtml(p.title)}</a> (${p.date}) — ${escapeHtml(p.description)}</li>`).join('') + '</ul><a href="/">SiyahKare</a>';
-        this.emitFile({ type: 'asset', fileName: 'blog/index.html', source: page(listBody, blogUrl(), 'Blog | SiyahKare', escapeHtml('Trendyol, Telegram ve yapay zekâ asistanları üzerine pratik rehberler.')) });
-        for (const post of posts) {
-          const others = posts.filter(o => o.slug !== post.slug).map(o => `<li><a href="/blog/${o.slug}/">${escapeHtml(o.title)}</a></li>`).join('');
-          const body = `<article><h1>${escapeHtml(post.title)}</h1><p><time datetime="${post.date}">${post.date}</time> · ${escapeHtml(BLOG_AUTHOR)} · ${post.readMinutes} dk</p><p>${escapeHtml(post.description)}</p>` +
-            post.body.map(blockHtml).join('') + `</article><nav><h2>Diğer yazılar</h2><ul>${others}</ul><a href="/blog/">Blog</a> · <a href="/">SiyahKare</a></nav>`;
-          const source = page(body, blogUrl(post.slug), escapeHtml(post.title + ' | SiyahKare Blog'), escapeHtml(post.description), postJsonLd(post))
-            .replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">');
-          this.emitFile({ type: 'asset', fileName: `blog/${post.slug}/index.html`, source });
+        const blogUrls: string[] = [];
+        for (const lang of BLOG_LANGS) {
+          const ui = BLOG_UI[lang];
+          const local = posts.map(p => localizePost(p, lang));
+          const withLang = (html: string) => html.replace('<html lang="tr">', `<html lang="${lang}">`)
+            .replace('<meta property="og:site_name" content="SiyahKare">', `<meta property="og:site_name" content="SiyahKare"><meta property="og:locale" content="${ui.locale}">`);
+          const listBody = `<h1>${escapeHtml(ui.title)}</h1><p>${escapeHtml(ui.intro)}</p><ul>` +
+            local.map(p => `<li><a href="${postPath(p.slug, lang)}">${escapeHtml(p.title)}</a> (${p.date}) — ${escapeHtml(p.description)}</li>`).join('') + '</ul><a href="/">SiyahKare</a>';
+          const indexFile = (lang === 'tr' ? '' : lang + '/') + 'blog/index.html';
+          this.emitFile({ type: 'asset', fileName: indexFile, source: withLang(page(listBody, blogUrl(undefined, lang), escapeHtml(ui.title), escapeHtml(ui.intro), hreflang(l => blogUrl(undefined, l)))) });
+          blogUrls.push(blogUrl(undefined, lang));
+          for (const post of local) {
+            const others = local.filter(o => o.slug !== post.slug).map(o => `<li><a href="${postPath(o.slug, lang)}">${escapeHtml(o.title)}</a></li>`).join('');
+            const body = `<article><h1>${escapeHtml(post.title)}</h1><p><time datetime="${post.date}">${post.date}</time> · ${escapeHtml(BLOG_AUTHOR)} · ${post.readMinutes} ${ui.min}</p><p>${escapeHtml(post.description)}</p>` +
+              post.body.map(blockHtml).join('') + `</article><nav><h2>${escapeHtml(ui.others)}</h2><ul>${others}</ul><a href="${blogIndexUrl(lang)}">Blog</a> · <a href="/">SiyahKare</a></nav>`;
+            const source = withLang(page(body, blogUrl(post.slug, lang), escapeHtml(post.title + ' | SiyahKare Blog'), escapeHtml(post.description),
+              postJsonLd(post, lang) + hreflang(l => blogUrl(post.slug, l))))
+              .replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">');
+            this.emitFile({ type: 'asset', fileName: postPath(post.slug, lang).slice(1) + 'index.html', source });
+            blogUrls.push(blogUrl(post.slug, lang));
+          }
         }
-        const urls = [SITE + '/', ...PRODUCTS.map(product => productUrl(product.slug)), blogUrl(), ...posts.map(p => blogUrl(p.slug))];
+        const urls = [SITE + '/', ...PRODUCTS.map(product => productUrl(product.slug)), ...blogUrls];
         const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
           urls.map(url => '<url><loc>' + escapeHtml(url) + '</loc></url>').join('') + '</urlset>';
         if (!bundle['sitemap.xml']) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap });
