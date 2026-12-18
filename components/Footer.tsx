@@ -32,9 +32,9 @@ const Footer: React.FC = () => {
             </h3>
             <p className="text-zinc-600 dark:text-zinc-500 max-w-sm mb-8">
               {t({
-                en: 'AI assistants and Telegram products that help businesses answer customers and sell.',
-                tr: 'İşletmelerin müşteriye cevap vermesine ve satış yapmasına yardım eden yapay zekâ asistanları ve Telegram ürünleri.',
-                ru: 'ИИ-ассистенты и продукты для Telegram, которые помогают бизнесу отвечать клиентам и продавать.'
+                en: 'AI models, intelligent software and decentralized systems.',
+                tr: 'Yapay zekâ modelleri, akıllı yazılımlar ve merkeziyetsiz sistemler.',
+                ru: 'Модели ИИ, интеллектуальное ПО и децентрализованные системы.'
               })}
             </p>
             <div className="flex flex-wrap gap-4">

@@ -23,6 +23,401 @@ const spec = (en: string, tr: string, ru: string, value: string) => ({ label: { 
 // Bu liste github.com/onurmutlu ve github.com/SiyahKare ana sayfalarıyla aynı tutulur.
 export const PRODUCTS: Product[] = [
 {
+  "id": "growth-engine",
+  "name": "SiyahKare Growth Engine",
+  "slug": "growth-engine",
+  "category": "growth",
+  "icon": "Activity",
+  "status": "prototype",
+  "description": {
+    "tr": "AI destekli pazarlama, CRM ve satış operasyonları için tek kontrol paneli.",
+    "en": "Unified workspace for AI-assisted marketing, CRM and sales operations.",
+    "ru": "Единая панель для маркетинга с ИИ, CRM и продаж."
+  },
+  "longDescription": {
+    "tr": "Alpha geliştirme programı; potansiyel müşteri takibi, kampanya yönetimi ve SEO/GEO analitiği. Dış mesajlar ve ücretli işlemler operatör onayına bağlıdır.",
+    "en": "Alpha program covering lead tracking, campaigns and SEO/GEO analytics. External messaging and paid actions require operator approval.",
+    "ru": "Альфа-версия для учёта лидов, кампаний и SEO/GEO-аналитики. Внешние сообщения и платные действия требуют одобрения оператора."
+  },
+  "features": {
+    "tr": [
+      "CRM ve satış takibi",
+      "Kampanya yönetimi",
+      "SEO / GEO analiz modülleri"
+    ],
+    "en": [
+      "CRM and sales tracking",
+      "Campaign management",
+      "SEO / GEO analytics modules"
+    ],
+    "ru": [
+      "CRM и воронка продаж",
+      "Управление кампаниями",
+      "Модули SEO/GEO-аналитики"
+    ]
+  },
+  "stack": [
+    "CRM",
+    "SEO",
+    "GEO"
+  ],
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Prototype / Alpha"
+    }
+  ]
+},
+{
+  "id": "answerrank",
+  "name": "AnswerRank AI",
+  "slug": "answerrank",
+  "category": "growth",
+  "icon": "Activity",
+  "status": "prototype",
+  "description": {
+    "tr": "AI arama görünürlüğünü kaynak ve kanıt odaklı ölçen denetim platformu.",
+    "en": "Evidence-first auditing for AI search visibility.",
+    "ru": "Платформа аудита видимости в ИИ-поиске с проверяемыми источниками."
+  },
+  "longDescription": {
+    "tr": "MVP; sorgu bazlı marka görünürlüğü, alıntı kaynakları ve iyileştirme önerileri. Sağlayıcı kapsamı ve üretim erişimi doğrulama aşamasındadır.",
+    "en": "MVP for query-level brand visibility, citation evidence and improvement opportunities. Provider coverage and production access remain under validation.",
+    "ru": "MVP для оценки видимости бренда по запросам, ссылок на источники и рекомендаций. Покрытие провайдеров и доступ к рабочей версии проверяются."
+  },
+  "features": {
+    "tr": [
+      "Sorgu bazlı görünürlük",
+      "Kaynak ve alıntı kanıtları",
+      "Denetim raporları"
+    ],
+    "en": [
+      "Query-level visibility",
+      "Citation evidence",
+      "Audit reports"
+    ],
+    "ru": [
+      "Видимость по запросам",
+      "Проверка источников",
+      "Отчёты аудита"
+    ]
+  },
+  "stack": [
+    "AI Search",
+    "GEO",
+    "Evidence"
+  ],
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Prototype / Alpha"
+    }
+  ]
+},
+{
+  "id": "vibeshield",
+  "name": "VibeShield",
+  "slug": "vibeshield",
+  "category": "security",
+  "icon": "ShieldCheck",
+  "status": "prototype",
+  "description": {
+    "tr": "AI destekli kod güvenliği ve risk analizi için geliştirilen SaaS.",
+    "en": "AI-assisted code security and risk analysis SaaS in development.",
+    "ru": "Разрабатываемый SaaS для анализа безопасности кода и рисков с ИИ."
+  },
+  "longDescription": {
+    "tr": "Prototip; güvenlik bulgularının önceliklendirilmesi ve düzeltme önerileri hedeflenir. Özel güvenlik modeli araştırma planındadır; güvenlik garantisi verilmez.",
+    "en": "Prototype targeting prioritized findings and remediation suggestions. A dedicated security model is on the research roadmap; no security guarantee is implied.",
+    "ru": "Прототип для приоритизации рисков и рекомендаций по устранению. Специализированная модель планируется; гарантия безопасности не предоставляется."
+  },
+  "features": {
+    "tr": [
+      "Kod risk analizi",
+      "Bulguları önceliklendirme",
+      "Düzeltme önerileri"
+    ],
+    "en": [
+      "Code risk analysis",
+      "Finding prioritization",
+      "Remediation suggestions"
+    ],
+    "ru": [
+      "Анализ рисков кода",
+      "Приоритизация находок",
+      "Рекомендации по устранению"
+    ]
+  },
+  "stack": [
+    "AI Security",
+    "Code Analysis"
+  ],
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Prototype / Alpha"
+    }
+  ],
+  "repoUrl": "https://github.com/onurmutlu/vibeshield"
+},
+{
+  "id": "contractdelta",
+  "name": "ContractDelta",
+  "slug": "contractdelta",
+  "category": "security",
+  "icon": "Layers",
+  "status": "prototype",
+  "description": {
+    "tr": "Sözleşme sürümlerini karşılaştırma ve değişiklik analizi prototipi.",
+    "en": "Prototype for contract version comparison and change analysis.",
+    "ru": "Прототип сравнения версий договоров и анализа изменений."
+  },
+  "longDescription": {
+    "tr": "Sözleşme metinlerindeki değişiklikleri görünür kılmayı ve insan incelemesini desteklemeyi hedefler; hukuki görüş sunmaz. Şu an showcase aşamasındadır.",
+    "en": "Designed to surface contractual changes and support human review; not legal advice. Currently at showcase stage.",
+    "ru": "Помогает выявлять изменения в договорах и поддерживать проверку специалистом; не является юридической консультацией. Стадия демонстрации."
+  },
+  "features": {
+    "tr": [
+      "Sürüm farkları",
+      "Madde bazlı inceleme",
+      "İnsan onayı"
+    ],
+    "en": [
+      "Version differences",
+      "Clause-level review",
+      "Human review"
+    ],
+    "ru": [
+      "Различия версий",
+      "Анализ пунктов",
+      "Проверка человеком"
+    ]
+  },
+  "stack": [
+    "Document AI",
+    "Diff"
+  ],
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Prototype / Alpha"
+    }
+  ]
+},
+{
+  "id": "stablerecon",
+  "name": "StableRecon",
+  "slug": "stablerecon",
+  "category": "crypto",
+  "icon": "Layers",
+  "status": "prototype",
+  "description": {
+    "tr": "Stablecoin işlemleri ve finansal kayıtların mutabakatı için ürün prototipi.",
+    "en": "Product prototype for stablecoin and financial-record reconciliation.",
+    "ru": "Прототип сверки операций со стейблкоинами и финансовых записей."
+  },
+  "longDescription": {
+    "tr": "Zincir üstü hareketler ile işlem kayıtlarını eşleştirmeyi ve tutarsızlıkları incelemeyi hedefleyen showcase; üretim entegrasyonları henüz doğrulanmadı.",
+    "en": "Showcase targeting reconciliation of on-chain transfers with transaction records and review of discrepancies; production integrations are not yet verified.",
+    "ru": "Демонстрация сверки ончейн-переводов с учётными записями и анализа расхождений; рабочие интеграции не подтверждены."
+  },
+  "features": {
+    "tr": [
+      "İşlem eşleştirme",
+      "Tutarsızlık analizi",
+      "Mutabakat raporları"
+    ],
+    "en": [
+      "Transaction matching",
+      "Discrepancy analysis",
+      "Reconciliation reports"
+    ],
+    "ru": [
+      "Сопоставление операций",
+      "Анализ расхождений",
+      "Отчёты сверки"
+    ]
+  },
+  "stack": [
+    "Stablecoins",
+    "Reconciliation"
+  ],
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Prototype / Alpha"
+    }
+  ]
+},
+{
+  "id": "agentledger",
+  "name": "AgentLedger",
+  "slug": "agentledger",
+  "category": "security",
+  "icon": "Layers",
+  "status": "prototype",
+  "description": {
+    "tr": "AI ajanlarının işlem ve karar izlerini denetlenebilir hale getirmek için prototip.",
+    "en": "Prototype for auditable AI-agent actions and decision trails.",
+    "ru": "Прототип аудита действий и журналов решений ИИ-агентов."
+  },
+  "longDescription": {
+    "tr": "Ajan yürütmelerinin olay bazlı kaydı, maliyet ve onay izleri için showcase; üretim uyumluluğu ve bağlayıcı denetim iddiaları doğrulanmadı.",
+    "en": "Showcase for event logs, cost and approval trails for agent runs; production compliance and formal audit claims are not verified.",
+    "ru": "Демонстрация журналов событий, затрат и согласований запусков агентов; соответствие нормативам не подтверждено."
+  },
+  "features": {
+    "tr": [
+      "Ajan olay kayıtları",
+      "Kullanım ve maliyet görünürlüğü",
+      "Onay izleri"
+    ],
+    "en": [
+      "Agent event logs",
+      "Usage and cost visibility",
+      "Approval trails"
+    ],
+    "ru": [
+      "Журналы событий",
+      "Видимость затрат и использования",
+      "Журналы согласований"
+    ]
+  },
+  "stack": [
+    "AI Agents",
+    "Audit Trail"
+  ],
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Prototype / Alpha"
+    }
+  ]
+},
+{
+  "id": "tahsilatai",
+  "name": "TahsilatAI",
+  "slug": "tahsilatai",
+  "category": "web",
+  "icon": "Activity",
+  "status": "concept",
+  "description": {
+    "tr": "Alacak takibi ve tahsilat iş akışları için AI destekli ürün araştırması.",
+    "en": "AI-assisted receivables and collections workflow research.",
+    "ru": "Исследование ИИ-инструментов для учёта дебиторской задолженности."
+  },
+  "longDescription": {
+    "tr": "Ürün keşfi aşamasında; gecikmiş ödemelerin takibi, önceliklendirme ve insan onaylı hatırlatma taslakları araştırılıyor.",
+    "en": "Product discovery exploring overdue payments, prioritization and human-approved reminder drafts.",
+    "ru": "Исследуются просроченные платежи, приоритизация и черновики напоминаний с одобрением человека."
+  },
+  "features": {
+    "tr": [
+      "Alacak takibi",
+      "Risk önceliklendirme",
+      "Onaylı hatırlatma taslakları"
+    ],
+    "en": [
+      "Receivables tracking",
+      "Risk prioritization",
+      "Approved reminder drafts"
+    ],
+    "ru": [
+      "Учёт задолженности",
+      "Приоритизация рисков",
+      "Черновики напоминаний"
+    ]
+  },
+  "stack": [
+    "Workflow AI",
+    "Receivables"
+  ],
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Product discovery"
+    }
+  ]
+},
+{
+  "id": "documind",
+  "name": "DocuMind AI",
+  "slug": "documind",
+  "category": "web",
+  "icon": "Bot",
+  "status": "concept",
+  "description": {
+    "tr": "Kurumsal belgeleri arama, özetleme ve kaynaklı yanıtlar için ürün araştırması.",
+    "en": "Product research for enterprise document search, summaries and grounded answers.",
+    "ru": "Исследование продукта для поиска, резюме и ответов по корпоративным документам."
+  },
+  "longDescription": {
+    "tr": "Ürün keşfi aşamasında; belge erişim sınırları, kaynaklı yanıtlar ve bilgi bankası iş akışları araştırılıyor.",
+    "en": "Product discovery exploring document access boundaries, grounded answers and knowledge-base workflows.",
+    "ru": "Исследуются границы доступа к документам, ответы со ссылками и процессы базы знаний."
+  },
+  "features": {
+    "tr": [
+      "Belge arama",
+      "Kaynaklı yanıtlar",
+      "Erişim kontrolü tasarımı"
+    ],
+    "en": [
+      "Document search",
+      "Grounded answers",
+      "Access-control design"
+    ],
+    "ru": [
+      "Поиск документов",
+      "Ответы со ссылками",
+      "Проектирование доступа"
+    ]
+  },
+  "stack": [
+    "Document AI",
+    "RAG"
+  ],
+  "specs": [
+    {
+      "label": {
+        "tr": "Aşama",
+        "en": "Stage",
+        "ru": "Этап"
+      },
+      "value": "Product discovery"
+    }
+  ]
+},
+{
   "id": "modelforge",
   "name": "ModelForge",
   "slug": "modelforge",
@@ -322,7 +717,7 @@ export const PRODUCTS: Product[] = [
   "name": "NovaDEV AI Engineering",
   "slug": "ai-academy",
   "icon": "Globe",
-  "category": "ai",
+  "category": "education",
   "status": "building",
   "description": {
     "tr": "Model özelleştirme, veri hazırlama ve AI deployment için uygulamalı eğitim programı.",
@@ -570,13 +965,14 @@ export const PRODUCTS: Product[] = [
   },
 {
   "id": "nasip-business",
-  "name": "NASİP Business",
+  "repoUrl": "https://github.com/onurmutlu/masa",
+  "name": "MASA+",
   "icon": "Layers",
   "category": "web",
   "description": {
-    "tr": "Küçük işletmeler için QR menü, gel-al sipariş ve müşteri yönetimi platformu.",
-    "en": "QR menus, pickup orders and customer management for small businesses.",
-    "ru": "QR-меню, заказы навынос и управление клиентами малого бизнеса."
+    "tr": "NASİP Business çizgisinden geliştirilen QR menü ve sipariş yönetimi platformu.",
+    "en": "QR menus and order management, evolved from NASİP Business.",
+    "ru": "QR-меню и управление заказами, развитие NASİP Business."
   },
   "longDescription": {
     "tr": "2027 geliştirme programı: işletme paneli, sipariş takibi, QR kampanyaları ve sadakat araçlarını tek SaaS altyapısında birleştirmek. Ödeme entegrasyonları ve pilot kullanım doğrulama aşamasındadır.",
@@ -673,7 +1069,7 @@ export const PRODUCTS: Product[] = [
   "id": "novadev",
   "name": "NovaDEV Academy",
   "icon": "Globe",
-  "category": "web",
+  "category": "education",
   "description": {
     "tr": "Üretim odaklı Python, FastAPI ve backend mühendisliği eğitim programı.",
     "en": "Production-oriented Python, FastAPI and backend engineering curriculum.",
@@ -771,6 +1167,7 @@ export const PRODUCTS: Product[] = [
 },
 {
   "id": "levibot",
+  "demoUrl": "https://levibot.siyahkare.com",
   "name": "LeviBot",
   "icon": "Activity",
   "repoUrl": "https://github.com/SiyahKare/levibot",
@@ -823,6 +1220,7 @@ export const PRODUCTS: Product[] = [
 },
 {
   "id": "seferverse-1789",
+  "demoUrl": "https://seferverse1789.siyahkare.com",
   "name": "SeferVerse 1789",
   "icon": "Layers",
   "repoUrl": "https://github.com/SiyahKare/seferverse-1789",
@@ -875,6 +1273,7 @@ export const PRODUCTS: Product[] = [
 },
 {
   "id": "echo-os",
+  "demoUrl": "https://echo.siyahkare.com",
   "name": "ECHO.OS",
   "category": "ai",
   "icon": "Cpu",
@@ -927,6 +1326,7 @@ export const PRODUCTS: Product[] = [
 },
 {
   "id": "industrial-automation",
+  "demoUrl": "https://otomasyon.siyahkare.com",
   "name": "SiyahKare Industrial",
   "category": "web",
   "icon": "Activity",
@@ -985,13 +1385,7 @@ export const LAB_GROUPS: LabGroup[] = [
     id: 'markets',
     title: { en: 'Markets & data', tr: 'Piyasalar ve veri', ru: 'Рынки и данные' },
     projects: [
-      {
-        name: 'LeviBot',
-        stack: 'LightGBM · Redis Streams · ClickHouse',
-        repoUrl: `${GH}/SiyahKare/levibot`,
-        demoUrl: 'https://levibot.siyahkare.com',
-        description: { en: 'AI trading signals platform with a Telegram Mini App.', tr: 'Telegram Mini App ile çalışan AI alım-satım sinyali platformu.', ru: 'Платформа ИИ-торговых сигналов с Telegram Mini App.' }
-      },
+
       {
         name: 'LeviBet',
         stack: 'PyMC · PostgreSQL',
@@ -1006,12 +1400,7 @@ export const LAB_GROUPS: LabGroup[] = [
         demoUrl: 'https://samiabi.siyahkare.com',
         description: { en: 'Horse racing analysis with tactical pace maps.', tr: 'Taktik tempo haritalarıyla at yarışı analizi.', ru: 'Анализ скачек с тактическими картами темпа.' }
       },
-      {
-        name: 'SOLRADAR',
-        stack: 'Solana · devnet',
-        repoUrl: `${GH}/onurmutlu/solradar`,
-        description: { en: 'Solana token launch and on-chain analysis experiment (devnet only).', tr: 'Solana token çıkarma ve zincir üstü analiz denemesi (yalnızca test ağı).', ru: 'Эксперимент с запуском токена и ончейн-анализом в Solana (только devnet).' }
-      }
+
     ]
   },
   {
@@ -1025,13 +1414,7 @@ export const LAB_GROUPS: LabGroup[] = [
         demoUrl: 'https://pokerverse.siyahkare.com',
         description: { en: "Texas Hold'em with on-chain settlement.", tr: 'Zincir üstü hesaplaşmalı Texas Hold\'em.', ru: 'Техасский холдем с расчётами в блокчейне.' }
       },
-      {
-        name: 'SeferVerse 1789',
-        stack: 'Base',
-        repoUrl: `${GH}/SiyahKare/seferverse-1789`,
-        demoUrl: 'https://seferverse1789.siyahkare.com',
-        description: { en: 'Token, NFT and culture experiment on Base.', tr: "Base üzerinde token, NFT ve kültür denemesi.", ru: 'Эксперимент с токеном, NFT и культурой в сети Base.' }
-      }
+
     ]
   },
   {
@@ -1052,13 +1435,7 @@ export const LAB_GROUPS: LabGroup[] = [
         demoUrl: 'https://notebookpro.siyahkare.com',
         description: { en: 'Spare parts commerce and repair service management.', tr: 'Yedek parça satışı ve tamir servisi yönetimi.', ru: 'Продажа запчастей и управление ремонтным сервисом.' }
       },
-      {
-        name: 'Industrial Automation MVP',
-        stack: 'OPC UA · Modbus · TimescaleDB',
-        repoUrl: `${GH}/SiyahKare/industrial-automation-mvp`,
-        demoUrl: 'https://otomasyon.siyahkare.com',
-        description: { en: 'Machine data collection with a formula engine.', tr: 'Formül motorlu makine verisi toplama.', ru: 'Сбор данных с оборудования с движком формул.' }
-      }
+
     ]
   },
   {
@@ -1066,11 +1443,10 @@ export const LAB_GROUPS: LabGroup[] = [
     title: { en: 'AI systems', tr: 'AI sistemleri', ru: 'ИИ-системы' },
     projects: [
       {
-        name: 'ECHO.OS',
-        stack: 'Python · local-first',
-        repoUrl: `${GH}/onurmutlu/echo-os`,
-        demoUrl: 'https://echo.siyahkare.com',
-        description: { en: 'Local-first AI workflow from intent to plan, tasks, visuals and audio.', tr: 'Niyetten plana, görevlere, görsele ve sese giden yerel öncelikli AI iş akışı.', ru: 'Локальный ИИ-процесс: от замысла к плану, задачам, изображениям и звуку.' }
+        name: 'GAVATCore',
+        stack: 'Python · Telethon',
+        repoUrl: `${GH}/onurmutlu/gavatcore`,
+        description: { en: 'Experimental Telegram client infrastructure and AI-assisted inbound DM replies.', tr: 'Telegram istemci altyapısı ve AI destekli gelen mesaj yanıtları üzerine deneysel çalışma.', ru: 'Экспериментальная инфраструктура клиентов Telegram и ответы на входящие сообщения с ИИ.' }
       }
     ]
   }

@@ -21,12 +21,14 @@ import React, { useState } from 'react';
 
 export const STATUS_LABELS: Record<ProductStatus, { en: string; tr: string; ru: string }> = {
   live: { en: 'Live', tr: 'Yayında', ru: 'Работает' },
-  building: { en: 'In development', tr: 'Geliştiriliyor', ru: 'В разработке' }
+  building: { en: 'In development', tr: 'Geliştiriliyor', ru: 'В разработке' },
+  prototype: { en: 'Prototype / Alpha', tr: 'Prototip / Alpha', ru: 'Прототип / Альфа' },
+  concept: { en: 'Research', tr: 'Araştırma', ru: 'Исследование' }
 };
 
 export const StatusBadge: React.FC<{ status: ProductStatus }> = ({ status }) => {
   const { t } = useLanguage();
-  const color = status === 'live' ? 'bg-green-500' : 'bg-amber-500';
+  const color = status === 'live' ? 'bg-green-500' : status === 'prototype' ? 'bg-cyan-500' : status === 'concept' ? 'bg-zinc-400' : 'bg-amber-500';
   return (
     <div className="flex items-center gap-2">
       <div className="relative">
@@ -44,7 +46,7 @@ const CategoryFilter: React.FC<{ activeFilter: string; onFilterChange: (id: stri
   const tiers: { id: ProductCategory; name: any; desc: any; icon: any; color: string; bg: string; border: string }[] = [
     {
       id: 'ai',
-      name: { en: 'AI & models', tr: 'AI ve model eğitimi', ru: 'ИИ и модели' },
+      name: { en: 'AI infrastructure', tr: 'AI altyapısı', ru: 'Инфраструктура ИИ' },
       icon: Bot,
       color: 'text-cyan-400',
       bg: 'bg-cyan-500/10',
@@ -62,25 +64,28 @@ const CategoryFilter: React.FC<{ activeFilter: string; onFilterChange: (id: stri
     },
     {
       id: 'web',
-      name: { en: 'Web & services', tr: 'Web ve hizmet', ru: 'Веб и услуги' },
+      name: { en: 'Enterprise SaaS', tr: 'Kurumsal SaaS', ru: 'Корпоративный SaaS' },
       icon: LayoutGrid,
       color: 'text-purple-400',
       bg: 'bg-purple-500/10',
       border: 'border-purple-500/20',
-      desc: { en: 'Sites that bring in customer requests', tr: 'Müşteri talebi getiren siteler', ru: 'Сайты, которые приносят заявки' }
+      desc: { en: 'Business operations and commerce', tr: 'İşletme süreçleri ve ticaret', ru: 'Бизнес-процессы и торговля' }
     }
     ,{ id: 'crypto', name: { en: 'Crypto & Web3', tr: 'Kripto ve Web3', ru: 'Крипто и Web3' }, icon: Activity, color: 'text-cyan-400', bg: 'bg-cyan-500/10', border: 'border-cyan-500/20', desc: { en: 'On-chain research and smart contracts', tr: 'Zincir üstü araştırma ve akıllı kontratlar', ru: 'Ончейн-исследования и смарт-контракты' } }
+    ,{ id: 'growth', name: { en: 'Growth & GEO', tr: 'Growth ve GEO', ru: 'Рост и GEO' }, icon: Activity, color: 'text-cyan-400', bg: 'bg-cyan-500/10', border: 'border-cyan-500/20', desc: { en: 'CRM, SEO and AI visibility', tr: 'CRM, SEO ve AI görünürlüğü', ru: 'CRM, SEO и видимость в ИИ' } }
+    ,{ id: 'security', name: { en: 'Security & governance', tr: 'Güvenlik ve yönetişim', ru: 'Безопасность и контроль' }, icon: ShieldCheck, color: 'text-purple-400', bg: 'bg-purple-500/10', border: 'border-purple-500/20', desc: { en: 'Security, oversight and evidence', tr: 'Güvenlik, denetim ve kanıt', ru: 'Безопасность, надзор и доказательства' } }
+    ,{ id: 'education', name: { en: 'Academy', tr: 'Akademi', ru: 'Академия' }, icon: Cpu, color: 'text-green-400', bg: 'bg-green-500/10', border: 'border-green-500/20', desc: { en: 'Applied engineering education', tr: 'Uygulamalı mühendislik eğitimi', ru: 'Прикладное инженерное обучение' } }
   ];
 
   return (
-    <div className="mb-20 flex flex-col md:flex-row gap-4 justify-center">
+    <div className="mb-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {tiers.map((tier) => (
         <motion.button
           key={tier.id}
           onClick={() => onFilterChange(activeFilter === tier.id ? 'all' : tier.id)}
           whileHover={{ y: -3 }}
           whileTap={{ scale: 0.98 }}
-          className={`relative flex-1 max-w-sm p-5 rounded-[28px] border transition-all duration-300 flex items-center gap-4 text-left
+          className={`relative w-full min-w-0 p-5 rounded-[28px] border transition-all duration-300 flex items-center gap-4 text-left
             ${activeFilter === tier.id
               ? `${tier.bg} ${tier.border}`
               : 'bg-white dark:bg-[#0a0a0a] border-black/5 dark:border-white/5 opacity-70 hover:opacity-100'
@@ -100,7 +105,7 @@ const CategoryFilter: React.FC<{ activeFilter: string; onFilterChange: (id: stri
   );
 };
 
-export const productIconMap: any = { Bot, Activity, Zap, Layers, Globe, Cpu };
+export const productIconMap: any = { Bot, Activity, Zap, Layers, Globe, Cpu, ShieldCheck };
 
 const Products: React.FC = () => {
   const { t } = useLanguage();
@@ -131,9 +136,9 @@ const Products: React.FC = () => {
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl mx-auto font-light">
             {t({
-              en: 'AI assistants, Telegram products, business software, developer education and Web3 research. Live and in-development products are labeled separately.',
-              tr: 'AI asistanlar, Telegram ürünleri, işletme yazılımları, geliştirici eğitimleri ve Web3 araştırmaları. Yayındaki ürünler ve geliştirme aşamasındaki çalışmalar ayrı işaretlenir.',
-              ru: 'ИИ-ассистенты, продукты Telegram, бизнес-софт, обучение разработчиков и исследования Web3. Статусы продуктов указаны отдельно.'
+              en: 'AI infrastructure, security, growth, enterprise SaaS, Telegram, education and Web3. Product stages are labeled separately.',
+              tr: 'AI altyapısı, güvenlik, büyüme, kurumsal SaaS, Telegram, eğitim ve Web3. Ürün aşamaları ayrı işaretlenir.',
+              ru: 'Инфраструктура ИИ, безопасность, рост, корпоративный SaaS, Telegram, обучение и Web3. Этапы продуктов указаны отдельно.'
             })}
           </p>
         </div>
@@ -219,9 +224,9 @@ const Products: React.FC = () => {
           </div>
           <p className="text-zinc-600 dark:text-zinc-500 text-lg font-light mb-12 max-w-2xl">
             {t({
-              en: 'Experiments and earlier builds. Each one is open source on GitHub.',
-              tr: 'Denemeler ve önceki çalışmalar. Hepsinin kodu GitHub’da açık.',
-              ru: 'Эксперименты и прежние разработки. Код каждого открыт на GitHub.'
+              en: 'Experiments and earlier builds. Repository links are provided.',
+              tr: 'Denemeler ve önceki çalışmalar. Depo bağlantıları listelenir.',
+              ru: 'Эксперименты и прежние разработки. Указаны ссылки на репозитории.'
             })}
           </p>
 
@@ -269,9 +274,9 @@ const Products: React.FC = () => {
             </h2>
             <p className="text-zinc-400 text-xl mb-12 font-light leading-relaxed">
               {t({
-                en: 'We build AI assistants for businesses, Telegram bots and Mini Apps with Stars payments, and Web3 systems.',
-                tr: 'İşletmeler için AI asistanlar, Stars ödemeli Telegram botları ve Mini App’ler, Web3 sistemleri geliştiriyoruz.',
-                ru: 'Мы делаем ИИ-ассистентов для бизнеса, Telegram-ботов и Mini App с оплатой в Stars, а также Web3-системы.'
+                en: 'We develop AI infrastructure, security software, enterprise products and decentralized systems.',
+                tr: 'AI altyapısı, güvenlik yazılımları, kurumsal ürünler ve merkeziyetsiz sistemler geliştiriyoruz.',
+                ru: 'Мы разрабатываем инфраструктуру ИИ, ПО безопасности, корпоративные продукты и децентрализованные системы.'
               })}
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">

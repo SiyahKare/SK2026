@@ -3,6 +3,7 @@ import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { PRODUCTS, LAB_GROUPS } from '../constants.tsx';
 import { ArrowRight, Bot, Activity, Zap, Globe, Cpu, Layers, FlaskConical, Languages, ExternalLink, Github } from 'lucide-react';
+import { STATUS_LABELS } from './Products';
 import { featured } from '../content/featured';
 import SoruPilotFlow from '../components/SoruPilotFlow';
 import { motion, useScroll, useTransform, useSpring, useMotionValue } from 'framer-motion';
@@ -181,7 +182,7 @@ const Home: React.FC = () => {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-24 gap-10">
             <div className="max-w-2xl">
               <h2 className="text-4xl md:text-6xl font-bold mb-8 tracking-tight text-[#050505] dark:text-white leading-none">
-                {t({ en: 'What would you like to do?', tr: 'İşletmeniz için ne yapmak istiyorsunuz?', ru: 'Какую задачу вы хотите решить?' })}
+                {t({ en: 'Featured products', tr: 'Öne çıkan ürünler', ru: 'Ключевые продукты' })}
               </h2>
 
             </div>
@@ -210,7 +211,7 @@ const Home: React.FC = () => {
                   <div className="mb-10 p-6 rounded-2xl bg-cyan-500/10 w-fit group-hover:bg-cyan-500/20 transition-colors relative z-10">
                     <Icon className="w-12 h-12 text-cyan-500 dark:text-cyan-400" />
                   </div>
-                  <div className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-3">{product.status === "live" ? t({en:"Live",tr:"Yayında",ru:"Работает"}) : t({en:"In development",tr:"Geliştiriliyor",ru:"В разработке"})}</div>
+                  <div className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-3">{t(STATUS_LABELS[product.status])}</div>
                   <h3 className="text-3xl font-bold mb-6 relative z-10 text-[#050505] dark:text-white tracking-tight">{t(offer.title)}</h3>
                   <p className="font-semibold mb-2">{product.name}</p>
                   <p className="text-zinc-600 dark:text-zinc-500 mb-10 line-clamp-2 relative z-10 text-lg font-light leading-relaxed">{t(product.description)}</p>
@@ -255,9 +256,9 @@ const Home: React.FC = () => {
             </div>
             <p className="text-zinc-600 dark:text-zinc-500 text-xl font-light">
               {t({
-                en: 'Experiments and earlier builds. Each has its own page and open source code on GitHub.',
-                tr: 'Denemeler ve önceki çalışmalar. Her birinin kendi sayfası ve GitHub’da açık kodu var.',
-                ru: 'Эксперименты и прежние разработки. У каждого своя страница и открытый код на GitHub.'
+                en: 'Experiments and earlier builds. Repository links are provided.',
+                tr: 'Denemeler ve önceki çalışmalar. Depo bağlantıları listelenir.',
+                ru: 'Эксперименты и прежние разработки. Указаны ссылки на репозитории.'
               })}
             </p>
           </div>

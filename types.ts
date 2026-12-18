@@ -6,8 +6,8 @@ export interface ProductSpec {
   value: string;
 }
 
-export type ProductStatus = 'live' | 'building';
-export type ProductCategory = 'ai' | 'telegram' | 'web' | 'crypto';
+export type ProductStatus = 'live' | 'building' | 'prototype' | 'concept';
+export type ProductCategory = 'ai' | 'telegram' | 'web' | 'crypto' | 'security' | 'growth' | 'education';
 
 export interface Product {
   id: string;

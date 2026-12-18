@@ -2,12 +2,19 @@
 
 Source of [siyahkare.com](https://siyahkare.com), the SiyahKare showcase site. It lists what we build and links to each project's repository or demo.
 
-The same product list is shown on [github.com/SiyahKare](https://github.com/SiyahKare) and [github.com/onurmutlu](https://github.com/onurmutlu). When a project changes, update all three.
+The 2027 website catalog is the source of truth; repository profiles can link here. Prototype and research labels do not imply production readiness.
 
 ## Products
-
 | Product | What it does | Status | Link |
 | --- | --- | --- | --- |
+| SiyahKare Growth Engine | Unified workspace for AI-assisted marketing, CRM and sales operations. | prototype | [details](https://siyahkare.com/#/products/growth-engine) |
+| AnswerRank AI | Evidence-first auditing for AI search visibility. | prototype | [details](https://siyahkare.com/#/products/answerrank) |
+| VibeShield | AI-assisted code security and risk analysis SaaS in development. | prototype | [details](https://siyahkare.com/#/products/vibeshield) |
+| ContractDelta | Prototype for contract version comparison and change analysis. | prototype | [details](https://siyahkare.com/#/products/contractdelta) |
+| StableRecon | Product prototype for stablecoin and financial-record reconciliation. | prototype | [details](https://siyahkare.com/#/products/stablerecon) |
+| AgentLedger | Prototype for auditable AI-agent actions and decision trails. | prototype | [details](https://siyahkare.com/#/products/agentledger) |
+| TahsilatAI | AI-assisted receivables and collections workflow research. | concept | [details](https://siyahkare.com/#/products/tahsilatai) |
+| DocuMind AI | Product research for enterprise document search, summaries and grounded answers. | concept | [details](https://siyahkare.com/#/products/documind) |
 | ModelForge | Custom model adaptation and training pilots | Building / enquiries | [details](https://siyahkare.com/#/products/modelforge) |
 | Dataset Studio | JSONL format validator and data tooling roadmap | Building / browser demo | [details](https://siyahkare.com/#/products/dataset-studio) |
 | EvalLab | Model evaluation and regression testing | Building | [details](https://siyahkare.com/#/products/evallab) |
@@ -19,21 +26,23 @@ The same product list is shown on [github.com/SiyahKare](https://github.com/Siya
 | Mabeyn | AI assistant for Telegram Business accounts | Building | [site](https://mabeyn.siyahkare.com) · [repo](https://github.com/onurmutlu/mabeyn) |
 | Окошко | AI front desk for small businesses in Russia | Live | [demo](https://okoshko.siyahkare.com) · [repo](https://github.com/SiyahKare/okoshko) |
 | YahyaKaptanUsta | Site for finding tradespeople and booking moving help | Building | [site](https://yahyakaptanusta.siyahkare.com) · [repo](https://github.com/SiyahKare/yahyakaptanusta) |
-
-| NASİP Business | QR menus, pickup orders and CRM roadmap | Building | Internal product detail |
+| MASA+ | QR menus, pickup orders and CRM roadmap | Building | [repo](https://github.com/onurmutlu/masa) |
 | Stars Commerce Cloud | Multi-tenant Stars payment infrastructure | Building | [repo](https://github.com/onurmutlu/stars) |
 | NovaDEV Academy | Production backend engineering curriculum | Building | Internal product detail |
-
 | SOLRADAR AI | Solana devnet research | Building | [repo](https://github.com/onurmutlu/solradar) |
 | LeviBot | ML market data and signal research | Building | [repo](https://github.com/SiyahKare/levibot) |
 | SeferVerse 1789 | NFT and smart contract research | Building | [repo](https://github.com/SiyahKare/seferverse-1789) |
 
+| BotFabrika | Managed Telegram bot platform | Building | [details](https://siyahkare.com/#/products/botfabrika) |
+| ECHO.OS | AI workflow system | Building | [details](https://siyahkare.com/#/products/echo-os) |
+| SiyahKare Industrial | Industrial analytics MVP | Building | [details](https://siyahkare.com/#/products/industrial-automation) |
+
 ## From the lab
 
-- **Markets:** [LeviBot](https://levibot.siyahkare.com), [LeviBet](https://levibet.siyahkare.com), [SamiAbi](https://samiabi.siyahkare.com), SOLRADAR (devnet)
-- **Web3 and games:** [PokerVerse](https://pokerverse.siyahkare.com), [SeferVerse 1789](https://seferverse1789.siyahkare.com)
-- **Business tools:** [YayınEvi](https://yayinevi.siyahkare.com), [NotebookPro](https://notebookpro.siyahkare.com), [Industrial Automation MVP](https://otomasyon.siyahkare.com)
-- **AI systems:** [ECHO.OS](https://echo.siyahkare.com)
+- **Markets:** LeviBet, SamiAbi
+- **Web3 and games:** PokerVerse
+- **Business tools:** YayınEvi, NotebookPro
+- **AI systems:** GAVATCore (experimental Telegram infrastructure)
 
 ## Editing the list
 
