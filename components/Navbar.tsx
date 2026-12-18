@@ -15,7 +15,9 @@ const Navbar: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const searchInputRef = useRef<HTMLInputElement>(null);
 
-  const currentPath = window.location.hash || '#/';
+  // Statik /blog/... ve /products/... sayfalarında hash boştur; bölümü adresten çıkar.
+  const pathSection = window.location.pathname.match(/^\/(blog|products)\//)?.[1];
+  const currentPath = window.location.hash || (pathSection ? `#/${pathSection}` : '#/');
 
   // Keyboard shortcut for search
   useEffect(() => {

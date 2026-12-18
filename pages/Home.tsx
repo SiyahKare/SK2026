@@ -5,6 +5,7 @@ import { PRODUCTS, LAB_GROUPS } from '../constants.tsx';
 import { ArrowRight, Bot, Activity, Zap, Globe, Cpu, Layers, FlaskConical, ExternalLink, Github, Send, MessageCircle } from 'lucide-react';
 import { CONTACT } from '../content/contact';
 import { FOCUS } from '../content/focus';
+import { POSTS, postUrl } from '../content/blog';
 import { STATUS_LABELS } from './Products';
 import { featured } from '../content/featured';
 import SoruPilotFlow from '../components/SoruPilotFlow';
@@ -387,6 +388,25 @@ const Home: React.FC = () => {
                 <div className="text-6xl md:text-7xl font-black tracking-tighter text-[#050505] dark:text-white leading-none">{stat.value}</div>
                 <div className="text-[11px] uppercase tracking-[0.4em] text-zinc-500 dark:text-zinc-500 font-black">{t(stat.label)}</div>
               </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* From the blog */}
+      <section className="py-24 border-t border-black/5 dark:border-white/5 bg-white dark:bg-[#050505]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">{t({ tr: 'Blogdan', en: 'From the blog', ru: 'Из блога' })}</h2>
+            <a href="#/blog" className="flex items-center gap-2 text-cyan-600 dark:text-cyan-400 font-bold">{t({ tr: 'Tüm yazılar', en: 'All posts', ru: 'Все статьи' })} <ArrowRight className="w-4 h-4" /></a>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[...POSTS].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).map(post => (
+              <a key={post.slug} href={postUrl(post.slug)} className="group p-8 rounded-3xl border border-black/10 dark:border-white/10 bg-zinc-50 dark:bg-[#0a0a0a] hover:border-cyan-500/50 transition-all">
+                <div className="text-xs font-semibold uppercase tracking-widest text-cyan-700 dark:text-cyan-400 mb-3">{post.tags[0]}</div>
+                <h3 className="text-xl font-bold mb-3 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">{post.title}</h3>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400 line-clamp-3">{post.description}</p>
+              </a>
             ))}
           </div>
         </div>

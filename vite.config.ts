@@ -6,6 +6,7 @@ import { featured } from './content/featured';
 import { exampleLabels, productExamples } from './content/productExamples';
 import { CONTACT } from './content/contact';
 import { FOCUS } from './content/focus';
+import { BLOG_AUTHOR, POSTS, type BlogBlock } from './content/blog';
 
 const SITE = 'https://www.siyahkare.com';
 const productUrl = (slug: string) => SITE + '/products/' + slug + '/';
@@ -64,6 +65,7 @@ function homeBody() {
 <p>Kurucu: <a href="${CONTACT.linkedin}">${escapeHtml(CONTACT.founder)}</a> · Konum: ${CONTACT.city}, ${CONTACT.region}, Türkiye</p>
 <h2>Çalışma alanları</h2>${areas}
 <h2>Ürünler</h2><ul>${products}</ul>
+<h2>Blog</h2><ul>${[...POSTS].sort((a, b) => b.date.localeCompare(a.date)).map(p => `<li><a href="/blog/${p.slug}/">${escapeHtml(p.title)}</a></li>`).join('')}</ul>
 <h2>İletişim</h2><p>Telegram <a href="${CONTACT.telegram}">${CONTACT.telegramHandle}</a> · WhatsApp <a href="${CONTACT.whatsapp}">${escapeHtml(CONTACT.whatsappNumber)}</a> · E-posta <a href="mailto:${CONTACT.email}">${CONTACT.email}</a> · <a href="${CONTACT.instagram}">Instagram</a> · <a href="${CONTACT.linkedinCompany}">LinkedIn</a> · <a href="${CONTACT.youtube}">YouTube</a> · <a href="${CONTACT.github}">GitHub</a></p>`;
 }
 
@@ -81,11 +83,44 @@ function llmsTxt() {
     ...FOCUS.map(f => `- ${f.title.en}: ${f.text.en}`),
     '', '## Products', '',
     ...PRODUCTS.map(p => `- [${p.name}](${productUrl(p.slug)}) (${p.status}): ${p.description.en}${p.demoUrl ? ` Site: ${p.demoUrl}` : ''}`),
+    '', '## Blog (Turkish)', '',
+    ...[...POSTS].sort((a, b) => b.date.localeCompare(a.date)).map(p => `- [${p.title}](${blogUrl(p.slug)}): ${p.description}`),
     '', '## Not offered', '',
     '- No investment advice, token sale or return promises. Crypto work is research and prototypes.',
     '',
   ];
   return lines.join('\n');
+}
+
+const blogUrl = (slug?: string) => SITE + '/blog/' + (slug ? slug + '/' : '');
+
+function blockHtml(b: BlogBlock): string {
+  switch (b.type) {
+    case 'h2': return '<h2>' + escapeHtml(b.text) + '</h2>';
+    case 'p': return '<p>' + escapeHtml(b.text) + '</p>';
+    case 'note': return '<aside><p>' + escapeHtml(b.text) + '</p></aside>';
+    case 'ul': return '<ul>' + b.items.map(i => '<li>' + escapeHtml(i) + '</li>').join('') + '</ul>';
+    case 'ol': return '<ol>' + b.items.map(i => '<li>' + escapeHtml(i) + '</li>').join('') + '</ol>';
+    case 'cta': return '<p>' + escapeHtml(b.text) + ' <a href="' + escapeHtml(b.href) + '">' + escapeHtml(b.label) + '</a></p>';
+  }
+}
+
+function postJsonLd(post: (typeof POSTS)[number]) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.date,
+    inLanguage: 'tr',
+    keywords: post.tags.join(', '),
+    mainEntityOfPage: blogUrl(post.slug),
+    author: { '@type': 'Person', name: BLOG_AUTHOR, url: CONTACT.linkedin },
+    publisher: { '@id': SITE + '/#org' },
+    image: 'https://siyahkare.com/og.png',
+  };
+  return '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>';
 }
 
 function productPages(): Plugin {
@@ -126,7 +161,26 @@ function productPages(): Plugin {
             .replace(/(<link rel="canonical" href=")[^"]*/, (_, prefix) => prefix + url);
           this.emitFile({ type: 'asset', fileName: `products/${product.slug}/index.html`, source: page });
         }
-        const urls = [SITE + '/', ...PRODUCTS.map(product => productUrl(product.slug))];
+        const page = (body: string, url: string, title: string, summary: string, extraHead = '') => mount(body)
+          .replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')
+          .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*/g, '$1' + summary)
+          .replace(/(<meta property="og:title" content=")[^"]*/, '$1' + title)
+          .replace(/(<meta property="og:url" content=")[^"]*/, (_, prefix) => prefix + url)
+          .replace(/(<link rel="canonical" href=")[^"]*/, (_, prefix) => prefix + url)
+          .replace('</head>', () => extraHead + '\n</head>');
+        const posts = [...POSTS].sort((a, b) => b.date.localeCompare(a.date));
+        const listBody = '<h1>SiyahKare Blog</h1><p>Trendyol, Telegram ve yapay zekâ asistanları üzerine pratik rehberler.</p><ul>' +
+          posts.map(p => `<li><a href="/blog/${p.slug}/">${escapeHtml(p.title)}</a> (${p.date}) — ${escapeHtml(p.description)}</li>`).join('') + '</ul><a href="/">SiyahKare</a>';
+        this.emitFile({ type: 'asset', fileName: 'blog/index.html', source: page(listBody, blogUrl(), 'Blog | SiyahKare', escapeHtml('Trendyol, Telegram ve yapay zekâ asistanları üzerine pratik rehberler.')) });
+        for (const post of posts) {
+          const others = posts.filter(o => o.slug !== post.slug).map(o => `<li><a href="/blog/${o.slug}/">${escapeHtml(o.title)}</a></li>`).join('');
+          const body = `<article><h1>${escapeHtml(post.title)}</h1><p><time datetime="${post.date}">${post.date}</time> · ${escapeHtml(BLOG_AUTHOR)} · ${post.readMinutes} dk</p><p>${escapeHtml(post.description)}</p>` +
+            post.body.map(blockHtml).join('') + `</article><nav><h2>Diğer yazılar</h2><ul>${others}</ul><a href="/blog/">Blog</a> · <a href="/">SiyahKare</a></nav>`;
+          const source = page(body, blogUrl(post.slug), escapeHtml(post.title + ' | SiyahKare Blog'), escapeHtml(post.description), postJsonLd(post))
+            .replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">');
+          this.emitFile({ type: 'asset', fileName: `blog/${post.slug}/index.html`, source });
+        }
+        const urls = [SITE + '/', ...PRODUCTS.map(product => productUrl(product.slug)), blogUrl(), ...posts.map(p => blogUrl(p.slug))];
         const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
           urls.map(url => '<url><loc>' + escapeHtml(url) + '</loc></url>').join('') + '</urlset>';
         if (!bundle['sitemap.xml']) this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap });

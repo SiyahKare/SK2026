@@ -11,6 +11,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: { en: 'Home', tr: 'Ana Sayfa', ru: 'Главная' }, path: '/' },
   { label: { en: 'Products', tr: 'Ürünler', ru: 'Продукты' }, path: '/products' },
   { label: { en: 'DAO', tr: 'DAO', ru: 'DAO' }, path: '/dao' },
+  { label: { en: 'Blog', tr: 'Blog', ru: 'Блог' }, path: '/blog' },
   { label: { en: 'About', tr: 'Hakkımızda', ru: 'О нас' }, path: '/about' },
   { label: { en: 'Contact', tr: 'İletişim', ru: 'Контакты' }, path: '/contact' },
 ];

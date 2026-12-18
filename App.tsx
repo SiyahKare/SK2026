@@ -9,6 +9,8 @@ import ProductDetail from './pages/ProductDetail';
 import Dao from './pages/Dao';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
+import Blog from './pages/Blog';
+import BlogPost from './pages/BlogPost';
 import { LanguageProvider } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
 
@@ -32,9 +34,15 @@ const App: React.FC = () => {
       return <ProductDetail slug={slug} />;
     }
 
+    if (currentRoute.startsWith('/blog/')) {
+      const slug = currentRoute.split('/')[2];
+      if (slug) return <BlogPost slug={slug} />;
+    }
+
     switch(currentRoute) {
       case '/': return <Home />;
       case '/products': return <Products />;
+      case '/blog': return <Blog />;
       case '/dao': return <Dao />;
       case '/about': return <About />;
       case '/contact': return <Contact />;
