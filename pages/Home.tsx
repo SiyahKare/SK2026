@@ -147,7 +147,7 @@ const Home: React.FC = () => {
 
             
             <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-8 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-xs font-bold uppercase tracking-widest text-cyan-700 dark:text-cyan-400">
-              {t({ tr: 'AI ürün stüdyosu · Türkiye ve Rusya', en: 'AI product studio · Turkey and Russia', ru: 'Студия ИИ-продуктов · Турция и Россия' })}
+              {t({ tr: '1995’ten beri teknoloji · Türkiye ve Rusya', en: 'Building technology since 1995 · Turkey and Russia', ru: 'Технологии с 1995 года · Турция и Россия' })}
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tighter mb-10 leading-[1.08] text-zinc-950 dark:text-white">
               {t({ tr: 'Gelecekte yapılabileceklerin', en: 'What are the limits', ru: 'Где границы того,' })}{' '}
@@ -276,9 +276,9 @@ const Home: React.FC = () => {
             </h2>
             <p className="text-xl text-zinc-600 dark:text-zinc-500 font-light">
               {t({
-                tr: "İzmit, Kocaeli merkezli bir teknoloji stüdyosuyuz. Türkiye ve Rusya'daki işletmeler için yapay zekâ, mesajlaşma, kripto ve web ürünleri geliştiriyoruz.",
-                en: 'We are a technology studio based in İzmit, Kocaeli. We build AI, messaging, crypto and web products for businesses in Turkey and Russia.',
-                ru: 'Мы технологическая студия из Измита (Коджаэли). Делаем ИИ, мессенджер-, крипто- и веб-продукты для бизнеса в Турции и России.'
+                tr: "1995'ten beri yazılım ve teknoloji üreten, İzmit/Kocaeli merkezli bir stüdyoyuz. Bugün Türkiye ve Rusya'daki işletmeler için yapay zekâ, mesajlaşma, kripto ve web ürünleri geliştiriyoruz.",
+                en: 'We are a studio based in İzmit, Kocaeli, building software and technology since 1995. Today we build AI, messaging, crypto and web products for businesses in Turkey and Russia.',
+                ru: 'Мы студия из Измита (Коджаэли), создающая софт и технологии с 1995 года. Сегодня делаем ИИ, мессенджер-, крипто- и веб-продукты для бизнеса в Турции и России.'
               })}
             </p>
           </div>

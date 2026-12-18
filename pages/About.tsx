@@ -49,9 +49,9 @@ const About: React.FC = () => {
         <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8">{t({ en: 'About', tr: 'Hakkımızda', ru: 'О нас' })}</h1>
         <p className={`text-xl md:text-2xl font-light leading-relaxed mb-20 ${muted}`}>
           {t({
-            en: 'SiyahKare is an independent technology studio in İzmit, Kocaeli, founded by Onur Bulut Mutlu. We build AI assistants and automation, Telegram and messaging products, crypto and token research, and web and SaaS software for businesses in Turkey and Russia.',
-            tr: 'SiyahKare, Onur Bulut Mutlu\'nun kurduğu, İzmit/Kocaeli merkezli bağımsız bir teknoloji stüdyosu. Türkiye ve Rusya\'daki işletmeler için yapay zekâ asistanları ve otomasyon, Telegram ve mesajlaşma ürünleri, kripto ve token araştırmaları, web ve SaaS yazılımları geliştiriyoruz.',
-            ru: 'SiyahKare — независимая технологическая студия из Измита (Коджаэли), основанная Онуром Булутом Мутлу. Мы делаем ИИ-ассистентов и автоматизацию, продукты для Telegram и мессенджеров, исследования в области крипто и токенов, веб- и SaaS-решения для бизнеса в Турции и России.'
+            en: 'SiyahKare is an independent technology studio in İzmit, Kocaeli, founded by Onur Bulut Mutlu. Our technology work began in 1995; the siyahkare.com domain has been ours since 1999. We build AI assistants and automation, Telegram and messaging products, crypto and token research, and web and SaaS software for businesses in Turkey and Russia.',
+            tr: 'SiyahKare, Onur Bulut Mutlu\'nun kurduğu, İzmit/Kocaeli merkezli bağımsız bir teknoloji stüdyosu. Teknoloji faaliyetlerimiz 1995\'te başladı; siyahkare.com alan adı 1999\'dan beri bizde. Türkiye ve Rusya\'daki işletmeler için yapay zekâ asistanları ve otomasyon, Telegram ve mesajlaşma ürünleri, kripto ve token araştırmaları, web ve SaaS yazılımları geliştiriyoruz.',
+            ru: 'SiyahKare — независимая технологическая студия из Измита (Коджаэли), основанная Онуром Булутом Мутлу. Мы занимаемся технологиями с 1995 года, домен siyahkare.com принадлежит нам с 1999 года. Мы делаем ИИ-ассистентов и автоматизацию, продукты для Telegram и мессенджеров, исследования в области крипто и токенов, веб- и SaaS-решения для бизнеса в Турции и России.'
           })}
         </p>
 

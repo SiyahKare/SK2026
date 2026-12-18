@@ -15,8 +15,8 @@ function escapeHtml(value: string) {
 }
 
 const STATUS_TR: Record<string, string> = { live: 'Yayında', building: 'Geliştiriliyor', prototype: 'Prototip', concept: 'Araştırma' };
-const SUMMARY_TR = "SiyahKare, İzmit/Kocaeli merkezli bağımsız bir teknoloji stüdyosudur. Türkiye ve Rusya'daki işletmeler için yapay zekâ asistanları ve otomasyon, Telegram ve mesajlaşma ürünleri, kripto ve token araştırmaları, web ve SaaS yazılımları geliştirir.";
-const SUMMARY_EN = 'SiyahKare is an independent technology studio based in İzmit, Kocaeli (Turkey). It builds AI assistants and automation, Telegram and messaging products, crypto and token research, and web and SaaS software for businesses in Turkey and Russia.';
+const SUMMARY_TR = "SiyahKare, 1995'ten beri yazılım ve teknoloji üreten, İzmit/Kocaeli merkezli bağımsız bir teknoloji stüdyosudur. Türkiye ve Rusya'daki işletmeler için yapay zekâ asistanları ve otomasyon, Telegram ve mesajlaşma ürünleri, kripto ve token araştırmaları, web ve SaaS yazılımları geliştirir.";
+const SUMMARY_EN = 'SiyahKare is an independent technology studio based in İzmit, Kocaeli (Turkey), building software and technology since 1995. It builds AI assistants and automation, Telegram and messaging products, crypto and token research, and web and SaaS software for businesses in Turkey and Russia.';
 
 function organizationJsonLd() {
   const org = {
@@ -32,6 +32,7 @@ function organizationJsonLd() {
         image: 'https://siyahkare.com/og.png',
         description: SUMMARY_TR,
         founder: { '@type': 'Person', name: CONTACT.founder, url: CONTACT.linkedin },
+        foundingDate: String(CONTACT.since),
         address: { '@type': 'PostalAddress', addressLocality: CONTACT.city, addressRegion: CONTACT.region, addressCountry: CONTACT.country },
         areaServed: ['TR', 'RU'],
         email: CONTACT.email,
@@ -70,6 +71,7 @@ function llmsTxt() {
   const lines = [
     '# SiyahKare', '', '> ' + SUMMARY_EN, '', SUMMARY_TR, '',
     `- Founder: ${CONTACT.founder} (${CONTACT.linkedin})`,
+    `- Technology work since ${CONTACT.since}; siyahkare.com domain since ${CONTACT.domainSince}.`,
     `- Location: ${CONTACT.city}, ${CONTACT.region}, Turkey. Markets: Turkey and Russia.`,
     `- Contact: Telegram ${CONTACT.telegramHandle}, WhatsApp ${CONTACT.whatsappNumber}, ${CONTACT.email}`,
     `- Profiles: ${CONTACT.linkedinCompany}, ${CONTACT.youtube}, ${CONTACT.instagram}, ${CONTACT.github}, ${CONTACT.x}`,
