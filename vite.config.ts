@@ -3,6 +3,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import { PRODUCTS } from './constants';
 import { featured } from './content/featured';
+import { exampleLabels, productExamples } from './content/productExamples';
 
 const SITE = 'https://www.siyahkare.com';
 const productUrl = (slug: string) => SITE + '/products/' + slug + '/';
@@ -32,7 +33,14 @@ function productPages(): Plugin {
           const title = escapeHtml(product.name + ' | SiyahKare');
           const summary = escapeHtml(product.description.tr);
           const features = product.features.tr.map(item => '<li>' + escapeHtml(item) + '</li>').join('');
-          const body = `<h1>${escapeHtml(offer?.title.tr ?? product.name)}</h1><h2>${escapeHtml(product.name)}</h2><p>${summary}</p><p>${escapeHtml(product.longDescription.tr)}</p><ul>${features}</ul><a href="/">SiyahKare</a>`;
+          const example = productExamples[product.slug];
+          const exampleHtml = example
+            ? '<section><h2>' + escapeHtml(exampleLabels.title.tr) + '</h2><dl>' +
+              (['sample', 'output', 'limit'] as const).map(key =>
+                '<dt>' + escapeHtml(exampleLabels[key].tr) + '</dt><dd>' + escapeHtml(example[key].tr) + '</dd>'
+              ).join('') + '</dl></section>'
+            : '';
+          const body = `<h1>${escapeHtml(offer?.title.tr ?? product.name)}</h1><h2>${escapeHtml(product.name)}</h2><p>${summary}</p><p>${escapeHtml(product.longDescription.tr)}</p><ul>${features}</ul>${exampleHtml}<a href="/">SiyahKare</a>`;
           const page = mount(body)
             .replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')
             .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*/g, '$1' + summary)

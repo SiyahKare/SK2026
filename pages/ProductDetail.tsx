@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import PickupDemo from '../components/PickupDemo';
 import DatasetValidator from '../components/DatasetValidator';
+import { exampleLabels, productExamples } from '../content/productExamples';
 import { PRODUCTS } from '../constants.tsx';
 import { productIconMap, StatusBadge } from './Products';
 import {
@@ -155,6 +156,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
 
   const Icon = productIconMap[product.icon] || Cpu;
   const pilot = pilotDetails[slug];
+  const example = productExamples[slug];
   const related = PRODUCTS.filter(p => p.slug !== slug && p.category === product.category).slice(0, 3);
 
   return (
@@ -228,6 +230,19 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
               </div>
             </div>
 
+            {example && (
+              <section className="space-y-5" aria-labelledby="pilot-example">
+                <h2 id="pilot-example" className="text-3xl font-bold tracking-tight">{t(exampleLabels.title)}</h2>
+                <dl className="grid gap-3">
+                  {(['sample', 'output', 'limit'] as const).map(key => (
+                    <div key={key} className="p-5 rounded-2xl bg-zinc-50 dark:bg-white/5 border border-black/10 dark:border-white/10">
+                      <dt className="font-bold mb-2">{t(exampleLabels[key])}</dt>
+                      <dd className="text-zinc-600 dark:text-zinc-400 leading-relaxed">{t(example[key])}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            )}
             {product.slug === "dataset-studio" && <DatasetValidator />}
             <section className="space-y-6">
               <h2 className="text-3xl font-bold tracking-tight">{t({tr:'Uygulama ve değerlendirme',en:'Application and evaluation',ru:'Применение и оценка'})}</h2>
