@@ -16,6 +16,118 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
+type LocalCopy = { tr: string; en: string; ru: string };
+const pilotDetails: Record<string, { scenario: LocalCopy; metric: LocalCopy }> = {
+  "growth-engine": {
+    "scenario": {
+      "tr": "Pazarlama ekipleri ve ajanslar için lead takibi, kampanya ve satış verilerini tek süreçte değerlendirme.",
+      "en": "For agencies and marketing teams reviewing leads, campaigns and sales in one workflow.",
+      "ru": "Для агентств и маркетинговых команд: лиды, кампании и продажи в едином процессе."
+    },
+    "metric": {
+      "tr": "Lead kayıtlarının bütünlüğü ve takip süresi",
+      "en": "Lead record completeness and follow-up time",
+      "ru": "Полнота записей и время обработки лидов"
+    }
+  },
+  "answerrank": {
+    "scenario": {
+      "tr": "SEO ekipleri için marka sorgularında AI yanıtlarını ve kaynaklarını karşılaştırma.",
+      "en": "For SEO teams comparing AI answers and citations across brand queries.",
+      "ru": "Для SEO-команд: сравнение ответов ИИ и источников по запросам бренда."
+    },
+    "metric": {
+      "tr": "Kaynak doğruluğu ve sorgu kapsama oranı",
+      "en": "Citation accuracy and query coverage",
+      "ru": "Точность источников и охват запросов"
+    }
+  },
+  "vibeshield": {
+    "scenario": {
+      "tr": "Yazılım ekipleri için izinli bir kod tabanındaki riskleri insan incelemesine hazırlama.",
+      "en": "For software teams preparing risks in an authorized codebase for human review.",
+      "ru": "Для команд разработки: подготовка рисков разрешённой кодовой базы к проверке."
+    },
+    "metric": {
+      "tr": "Doğrulanmış bulgular ve yanlış pozitif oranı",
+      "en": "Verified findings and false-positive rate",
+      "ru": "Подтверждённые находки и доля ложных срабатываний"
+    }
+  },
+  "stablerecon": {
+    "scenario": {
+      "tr": "Finans operasyonları için zincir üstü transferleri muhasebe kayıtlarıyla karşılaştırma.",
+      "en": "For finance operations comparing on-chain transfers with accounting records.",
+      "ru": "Для финансовых команд: сравнение ончейн-переводов с учётными записями."
+    },
+    "metric": {
+      "tr": "Eşleşme doğruluğu ve açıklanamayan farklar",
+      "en": "Matching accuracy and unexplained discrepancies",
+      "ru": "Точность сверки и необъяснённые расхождения"
+    }
+  },
+  "agentledger": {
+    "scenario": {
+      "tr": "AI ekipleri için ajan yürütmelerinin maliyet, olay ve onay izlerini inceleme.",
+      "en": "For AI teams reviewing agent run costs, events and approvals.",
+      "ru": "Для ИИ-команд: анализ затрат, событий и согласований агентов."
+    },
+    "metric": {
+      "tr": "Olay kaydı bütünlüğü ve izlenebilirlik",
+      "en": "Event completeness and traceability",
+      "ru": "Полнота журналов и прослеживаемость"
+    }
+  },
+  "contractdelta": {
+    "scenario": {
+      "tr": "Hukuk ve satın alma ekipleri için iki sözleşme sürümündeki değişiklikleri incelemeye hazırlama.",
+      "en": "For legal and procurement teams preparing changes between contract versions for review.",
+      "ru": "Для юридических команд и закупок: подготовка изменений версий договоров к проверке."
+    },
+    "metric": {
+      "tr": "Madde farklarının doğruluğu ve inceleme süresi",
+      "en": "Clause diff accuracy and review time",
+      "ru": "Точность различий и время проверки"
+    }
+  },
+  "modelforge": {
+    "scenario": {
+      "tr": "Alan odaklı model geliştiren ekipler için temel model ile adaptör performansını karşılaştırma.",
+      "en": "For domain AI teams comparing base model and adapter performance.",
+      "ru": "Для команд ИИ: сравнение базовой модели и адаптера."
+    },
+    "metric": {
+      "tr": "Ayrılmış test setinde kalite ve GPU maliyeti",
+      "en": "Held-out evaluation quality and GPU cost",
+      "ru": "Качество на тестовой выборке и стоимость GPU"
+    }
+  },
+  "nasip-business": {
+    "scenario": {
+      "tr": "Restoranlar için QR menüden örnek sipariş ve işletme iş akışını değerlendirme.",
+      "en": "For restaurants evaluating QR menus, sample orders and operator workflows.",
+      "ru": "Для ресторанов: оценка QR-меню, пробных заказов и рабочих процессов."
+    },
+    "metric": {
+      "tr": "Sipariş doğruluğu ve işlem süresi",
+      "en": "Order accuracy and processing time",
+      "ru": "Точность заказов и время обработки"
+    }
+  },
+  "stars": {
+    "scenario": {
+      "tr": "Telegram içerik üreticileri için dijital ürün satış akışını değerlendirme.",
+      "en": "For Telegram creators evaluating digital product sales flows.",
+      "ru": "Для авторов Telegram: оценка процесса продажи цифровых товаров."
+    },
+    "metric": {
+      "tr": "Test siparişinin tamamlanması ve teslimat doğruluğu",
+      "en": "Test order completion and delivery accuracy",
+      "ru": "Завершение тестового заказа и точность доставки"
+    }
+  }
+};
+
 interface ProductDetailProps {
   slug: string;
 }
@@ -42,6 +154,8 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
   }
 
   const Icon = productIconMap[product.icon] || Cpu;
+  const pilot = pilotDetails[slug];
+  const related = PRODUCTS.filter(p => p.slug !== slug && p.category === product.category).slice(0, 3);
 
   return (
     <div className="pt-32 pb-20 relative overflow-hidden">
@@ -115,6 +229,13 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
             </div>
 
             {product.slug === "dataset-studio" && <DatasetValidator />}
+            <section className="space-y-6">
+              <h2 className="text-3xl font-bold tracking-tight">{t({tr:'Uygulama ve değerlendirme',en:'Application and evaluation',ru:'Применение и оценка'})}</h2>
+              {pilot && <div className="p-6 rounded-2xl border border-black/10 dark:border-white/10"><h3 className="font-bold mb-3">{t({tr:'Örnek kullanım senaryosu',en:'Example use case',ru:'Пример применения'})}</h3><p className="text-zinc-600 dark:text-zinc-400">{t(pilot.scenario)}</p></div>}
+              <p className="text-zinc-600 dark:text-zinc-400">{t({tr:'Önerilen pilot süreci aşağıdadır. Kapsam, erişim ve teslimatlar ürünün mevcut aşamasına göre ayrıca doğrulanır.',en:'Suggested pilot process below. Scope, access and deliverables are confirmed separately based on the current product stage.',ru:'Ниже предложен процесс пилота. Объём, доступ и результаты уточняются с учётом текущей стадии продукта.'})}</p>
+              <ol className="space-y-3">{[{tr:'İhtiyaç, veri izinleri ve kapsamı belirle',en:'Define needs, data permissions and scope',ru:'Определить задачи, доступ к данным и объём'},{tr:'Sınırlı örnek üzerinde deneme planla',en:'Plan a trial on a limited sample',ru:'Запланировать тест на ограниченной выборке'},{tr:'Sonuçları kabul kriterleriyle karşılaştır',en:'Compare results with acceptance criteria',ru:'Сравнить результаты с критериями приёмки'}].map((step,i)=><li key={i} className="p-4 rounded-xl bg-zinc-50 dark:bg-white/5 flex gap-4"><span className="text-cyan-500 font-mono">0{i+1}</span>{t(step)}</li>)}</ol>
+              {pilot && <div className="p-6 rounded-2xl border border-cyan-500/20"><h3 className="font-bold mb-2">{t({tr:'Önerilen başarı kriterleri',en:'Suggested success metrics',ru:'Предлагаемые критерии успеха'})}</h3><p>{t(pilot.metric)}</p></div>}
+            </section>
             <div className="space-y-6">
               <h2 className="text-sm font-black uppercase tracking-[0.2em] text-zinc-500">{t({ en: 'What it does', tr: 'Neler yapar', ru: 'Что умеет' })}</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -153,6 +274,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
             </div>
           </motion.div>
         </div>
+        {related.length > 0 && <section className="mt-24"><h2 className="text-3xl font-bold mb-8">{t({tr:'Aynı teknoloji alanındaki ürünler',en:'Explore related technologies',ru:'Другие продукты этого направления'})}</h2><div className="grid md:grid-cols-3 gap-6">{related.map(p => <a key={p.slug} href={`#/products/${p.slug}`} className="p-6 rounded-2xl border border-black/10 dark:border-white/10 hover:border-cyan-500"><StatusBadge status={p.status}/><h3 className="font-bold text-xl my-3">{p.name}</h3><p className="text-zinc-500">{t(p.description)}</p></a>)}</div></section>}
       </div>
     </div>
   );
