@@ -153,9 +153,9 @@ const Home: React.FC = () => {
             
             <p className="text-lg md:text-2xl text-zinc-600 dark:text-zinc-400 mb-14 max-w-3xl mx-auto leading-relaxed font-light">
               {t({ 
-                en: 'SiyahKare develops custom AI models and blockchain applications.',
-                tr: 'SiyahKare, özel yapay zekâ modelleri ve blokzincir tabanlı uygulamalar geliştirir.',
-                ru: 'SiyahKare разрабатывает специализированные модели ИИ и блокчейн-приложения.'
+                en: 'SiyahKare is an independent technology studio exploring the convergence of artificial intelligence, autonomous software and blockchain infrastructure.',
+                tr: 'SiyahKare, yapay zekâ, otonom yazılım ve blokzincir altyapılarının kesişiminde yeni nesil ürünler geliştiren bağımsız bir teknoloji stüdyosudur.',
+                ru: 'SiyahKare — независимая технологическая студия, создающая продукты на стыке искусственного интеллекта, автономного ПО и блокчейн-инфраструктуры.'
               })}
             </p>
 
@@ -184,7 +184,9 @@ const Home: React.FC = () => {
               <h2 className="text-4xl md:text-6xl font-bold mb-8 tracking-tight text-[#050505] dark:text-white leading-none">
                 {t({ en: 'Featured products', tr: 'Öne çıkan ürünler', ru: 'Ключевые продукты' })}
               </h2>
-
+              <p className="text-zinc-600 dark:text-zinc-400 text-xl font-light leading-relaxed">
+                {t({ en: 'Explore selected applications across AI engineering, digital commerce and Web3. The full catalog distinguishes research, prototypes and available products.', tr: 'AI mühendisliği, dijital ticaret ve Web3 alanlarındaki seçili uygulamaları keşfedin. Ürün kataloğunda araştırmalar, prototipler ve kullanıma sunulan ürünler ayrı gösterilir.', ru: 'Изучите проекты в области ИИ, цифровой коммерции и Web3. В каталоге отдельно представлены исследования, прототипы и доступные продукты.' })}
+              </p>
             </div>
             <a href="#/products" className="flex items-center gap-3 text-cyan-500 dark:text-cyan-400 font-black group px-8 py-4 rounded-2xl bg-cyan-500/5 hover:bg-cyan-500/10 transition-all border border-cyan-500/20">
               {t({ en: 'All products', tr: 'Tüm ürünler', ru: 'Все продукты' })} 
@@ -344,16 +346,16 @@ const Home: React.FC = () => {
                </motion.div>
                <h2 className="text-6xl md:text-8xl font-bold mb-12 tracking-tighter leading-tight">
                   {t({ 
-                    en: 'Which questions keep you busy?', 
-                    tr: 'Hangi sorular vaktinizi alıyor?', 
-                    ru: 'Какие вопросы отнимают ваше время?' 
+                    en: 'What shall we build next?', 
+                    tr: 'Sırada neyi inşa edelim?', 
+                    ru: 'Что создадим дальше?' 
                   })}
                </h2>
                <p className="text-zinc-400 text-xl md:text-2xl mb-20 font-light max-w-2xl mx-auto leading-relaxed">
                   {t({
-                    en: 'Tell us what your business needs. We build AI assistants, Telegram bots and Mini Apps, and Web3 systems.',
-                    tr: 'İşletmenizin neye ihtiyacı olduğunu anlatın. AI asistanlar, Telegram botları ve Mini App’ler, Web3 sistemleri geliştiriyoruz.',
-                    ru: 'Расскажите, что нужно вашему бизнесу. Мы делаем ИИ-ассистентов, Telegram-ботов и Mini App, а также Web3-системы.'
+                    en: 'Explore a pilot or propose a technical challenge. We define scope, evaluation criteria and deployment requirements before development.',
+                    tr: 'Bir pilot proje önerin veya teknik probleminizi paylaşın. Geliştirmeden önce kapsamı, değerlendirme kriterlerini ve dağıtım gereksinimlerini belirleyelim.',
+                    ru: 'Предложите пилотный проект или техническую задачу. До разработки определим объём работ, критерии оценки и требования к развёртыванию.'
                   })}
                </p>
                <div className="flex flex-col sm:flex-row gap-10 justify-center">
