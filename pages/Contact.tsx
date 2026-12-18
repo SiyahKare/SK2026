@@ -27,6 +27,7 @@ const Contact: React.FC = () => {
             ru: 'Опишите цель проекта, пользователей, интеграции и текущий этап. Выберите удобный канал.'
           })}
         </p>
+        <p className="text-zinc-500 mb-10">{CONTACT.city}, {CONTACT.region} · {t({ tr: 'Türkiye', en: 'Turkey', ru: 'Турция' })} · {t({ tr: 'Uzaktan çalışıyoruz', en: 'We work remotely', ru: 'Работаем удалённо' })}</p>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {channels.map(({ name, value, icon: Icon, href }) => (
             <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="p-8 rounded-3xl border border-black/10 dark:border-white/10 bg-zinc-50 dark:bg-white/5 hover:border-cyan-500/50 transition-all">

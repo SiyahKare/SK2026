@@ -1,11 +1,12 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { Github, Twitter, Linkedin, Send, MessageCircle, Mail } from 'lucide-react';
+import { Github, Twitter, Linkedin, Send, MessageCircle, Mail, Instagram, MapPin } from 'lucide-react';
 import { CONTACT } from '../content/contact';
 
 const SOCIALS = [
   { label: 'X', href: CONTACT.x, icon: Twitter },
   { label: 'LinkedIn', href: CONTACT.linkedin, icon: Linkedin },
+  { label: 'Instagram', href: CONTACT.instagram, icon: Instagram },
   { label: 'GitHub', href: CONTACT.github, icon: Github },
   { label: 'Telegram', href: CONTACT.telegram, icon: Send },
   { label: 'WhatsApp', href: CONTACT.whatsapp, icon: MessageCircle },
@@ -30,6 +31,9 @@ const Footer: React.FC = () => {
             <h3 className="text-2xl font-bold mb-6 tracking-tighter text-[#050505] dark:text-white">
               Siyah<span className="text-cyan-400">Kare</span>
             </h3>
+            <p className="flex items-center gap-2 text-zinc-600 dark:text-zinc-500 mb-3">
+              <MapPin className="w-4 h-4 text-cyan-500" />{CONTACT.city}, {CONTACT.region} · {t({ tr: 'Türkiye', en: 'Turkey', ru: 'Турция' })}
+            </p>
             <p className="text-zinc-600 dark:text-zinc-500 max-w-sm mb-8">
               {t({
                 en: 'AI assistants, Telegram products and business software for Turkey and Russia.',

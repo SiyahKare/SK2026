@@ -7,4 +7,9 @@ export const CONTACT = {
   x: 'https://x.com/siyahkare',
   github: 'https://github.com/SiyahKare',
   linkedin: 'https://www.linkedin.com/in/onurbulutmutlu/',
+  instagram: 'https://www.instagram.com/siyahkarecom/',
+  founder: 'Onur Bulut Mutlu',
+  city: 'İzmit',
+  region: 'Kocaeli',
+  country: 'TR',
 };

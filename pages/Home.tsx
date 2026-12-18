@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { PRODUCTS, LAB_GROUPS } from '../constants.tsx';
 import { ArrowRight, Bot, Activity, Zap, Globe, Cpu, Layers, FlaskConical, ExternalLink, Github, Send, MessageCircle } from 'lucide-react';
 import { CONTACT } from '../content/contact';
+import { FOCUS } from '../content/focus';
 import { STATUS_LABELS } from './Products';
 import { featured } from '../content/featured';
 import SoruPilotFlow from '../components/SoruPilotFlow';
@@ -260,6 +261,44 @@ const Home: React.FC = () => {
                     </a>
                   </div>
                 </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* What we do — four focus areas */}
+      <section className="py-32 border-t border-black/5 dark:border-white/5 bg-white dark:bg-[#050505]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-16">
+            <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
+              {t({ tr: 'Dört alanda çalışıyoruz', en: 'We work in four areas', ru: 'Мы работаем в четырёх направлениях' })}
+            </h2>
+            <p className="text-xl text-zinc-600 dark:text-zinc-500 font-light">
+              {t({
+                tr: "İzmit, Kocaeli merkezli bir teknoloji stüdyosuyuz. Türkiye ve Rusya'daki işletmeler için yapay zekâ, mesajlaşma, kripto ve web ürünleri geliştiriyoruz.",
+                en: 'We are a technology studio based in İzmit, Kocaeli. We build AI, messaging, crypto and web products for businesses in Turkey and Russia.',
+                ru: 'Мы технологическая студия из Измита (Коджаэли). Делаем ИИ, мессенджер-, крипто- и веб-продукты для бизнеса в Турции и России.'
+              })}
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {FOCUS.map((area) => {
+              const Icon = iconMap[area.icon] || Cpu;
+              const items = area.products.map(slug => PRODUCTS.find(p => p.slug === slug)).filter(Boolean) as typeof PRODUCTS;
+              return (
+                <div key={area.id} className="p-10 rounded-[32px] bg-zinc-50 dark:bg-[#0a0a0a] border border-black/5 dark:border-white/5">
+                  <div className="mb-6 p-4 rounded-2xl bg-cyan-500/10 w-fit"><Icon className="w-8 h-8 text-cyan-500 dark:text-cyan-400" /></div>
+                  <h3 className="text-2xl font-bold mb-3 tracking-tight">{t(area.title)}</h3>
+                  <p className="text-zinc-600 dark:text-zinc-400 mb-6 leading-relaxed">{t(area.text)}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {items.map(p => (
+                      <a key={p.slug} href={`/products/${p.slug}/`} className="px-4 py-2 rounded-full text-sm font-semibold border border-black/10 dark:border-white/10 hover:border-cyan-500/50 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors">
+                        {p.name} <span className="text-zinc-400 font-normal">· {t(STATUS_LABELS[p.status])}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
               );
             })}
           </div>

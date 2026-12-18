@@ -1,6 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { Github, Linkedin, ArrowRight } from 'lucide-react';
+import { Github, Linkedin, ArrowRight, Instagram } from 'lucide-react';
 import { CONTACT } from '../content/contact';
 
 const card = 'p-8 rounded-3xl border border-black/5 dark:border-white/10 bg-zinc-50 dark:bg-white/[0.03]';
@@ -32,6 +32,7 @@ const About: React.FC = () => {
     { en: 'AI assistants for businesses', tr: 'İşletmeler için yapay zekâ asistanları', ru: 'ИИ-ассистенты для бизнеса' },
     { en: 'Telegram bots, Mini Apps and Stars payments', tr: 'Telegram botları, Mini App ve Stars ödemeleri', ru: 'Telegram-боты, Mini App и оплата Stars' },
     { en: 'Web3 development', tr: 'Web3 geliştirme', ru: 'Web3-разработка' },
+    { en: 'Custom websites, business dashboards and SaaS', tr: 'Özel web siteleri, işletme panelleri ve SaaS', ru: 'Сайты, панели для бизнеса и SaaS' },
   ];
 
   const toolbox = [
@@ -48,9 +49,9 @@ const About: React.FC = () => {
         <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-8">{t({ en: 'About', tr: 'Hakkımızda', ru: 'О нас' })}</h1>
         <p className={`text-xl md:text-2xl font-light leading-relaxed mb-20 ${muted}`}>
           {t({
-            en: 'SiyahKare is an independent technology studio founded by Onur Mutlu. We build AI assistants, custom model engineering pilots, Telegram commerce, business software and blockchain research.',
-            tr: 'SiyahKare, Onur Mutlu\'nun kurduğu bağımsız bir teknoloji stüdyosu. AI asistanlar, özel model mühendisliği pilotları, Telegram ticaret altyapısı, işletme yazılımları ve deneysel Web3 sistemleri geliştiriyoruz.',
-            ru: 'SiyahKare — независимая технологическая студия, основанная Онуром Мутлу. Мы создаём ИИ-ассистенты, пилоты дообучения моделей, инфраструктуру торговли в Telegram, бизнес-софт и экспериментальные Web3-системы.'
+            en: 'SiyahKare is an independent technology studio in İzmit, Kocaeli, founded by Onur Bulut Mutlu. We build AI assistants and automation, Telegram and messaging products, crypto and token research, and web and SaaS software for businesses in Turkey and Russia.',
+            tr: 'SiyahKare, Onur Bulut Mutlu\'nun kurduğu, İzmit/Kocaeli merkezli bağımsız bir teknoloji stüdyosu. Türkiye ve Rusya\'daki işletmeler için yapay zekâ asistanları ve otomasyon, Telegram ve mesajlaşma ürünleri, kripto ve token araştırmaları, web ve SaaS yazılımları geliştiriyoruz.',
+            ru: 'SiyahKare — независимая технологическая студия из Измита (Коджаэли), основанная Онуром Булутом Мутлу. Мы делаем ИИ-ассистентов и автоматизацию, продукты для Telegram и мессенджеров, исследования в области крипто и токенов, веб- и SaaS-решения для бизнеса в Турции и России.'
           })}
         </p>
 
@@ -91,6 +92,7 @@ const About: React.FC = () => {
           <a href="#/contact" className="px-8 py-4 rounded-xl bg-cyan-500 text-black font-bold hover:bg-cyan-400">{t({ en: 'Talk to us', tr: 'Bize yazın', ru: 'Написать нам' })}</a>
           <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="px-6 py-4 rounded-xl border border-black/10 dark:border-white/10 flex items-center gap-2"><Linkedin className="w-4 h-4" />Onur Mutlu</a>
           <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" className="px-6 py-4 rounded-xl border border-black/10 dark:border-white/10 flex items-center gap-2"><Github className="w-4 h-4" />GitHub</a>
+          <a href={CONTACT.instagram} target="_blank" rel="noopener noreferrer" className="px-6 py-4 rounded-xl border border-black/10 dark:border-white/10 flex items-center gap-2"><Instagram className="w-4 h-4" />Instagram</a>
         </div>
       </div>
     </div>
