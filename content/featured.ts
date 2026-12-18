@@ -53,4 +53,43 @@ export const featured = [
     title: { tr: 'Modelinizi kendi örneklerinizle eğitin', en: 'Train a model on your own examples', ru: 'Дообучите модель на своих примерах' },
     action: { tr: 'Pilot kapsamını gör', en: 'See the pilot scope', ru: 'Посмотреть условия пилота' },
   },
+{
+  "slug": "stablerecon",
+  "title": {
+    "tr": "Stablecoin mutabakatını keşfedin",
+    "en": "Explore stablecoin reconciliation",
+    "ru": "Изучите сверку стейблкоинов"
+  },
+  "action": {
+    "tr": "Prototipi incele",
+    "en": "Explore prototype",
+    "ru": "О прототипе"
+  }
+},
+{
+  "slug": "agentledger",
+  "title": {
+    "tr": "AI ajanlarının işlem izlerini inceleyin",
+    "en": "Explore AI agent audit trails",
+    "ru": "Изучите аудит ИИ-агентов"
+  },
+  "action": {
+    "tr": "Prototipi incele",
+    "en": "Explore prototype",
+    "ru": "О прототипе"
+  }
+},
+{
+  "slug": "contractdelta",
+  "title": {
+    "tr": "Sözleşme değişikliklerini inceleyin",
+    "en": "Explore contract change analysis",
+    "ru": "Изучите изменения договоров"
+  },
+  "action": {
+    "tr": "Prototipi incele",
+    "en": "Explore prototype",
+    "ru": "О прототипе"
+  }
+},
 ];
