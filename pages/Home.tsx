@@ -150,9 +150,9 @@ const Home: React.FC = () => {
               {t({ tr: 'AI ürün stüdyosu · Türkiye ve Rusya', en: 'AI product studio · Turkey and Russia', ru: 'Студия ИИ-продуктов · Турция и Россия' })}
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tighter mb-10 leading-[1.08] text-zinc-950 dark:text-white">
-              {t({ tr: 'Müşterilerinize cevap veren', en: 'AI assistants that answer', ru: 'ИИ-ассистенты, которые отвечают' })}{' '}
+              {t({ tr: 'Gelecekte yapılabileceklerin', en: 'What are the limits', ru: 'Где границы того,' })}{' '}
               <span className="block text-cyan-700 dark:text-cyan-400">
-                {t({ tr: 'yapay zekâ asistanları', en: 'your customers', ru: 'вашим клиентам' })}
+                {t({ tr: 'sınırı nedir?', en: 'of what comes next?', ru: 'что станет возможным?' })}
               </span>
             </h1>
 

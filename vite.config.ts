@@ -58,7 +58,7 @@ function homeBody() {
   }).join('');
   const products = PRODUCTS.map(p =>
     `<li><a href="/products/${p.slug}/">${escapeHtml(p.name)}</a> — ${STATUS_TR[p.status]}. ${escapeHtml(p.description.tr)}${p.demoUrl ? ` <a href="${escapeHtml(p.demoUrl)}">${escapeHtml(p.demoUrl.replace(/^https?:\/\//, ''))}</a>` : ''}</li>`).join('');
-  return `<h1>Müşterilerinize cevap veren yapay zekâ asistanları</h1>
+  return `<h1>Gelecekte yapılabileceklerin sınırı nedir?</h1>
 <p>${escapeHtml(SUMMARY_TR)}</p>
 <p>Kurucu: <a href="${CONTACT.linkedin}">${escapeHtml(CONTACT.founder)}</a> · Konum: ${CONTACT.city}, ${CONTACT.region}, Türkiye</p>
 <h2>Çalışma alanları</h2>${areas}

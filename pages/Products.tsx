@@ -117,10 +117,7 @@ const Products: React.FC = () => {
   const [status, setStatus] = useState<ProductStatus | 'all'>('all');
   const normalize = (value: string) => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/ı/g, 'i');
   const term = normalize(query.trim());
-  // Siteleri açık, satışa yakın ürünler önce; prototip ve araştırmalar sonra.
-  const rank = (p: (typeof PRODUCTS)[number]) =>
-    (p.status === 'live' ? 0 : p.status === 'building' ? 1 : p.status === 'prototype' ? 2 : 3) - (p.demoUrl ? 4 : 0);
-  const filteredProducts = [...PRODUCTS].sort((a, b) => rank(a) - rank(b)).filter(p =>
+  const filteredProducts = PRODUCTS.filter(p =>
     (filter === 'all' || p.category === filter) &&
     (status === 'all' || p.status === status) &&
     (!term || normalize([p.name, p.slug, ...Object.values(p.description), ...p.stack, ...t(p.features)].join(' ')).includes(term))
@@ -150,9 +147,9 @@ const Products: React.FC = () => {
           </h1>
           <p className="text-zinc-600 dark:text-zinc-400 text-lg max-w-2xl mx-auto font-light">
             {t({
-              en: 'Products with their own site come first; you can try them or ask for early access. Prototypes and research follow, each with its stage marked.',
-              tr: 'Kendi sitesi açık ürünler en üstte; deneyebilir ya da erken erişim isteyebilirsiniz. Ardından prototipler ve araştırmalar gelir, her birinin aşaması yazılıdır.',
-              ru: 'Сначала продукты со своим сайтом: их можно попробовать или запросить ранний доступ. Затем прототипы и исследования, у каждого указан этап.'
+              en: 'AI infrastructure, security, growth, enterprise SaaS, Telegram, education and Web3. Product stages are labeled separately.',
+              tr: 'AI altyapısı, güvenlik, büyüme, kurumsal SaaS, Telegram, eğitim ve Web3. Ürün aşamaları ayrı işaretlenir.',
+              ru: 'Инфраструктура ИИ, безопасность, рост, корпоративный SaaS, Telegram, обучение и Web3. Этапы продуктов указаны отдельно.'
             })}
           </p>
         </div>
