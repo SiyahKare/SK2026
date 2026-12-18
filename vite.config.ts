@@ -26,7 +26,7 @@ function productPages(): Plugin {
           `<li><a href="/products/${product.slug}/">${escapeHtml(product.name)}</a></li>`
         ).join('');
         const mount = (body: string) => template.replace('<div id="root"></div>', () => `<div id="root"><main>${body}</main></div>`);
-        index.source = mount(`<h1>Gelecekte yapılabileceklerin sınırı nedir?</h1><p>SiyahKare, özel yapay zekâ modelleri ve blokzincir tabanlı uygulamalar geliştirir.</p><ul>${links}</ul>`);
+        index.source = mount(`<h1>Müşterilerinize cevap veren yapay zekâ asistanları</h1><p>Trendyol sorularını yanıtlayan, Telegram'da satış yapan ve gerektiğinde işi size devreden AI ürünleri geliştiriyoruz.</p><ul>${links}</ul>`);
         for (const product of PRODUCTS) {
           const offer = featured.find(item => item.slug === product.slug);
           const url = productUrl(product.slug);

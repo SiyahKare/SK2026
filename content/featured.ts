@@ -1,95 +1,51 @@
-export const featured = [
-{
-  "slug": "growth-engine",
-  "title": {
-    "tr": "Büyüme operasyonlarını birleştirin",
-    "en": "Unify growth operations",
-    "ru": "Объедините процессы роста"
-  },
-  "action": {
-    "tr": "Ürünü incele",
-    "en": "Explore product",
-    "ru": "О продукте"
-  }
-},
-{
-  "slug": "answerrank",
-  "title": {
-    "tr": "AI arama görünürlüğünü ölçün",
-    "en": "Measure AI search visibility",
-    "ru": "Измерьте видимость в ИИ-поиске"
-  },
-  "action": {
-    "tr": "Ürünü incele",
-    "en": "Explore product",
-    "ru": "О продукте"
-  }
-},
-{
-  "slug": "vibeshield",
-  "title": {
-    "tr": "Kod risklerini inceleyin",
-    "en": "Review code risk",
-    "ru": "Оцените риски кода"
-  },
-  "action": {
-    "tr": "Ürünü incele",
-    "en": "Explore product",
-    "ru": "О продукте"
-  }
-},
+// Ana sayfada "Hangi işiniz için?" bölümü.
+// Her kart bir müşteri tipini, satışa en yakın bir ürüne bağlar.
+export type FeaturedTarget = 'detail' | 'demo' | 'contact';
+
+export const featured: {
+  slug: string;
+  audience: Record<'tr' | 'en' | 'ru', string>;
+  title: Record<'tr' | 'en' | 'ru', string>;
+  action: Record<'tr' | 'en' | 'ru', string>;
+  target?: FeaturedTarget;
+}[] = [
   {
-    slug: 'nasip-business',
-    title: { tr: 'QR menüden gel-al siparişi alın', en: 'Take pickup orders from a QR menu', ru: 'Принимайте заказы навынос через QR-меню' },
-    action: { tr: 'Örnek sipariş ver', en: 'Try a sample order', ru: 'Оформить пробный заказ' },
+    slug: 'sorupilot',
+    audience: { tr: 'Trendyol satıcısıysanız', en: 'If you sell on Trendyol', ru: 'Если вы продаёте на Trendyol' },
+    title: { tr: 'Müşteri sorularını beklemeden cevaplayın', en: 'Answer customer questions without the wait', ru: 'Отвечайте на вопросы покупателей без задержек' },
+    action: { tr: 'Erken erişim iste', en: 'Ask for early access', ru: 'Запросить ранний доступ' },
+    target: 'contact',
+  },
+  {
+    slug: 'mabeyn',
+    audience: { tr: "Müşterileriniz Telegram'dan yazıyorsa", en: 'If customers message you on Telegram', ru: 'Если клиенты пишут вам в Telegram' },
+    title: { tr: 'Hesabınızdan cevap veren AI asistan', en: 'An AI assistant that replies from your account', ru: 'ИИ-ассистент, который отвечает с вашего аккаунта' },
+    action: { tr: 'Mabeyn’i incele', en: 'Explore Mabeyn', ru: 'О Mabeyn' },
+  },
+  {
+    slug: 'botfabrika',
+    audience: { tr: 'Kanal ya da topluluk yönetiyorsanız', en: 'If you run a channel or community', ru: 'Если вы ведёте канал или сообщество' },
+    title: { tr: 'Kendi AI botunuzu kodsuz kurun', en: 'Set up your own AI bot, no code', ru: 'Свой ИИ-бот без кода' },
+    action: { tr: 'BotFabrika’yı incele', en: 'Explore BotFabrika', ru: 'О BotFabrika' },
   },
   {
     slug: 'stars',
-    title: { tr: 'Telegram’da dijital ürün satın', en: 'Sell digital products on Telegram', ru: 'Продавайте цифровые товары в Telegram' },
-    action: { tr: 'Mağaza paketini incele', en: 'Explore the store package', ru: 'Посмотреть пакет магазина' },
+    audience: { tr: 'Dijital ürün ya da abonelik satıyorsanız', en: 'If you sell digital products or subscriptions', ru: 'Если вы продаёте цифровые товары или подписки' },
+    title: { tr: "Telegram'ın içinde mağaza açın", en: 'Open a shop inside Telegram', ru: 'Откройте магазин внутри Telegram' },
+    action: { tr: 'Kurulum paketini gör', en: 'See the setup package', ru: 'Посмотреть пакет настройки' },
   },
   {
-    slug: 'modelforge',
-    title: { tr: 'Modelinizi kendi örneklerinizle eğitin', en: 'Train a model on your own examples', ru: 'Дообучите модель на своих примерах' },
-    action: { tr: 'Pilot kapsamını gör', en: 'See the pilot scope', ru: 'Посмотреть условия пилота' },
+    slug: 'okoshko',
+    audience: { tr: "Rusya'da küçük işletmeniz varsa", en: 'If you run a small business in Russia', ru: 'Если у вас малый бизнес в России' },
+    title: { tr: 'Müşterilerinizi karşılayan AI ön masa', en: 'An AI front desk for your customers', ru: 'ИИ-администратор для ваших клиентов' },
+    action: { tr: 'Canlı demoyu dene', en: 'Try the live demo', ru: 'Попробовать демо' },
+    target: 'demo',
   },
-{
-  "slug": "stablerecon",
-  "title": {
-    "tr": "Stablecoin mutabakatını keşfedin",
-    "en": "Explore stablecoin reconciliation",
-    "ru": "Изучите сверку стейблкоинов"
+  {
+    slug: 'yahyakaptanusta',
+    audience: { tr: 'Usta ya da nakliye arıyorsanız', en: 'If you need a tradesperson or movers', ru: 'Если нужен мастер или переезд' },
+    title: { tr: 'Talebinizi bırakın, size dönelim', en: 'Leave a request and we get back to you', ru: 'Оставьте заявку, и мы свяжемся с вами' },
+    action: { tr: 'Talep oluştur', en: 'Make a request', ru: 'Оставить заявку' },
+    target: 'demo',
   },
-  "action": {
-    "tr": "Prototipi incele",
-    "en": "Explore prototype",
-    "ru": "О прототипе"
-  }
-},
-{
-  "slug": "agentledger",
-  "title": {
-    "tr": "AI ajanlarının işlem izlerini inceleyin",
-    "en": "Explore AI agent audit trails",
-    "ru": "Изучите аудит ИИ-агентов"
-  },
-  "action": {
-    "tr": "Prototipi incele",
-    "en": "Explore prototype",
-    "ru": "О прототипе"
-  }
-},
-{
-  "slug": "contractdelta",
-  "title": {
-    "tr": "Sözleşme değişikliklerini inceleyin",
-    "en": "Explore contract change analysis",
-    "ru": "Изучите изменения договоров"
-  },
-  "action": {
-    "tr": "Prototipi incele",
-    "en": "Explore prototype",
-    "ru": "О прототипе"
-  }
-},
 ];
