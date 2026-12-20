@@ -3,6 +3,7 @@ import { useLanguage } from '../context/LanguageContext';
 import PickupDemo from '../components/PickupDemo';
 import DatasetValidator from '../components/DatasetValidator';
 import ProductShowcase from '../components/ProductShowcase';
+import ProductGuide from '../components/ProductGuide';
 import { exampleLabels, productExamples } from '../content/productExamples';
 import { PRODUCTS } from '../constants.tsx';
 import { productIconMap, StatusBadge } from './Products';
@@ -291,6 +292,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
             </div>
           </motion.div>
         </div>
+        <ProductGuide key={product.slug} product={product} />
         {related.length > 0 && <section className="mt-24"><h2 className="text-3xl font-bold mb-8">{t({tr:'Aynı teknoloji alanındaki ürünler',en:'Explore related technologies',ru:'Другие продукты этого направления'})}</h2><div className="grid md:grid-cols-3 gap-6">{related.map(p => <a key={p.slug} href={`#/products/${p.slug}`} className="p-6 rounded-2xl border border-black/10 dark:border-white/10 hover:border-cyan-500"><StatusBadge status={p.status}/><h3 className="font-bold text-xl my-3">{p.name}</h3><p className="text-zinc-500">{t(p.description)}</p></a>)}</div></section>}
       </div>
     </div>
