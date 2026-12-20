@@ -39,13 +39,16 @@ const App: React.FC = () => {
       if (slug) return <BlogPost slug={slug} />;
     }
 
+    if (currentRoute === "/contact" || currentRoute.startsWith("/contact?")) {
+      const params = new URLSearchParams(currentRoute.split("?")[1] || "");
+      return <Contact key={currentRoute} initialProduct={params.get("product") || ""} initialOffer={params.get("offer") || ""} />;
+    }
     switch(currentRoute) {
       case '/': return <Home />;
       case '/products': return <Products />;
       case '/blog': return <Blog />;
       case '/dao': return <Dao />;
       case '/about': return <About />;
-      case '/contact': return <Contact />;
       case '/privacy': return <Privacy />;
       default: return <Home />;
     }
