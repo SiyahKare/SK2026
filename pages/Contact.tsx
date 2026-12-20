@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { Send, MessageCircle, Mail, Copy, Check } from 'lucide-react';
+import { Send, MessageCircle, Mail, Copy, Check, Download } from 'lucide-react';
 import { CONTACT } from '../content/contact';
 import { PRODUCTS } from '../constants.tsx';
 import { l, productOffers } from '../content/productOffers';
@@ -9,7 +9,8 @@ type Props = { initialProduct?: string; initialOffer?: string };
 const fieldClass = 'w-full rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#0a0a0a] px-4 py-3 text-sm text-[#050505] dark:text-white focus:outline-none focus:ring-2 focus:ring-cyan-500';
 
 const Contact: React.FC<Props> = ({ initialProduct = '', initialOffer = '' }) => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const fileIdentity = useRef<{ value: string; id: string } | null>(null);
   const [slug, setSlug] = useState(PRODUCTS.some(p => p.slug === initialProduct) ? initialProduct : '');
   const [offerId, setOfferId] = useState(productOffers[initialProduct]?.some(o => o.id === initialOffer) ? initialOffer : '');
   const [company, setCompany] = useState('');
@@ -40,6 +41,21 @@ const Contact: React.FC<Props> = ({ initialProduct = '', initialOffer = '' }) =>
     } catch {
       setCopyFailed(true);
     }
+  };
+  const downloadEnquiry = () => {
+    if (!goal.trim()) return;
+    const payload = { schema_version: 1, source: 'siyahkare-product-catalog', product_id: slug, offer_id: offer?.id || '', company: company.trim(), website: website.trim(), goal: goal.trim(), locale: language };
+    const value = JSON.stringify(payload);
+    if (!fileIdentity.current || fileIdentity.current.value !== value) fileIdentity.current = { value, id: crypto.randomUUID() };
+    const blob = new Blob([JSON.stringify({ ...payload, request_id: fileIdentity.current.id }, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'siyahkare-enquiry.json';
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   const channels = [
     { name: 'WhatsApp', value: CONTACT.whatsappNumber, icon: MessageCircle, href: CONTACT.whatsapp + '?text=' + encodeURIComponent(brief), hint: t(l('Hazır mesajı aç', 'Open draft message', 'Открыть черновик')) },
@@ -76,6 +92,8 @@ const Contact: React.FC<Props> = ({ initialProduct = '', initialOffer = '' }) =>
             <h2 className="text-xl font-bold">{t(l('Talep taslağınız', 'Your enquiry draft', 'Ваш черновик запроса'))}</h2>
             <textarea aria-label={t(l('Talep taslağı', 'Enquiry draft', 'Черновик запроса'))} className={fieldClass + ' min-h-56 resize-y leading-relaxed'} readOnly value={brief} />
             <button type="button" onClick={copyBrief} className="flex items-center gap-2 justify-center font-bold rounded-xl bg-cyan-500 text-black px-5 py-3 w-full">{copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}{copied ? t(l('Kopyalandı', 'Copied', 'Скопировано')) : t(l('Taslağı kopyala', 'Copy draft', 'Копировать черновик'))}</button>
+            <button type="button" disabled={!goal.trim()} onClick={downloadEnquiry} className="flex items-center gap-2 justify-center font-bold rounded-xl border border-cyan-500/40 px-5 py-3 w-full disabled:opacity-40 disabled:cursor-not-allowed"><Download className="w-4 h-4" />{t(l('Talep dosyasını indir (JSON)', 'Download enquiry file (JSON)', 'Скачать запрос (JSON)'))}</button>
+            <p className="text-xs text-zinc-500">{t(l('İsterseniz bu dosyayı bize seçtiğiniz iletişim kanalıyla gönderin. Dosya tek başına gönderim değildir; yetkili operatör doğruladıktan sonra CRM kaydı yapılabilir.', 'Optionally send this file through your chosen channel. Downloading does not send it; a CRM record may be created after an authorized operator verifies it.', 'При желании отправьте файл удобным каналом. Скачивание не отправляет данные; запись CRM возможна после проверки оператором.'))}</p>
             {copyFailed && <p role="status" className="text-sm text-zinc-500">{t(l('Otomatik kopyalanamadı; metni seçerek kopyalayabilirsiniz.', 'Could not copy automatically; you can select the text and copy it manually.', 'Не удалось скопировать автоматически; выделите текст и скопируйте вручную.'))}</p>}
             <p className="text-sm text-zinc-500 leading-relaxed">{t(l('Bu bilgiler yalnızca tarayıcıda hazırlanır. Aşağıda bir kanal açıp mesajı kendiniz gönderene kadar bize ulaşmaz; otomatik CRM kaydı veya ödeme oluşturulmaz.', 'These details are prepared only in your browser. Nothing reaches us until you open a channel and send the message yourself; no automatic CRM record or payment is created.', 'Данные формируются только в браузере. Мы получим их, только если вы откроете канал и отправите сообщение сами; записи CRM и платежи автоматически не создаются.'))}</p>
           </div>
