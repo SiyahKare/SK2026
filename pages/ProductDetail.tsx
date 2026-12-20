@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import PickupDemo from '../components/PickupDemo';
 import DatasetValidator from '../components/DatasetValidator';
+import ProductShowcase from '../components/ProductShowcase';
 import { exampleLabels, productExamples } from '../content/productExamples';
 import { PRODUCTS } from '../constants.tsx';
 import { productIconMap, StatusBadge } from './Products';
@@ -244,6 +245,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
               </section>
             )}
             {product.slug === "dataset-studio" && <DatasetValidator />}
+            <ProductShowcase slug={product.slug} />
             <section className="space-y-6">
               <h2 className="text-3xl font-bold tracking-tight">{t({tr:'Uygulama ve değerlendirme',en:'Application and evaluation',ru:'Применение и оценка'})}</h2>
               {pilot && <div className="p-6 rounded-2xl border border-black/10 dark:border-white/10"><h3 className="font-bold mb-3">{t({tr:'Örnek kullanım senaryosu',en:'Example use case',ru:'Пример применения'})}</h3><p className="text-zinc-600 dark:text-zinc-400">{t(pilot.scenario)}</p></div>}
