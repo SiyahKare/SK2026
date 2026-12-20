@@ -20,6 +20,9 @@ import { useLanguage } from '../context/LanguageContext';
 import { PRODUCTS, LAB_GROUPS } from '../constants.tsx';
 import { ProductCategory, ProductStatus } from '../types';
 import React, { useState } from 'react';
+import { indexCatalog, searchCatalog } from '../content/catalogSearch';
+
+const catalogIndex = indexCatalog(PRODUCTS);
 
 export const STATUS_LABELS: Record<ProductStatus, { en: string; tr: string; ru: string }> = {
   live: { en: 'Live', tr: 'Yayında', ru: 'Работает' },
@@ -42,7 +45,7 @@ export const StatusBadge: React.FC<{ status: ProductStatus }> = ({ status }) => 
   );
 };
 
-const CategoryFilter: React.FC<{ activeFilter: string; onFilterChange: (id: string) => void }> = ({ activeFilter, onFilterChange }) => {
+const CategoryFilter: React.FC<{ matches: typeof PRODUCTS; activeFilter: string; onFilterChange: (id: string) => void }> = ({ matches, activeFilter, onFilterChange }) => {
   const { t } = useLanguage();
 
   const tiers: { id: ProductCategory; name: any; desc: any; icon: any; color: string; bg: string; border: string }[] = [
@@ -98,7 +101,7 @@ const CategoryFilter: React.FC<{ activeFilter: string; onFilterChange: (id: stri
             <tier.icon className="w-6 h-6" />
           </div>
           <div className="flex-1">
-            <h3 className="text-sm font-black uppercase tracking-widest text-[#050505] dark:text-white mb-1">{t(tier.name)}</h3>
+            <h3 className="text-sm font-black uppercase tracking-widest text-[#050505] dark:text-white mb-1">{t(tier.name)} <span className="font-mono text-zinc-500">({matches.filter(p => p.category === tier.id).length})</span></h3>
             <p className="text-xs text-zinc-500">{t(tier.desc)}</p>
           </div>
           <ChevronRight className={`w-4 h-4 transition-transform ${activeFilter === tier.id ? 'rotate-90 text-cyan-500' : 'text-zinc-400'}`} />
@@ -115,13 +118,8 @@ const Products: React.FC = () => {
   const [filter, setFilter] = useState<string>('all');
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<ProductStatus | 'all'>('all');
-  const normalize = (value: string) => value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/ı/g, 'i');
-  const term = normalize(query.trim());
-  const filteredProducts = PRODUCTS.filter(p =>
-    (filter === 'all' || p.category === filter) &&
-    (status === 'all' || p.status === status) &&
-    (!term || normalize([p.name, p.slug, ...Object.values(p.description), ...p.stack, ...t(p.features)].join(' ')).includes(term))
-  );
+  const matches = searchCatalog(catalogIndex, query, status);
+  const filteredProducts = matches.filter(p => filter === 'all' || p.category === filter);
   const clearFilters = () => { setFilter('all'); setStatus('all'); setQuery(''); };
 
   return (
@@ -154,7 +152,7 @@ const Products: React.FC = () => {
           </p>
         </div>
 
-        <CategoryFilter activeFilter={filter} onFilterChange={setFilter} />
+        <CategoryFilter matches={matches} activeFilter={filter} onFilterChange={setFilter} />
 
         <div className="mb-8 flex flex-col sm:flex-row gap-3">
           <label className="relative flex-1">
