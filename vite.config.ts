@@ -6,6 +6,7 @@ import { featured } from './content/featured';
 import { exampleLabels, productExamples } from './content/productExamples';
 import { CONTACT } from './content/contact';
 import { FOCUS } from './content/focus';
+import { contactLink, productOffers } from './content/productOffers';
 import { BLOG_AUTHOR, BLOG_LANGS, POSTS, localizePost, postUrl as postPath, blogIndexUrl, type BlogBlock, type BlogLang } from './content/blog';
 
 const SITE = 'https://www.siyahkare.com';
@@ -147,6 +148,20 @@ function productPages(): Plugin {
         const mount = (body: string) => template.replace('<div id="root"></div>', () => `<div id="root"><main>${body}</main></div>`);
         void links;
         index.source = mount(homeBody());
+        // Public, build-time product metadata only. No leads, credentials or customer data.
+        const catalog = {
+          schema_version: 1,
+          source: 'siyahkare-product-catalog',
+          products: PRODUCTS.map(p => ({
+            id: p.slug, name: p.name, category: p.category, status: p.status,
+            offer_ids: (productOffers[p.slug] ?? []).map(o => o.id),
+          })),
+        };
+        if (new Set(catalog.products.map(p => p.id)).size !== catalog.products.length)
+          throw new Error('Duplicate product slug');
+        for (const key of Object.keys(productOffers))
+          if (!catalog.products.some(p => p.id === key)) throw new Error('Offer without product: ' + key);
+        this.emitFile({ type: 'asset', fileName: 'catalog-v1.json', source: JSON.stringify(catalog, null, 2) + '\n' });
         for (const product of PRODUCTS) {
           const offer = featured.find(item => item.slug === product.slug);
           const url = productUrl(product.slug);
@@ -160,7 +175,9 @@ function productPages(): Plugin {
                 '<dt>' + escapeHtml(exampleLabels[key].tr) + '</dt><dd>' + escapeHtml(example[key].tr) + '</dd>'
               ).join('') + '</dl></section>'
             : '';
-          const body = `<h1>${escapeHtml(offer?.title.tr ?? product.name)}</h1><h2>${escapeHtml(product.name)}</h2><p>${summary}</p><p>${escapeHtml(product.longDescription.tr)}</p><ul>${features}</ul>${exampleHtml}<a href="/">SiyahKare</a>`;
+          const offersHtml = (productOffers[product.slug] ?? []).map(o =>
+            `<section><h3>${escapeHtml(o.title.tr)}</h3><p>${escapeHtml(o.price.tr)}</p><p>${escapeHtml(o.scope.tr)}</p><a href="/${escapeHtml(contactLink(product.slug, o.id))}">Teklif iste</a></section>`).join('');
+          const body = `<h1>${escapeHtml(offer?.title.tr ?? product.name)}</h1><h2>${escapeHtml(product.name)}</h2><p>${summary}</p><p>Durum: ${escapeHtml(STATUS_TR[product.status])}</p><p>${escapeHtml(product.longDescription.tr)}</p><ul>${features}</ul>${exampleHtml}${offersHtml}<a href="/${escapeHtml(contactLink(product.slug))}">Pilot görüşmesi iste</a> · <a href="/">SiyahKare</a>`;
           const page = mount(body)
             .replace(/<title>.*?<\/title>/, '<title>' + title + '</title>')
             .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*/g, '$1' + summary)
