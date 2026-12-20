@@ -4,6 +4,7 @@ import PickupDemo from '../components/PickupDemo';
 import DatasetValidator from '../components/DatasetValidator';
 import ProductShowcase from '../components/ProductShowcase';
 import ProductGuide from '../components/ProductGuide';
+import { contactLink, productOffers, l } from '../content/productOffers';
 import { exampleLabels, productExamples } from '../content/productExamples';
 import { PRODUCTS } from '../constants.tsx';
 import { productIconMap, StatusBadge } from './Products';
@@ -213,7 +214,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
               <p className="text-zinc-600 dark:text-zinc-400 leading-loose mb-12">{t(product.longDescription)}</p>
 
               <div className="flex flex-col sm:flex-row gap-6 mb-16">
-                <motion.a whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.98 }} href="#/contact" className="group px-10 py-6 bg-cyan-500 text-black font-black rounded-[24px] shadow-[0_0_40px_rgba(6,182,212,0.2)] flex items-center justify-center gap-3 transition-all hover:bg-cyan-400 flex-1">
+                <motion.a whileHover={{ scale: 1.05, y: -2 }} whileTap={{ scale: 0.98 }} href={contactLink(product.slug)} className="group px-10 py-6 bg-cyan-500 text-black font-black rounded-[24px] shadow-[0_0_40px_rgba(6,182,212,0.2)] flex items-center justify-center gap-3 transition-all hover:bg-cyan-400 flex-1">
                   <span className="text-lg">{t({ en: 'Request a demo', tr: 'Demo iste', ru: 'Запросить демо' })}</span>
                   <ArrowRight className="w-5 h-5" />
                 </motion.a>
@@ -232,6 +233,15 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ slug }) => {
               </div>
             </div>
 
+            {productOffers[product.slug] && <section className="space-y-4" aria-labelledby="offer-title">
+              <h2 id="offer-title" className="text-3xl font-bold tracking-tight">{t(l("Pilot ve hizmet teklifleri", "Pilot and service offers", "Пилоты и услуги"))}</h2>
+              {productOffers[product.slug]?.map(offer => <article key={offer.id} className="p-5 sm:p-6 rounded-2xl border border-black/10 dark:border-white/10 bg-zinc-50 dark:bg-white/5 space-y-3">
+                <div className="flex flex-wrap items-start justify-between gap-2"><h3 className="font-bold text-lg">{t(offer.title)}</h3><span className="font-mono font-bold text-cyan-700 dark:text-cyan-400">{t(offer.price)}</span></div>
+                <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{t(offer.scope)}</p>
+                <a href={contactLink(product.slug, offer.id)} className="inline-flex items-center gap-2 text-sm font-bold text-cyan-700 dark:text-cyan-400 hover:underline">{t(l("Kapsamı görüş", "Discuss scope", "Обсудить объём"))}<ArrowRight className="w-4 h-4" /></a>
+              </article>)}
+              <p className="text-xs text-zinc-500">{t(l("Gösterilen fiyatlar teklif başlangıcıdır; kapsam ve uygunluk teyit edilmeden ödeme alınmaz.", "Prices are indicative starting offers; no payment before scope and availability confirmation.", "Цены ориентировочные; оплата только после согласования объёма и доступности."))}</p>
+            </section>}
             {example && (
               <section className="space-y-5" aria-labelledby="pilot-example">
                 <h2 id="pilot-example" className="text-3xl font-bold tracking-tight">{t(exampleLabels.title)}</h2>
